@@ -1,0 +1,2358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sri Lanka Destinations Map | Lahiru Tours And Travel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Plus Jakarta Sans', 'sans-serif'],
+            script: ['Caveat', 'cursive']
+          },
+          colors: {
+            brand: {
+              royal: '#0B2559',
+              navy: '#07193D',
+              emerald: '#059669',
+              green: '#10B981'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --royal-blue: #0B2559;
+      --royal-blue-deep: #07193D;
+      --emerald: #059669;
+      --emerald-light: #10B981;
+      --emerald-soft: #ECFDF5;
+      --amber-gold: #F59E0B;
+      --cream-bg: #FAF7F0;
+      --white: #FFFFFF;
+      --ink-dark: #0F172A;
+      --ink-muted: #475569;
+      --line-soft: #E2E8F0;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--cream-bg);
+      color: var(--ink-dark);
+      overflow-x: clip;
+    }
+
+    /* ================= NAVBAR ================= */
+    #mainHeader.header-transparent {
+      background: linear-gradient(180deg, rgba(7, 25, 61, 0.88) 0%, rgba(11, 37, 89, 0.55) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    #mainHeader.header-scrolled {
+      background: rgba(11, 37, 89, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(16, 185, 129, 0.38);
+      box-shadow: 0 10px 30px rgba(7, 25, 61, 0.28);
+    }
+
+    #mainHeader .nav-pill.is-active {
+      background: #F59E0B;
+      color: #0F172A;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+
+    #mainHeader select.currency-select-clean {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 2px center;
+      background-size: 12px;
+    }
+
+    /* ================= DESTINATIONS HERO BANNER ================= */
+    .ltr-dest-hero {
+      position: relative;
+      padding: 112px 24px 48px;
+      background: linear-gradient(105deg, rgba(6, 36, 54, 0.92) 0%, rgba(11, 59, 82, 0.78) 55%, rgba(11, 59, 82, 0.45) 100%),
+        url('photo/Locations/anuradhapura.jpg') center/cover no-repeat;
+      color: #FFFFFF;
+    }
+
+    @media (min-width: 1024px) {
+      .ltr-dest-hero {
+        padding-top: 124px;
+        padding-bottom: 56px;
+      }
+    }
+
+    .ltr-dest-hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .ltr-dest-kicker {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #FBBF24;
+      margin-bottom: 10px;
+    }
+
+    .ltr-dest-h1 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: clamp(32px, 4.6vw, 48px);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      max-width: 680px;
+      margin: 0 0 12px;
+    }
+
+    .ltr-dest-sub {
+      font-size: 13.5px;
+      color: #E2E8F0;
+      max-width: 620px;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* ================= INTERACTIVE MAP SECTION ================= */
+    .ltr-map-explorer-sec {
+      background: #FFFFFF;
+      padding: 36px 24px 52px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .ltr-map-explorer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .ltr-map-explorer-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ltr-filter-pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .ltr-cat-pill {
+      border: 1.5px solid #E2E8F0;
+      background: #FFFFFF;
+      color: #0F172A;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .ltr-cat-pill:hover {
+      border-color: #0B2559;
+      background: #F8FAFC;
+    }
+
+    .ltr-cat-pill.is-active {
+      background: #0B2559;
+      color: #FFFFFF;
+      border-color: #0B2559;
+      box-shadow: 0 4px 12px rgba(11, 37, 89, 0.22);
+    }
+
+    /* Selected Place Detail Card */
+    .ltr-selected-place-card {
+      background: #FFFFFF;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .ltr-spc-img-wrap {
+      position: relative;
+      height: 160px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .ltr-spc-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ltr-spc-cat-tag {
+      position: absolute;
+      left: 12px;
+      bottom: 10px;
+      background: #D97706;
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .ltr-spc-close-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(15, 23, 42, 0.65);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .ltr-spc-body {
+      padding: 14px;
+    }
+
+    .ltr-spc-title {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 900;
+      color: #0F172A;
+    }
+
+    .ltr-spc-desc {
+      margin: 0 0 10px;
+      font-size: 11.5px;
+      color: #475569;
+      line-height: 1.48;
+    }
+
+    .ltr-spc-meta {
+      font-size: 11px;
+      color: #334155;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #F1F5F9;
+      margin-bottom: 10px;
+    }
+
+    .ltr-spc-must-do {
+      list-style: none;
+      margin: 0 0 12px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11px;
+      color: #1E293B;
+    }
+
+    .ltr-spc-tour-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      font-size: 11px;
+      font-weight: 700;
+      color: #0F172A;
+      text-decoration: none;
+      margin-bottom: 6px;
+      transition: all 0.14s ease;
+    }
+
+    .ltr-spc-tour-link:hover {
+      border-color: #059669;
+      background: #ECFDF5;
+    }
+
+    .ltr-spc-tour-price-wrap {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .ltr-spc-tour-price {
+      display: block;
+      color: #059669;
+      font-weight: 900;
+      font-size: 11.5px;
+    }
+
+    .ltr-spc-tour-basis {
+      display: block;
+      color: #64748B;
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    /* Full Upright Sri Lanka Map Box (Proper Top-to-Bottom Proportions) */
+    .ltr-map-panel-box {
+      background: #F4F7FA;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    .ltr-map-top-bar {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .ltr-sl-map-stage {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+    }
+
+    .ltr-sl-map-stage img.ltr-map-base {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+      padding: 6px;
+    }
+
+    .ltr-map-marker {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 6;
+      border: 2px solid #FFFFFF;
+      border-radius: 999px;
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      padding: 0;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 800;
+      color: #FFFFFF;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ltr-marker-sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .ltr-map-marker:hover,
+    .ltr-map-marker.is-active {
+      transform: translate(-50%, -50%) scale(1.12);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.92), 0 8px 18px rgba(15, 23, 42, 0.36);
+      z-index: 12;
+    }
+
+    .ltr-map-marker.is-dimmed {
+      opacity: 0.2;
+      pointer-events: none;
+    }
+
+    /* ================= WHERE TO GO, MONTH BY MONTH ================= */
+    .ltr-month-sec {
+      padding: 56px 24px;
+      background: var(--cream-bg);
+    }
+
+    .ltr-month-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .ltr-sec-kicker {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #D97706;
+      margin-bottom: 6px;
+    }
+
+    .ltr-sec-h2 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: clamp(26px, 3.6vw, 38px);
+      font-weight: 900;
+      color: #0F172A;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin: 0 0 22px;
+    }
+
+    .ltr-month-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 24px;
+    }
+
+    .ltr-m-tab {
+      border: 1px solid #E2E8F0;
+      background: #FFFFFF;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ltr-m-tab:hover {
+      border-color: #0B2559;
+    }
+
+    .ltr-m-tab.is-active {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+    }
+
+    .ltr-month-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .ltr-month-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ltr-month-info-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+    }
+
+    .ltr-region-weather-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    @media (max-width: 480px) {
+      .ltr-region-weather-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ltr-rw-box {
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 11.5px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+    }
+
+    .ltr-rw-box.warm {
+      background: #FFFBEB;
+      border-color: #FDE68A;
+    }
+
+    .ltr-rw-box.cool {
+      background: #EFF6FF;
+      border-color: #BFDBFE;
+    }
+
+    .ltr-month-places-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ltr-m-place-card {
+      position: relative;
+      height: 155px;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 16px;
+      color: #FFFFFF;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+    }
+
+    .ltr-m-place-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .ltr-m-place-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.1) 0%, rgba(15, 23, 42, 0.82) 100%);
+      z-index: 1;
+    }
+
+    .ltr-m-place-card > div {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ================= CATEGORY LOCATION SECTIONS ================= */
+    .ltr-categories-sec {
+      padding: 20px 24px 68px;
+      background: var(--cream-bg);
+    }
+
+    .ltr-categories-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    .ltr-cat-group-hdr {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .ltr-cat-bar {
+      width: 4px;
+      height: 22px;
+      border-radius: 4px;
+    }
+
+    .ltr-cat-group-title {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #0F172A;
+    }
+
+    .ltr-cards-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .ltr-cards-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 580px) {
+      .ltr-cards-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ltr-dest-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .ltr-dest-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1);
+    }
+
+    .ltr-dest-card-img {
+      position: relative;
+      height: 175px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .ltr-dest-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ltr-dist-badge {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(4px);
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+
+    .ltr-dest-card-body {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .ltr-dest-card-title {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 900;
+      color: #0F172A;
+    }
+
+    .ltr-dest-card-desc {
+      margin: 0 0 12px;
+      font-size: 12px;
+      color: #475569;
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .ltr-dest-card-best {
+      font-size: 11px;
+      font-weight: 700;
+      color: #D97706;
+    }
+
+    /* ================= BOTTOM-RIGHT CIRCLED ASSISTANT / WHATSAPP / MORE STACK ================= */
+    .ltr-circled-float-stack {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .ltr-float-row-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .ltr-float-pill-label {
+      background: #FFFFFF;
+      color: #0F172A;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+      white-space: nowrap;
+      transition: transform 0.15s ease;
+    }
+
+    .ltr-float-row-item:hover .ltr-float-pill-label {
+      transform: translateX(-2px);
+    }
+
+    .ltr-float-circle-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 17px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.24);
+      border: 2px solid #FFFFFF;
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+
+    .ltr-float-row-item:hover .ltr-float-circle-icon {
+      transform: scale(1.06);
+    }
+
+    .ltr-float-more-group {
+      display: inline-flex;
+      align-items: center;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+    }
+
+    .ltr-more-mini-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      color: #FFFFFF;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .ltr-assistant-popup-card {
+      width: 300px;
+      max-width: calc(100vw - 36px);
+      background: #FFFFFF;
+      color: #0F172A;
+      border: 1.5px solid #10B981;
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(7, 25, 61, 0.28);
+      padding: 12px;
+      margin-bottom: 4px;
+      display: none;
+    }
+
+    .ltr-assistant-popup-card.open {
+      display: block;
+    }
+
+    .ltr-assistant-popup-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #E2E8F0;
+      font-size: 12px;
+      font-weight: 800;
+      color: #0B2559;
+    }
+
+    .ltr-assistant-log {
+      max-height: 165px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 11px;
+    }
+
+    .ltr-msg-bot {
+      background: #ECFDF5;
+      color: #064E3B;
+      padding: 7px 9px;
+      border-radius: 9px;
+      border: 1px solid #A7F3D0;
+      line-height: 1.4;
+    }
+
+    .ltr-msg-user {
+      background: #EFF6FF;
+      color: #0B2559;
+      padding: 7px 9px;
+      border-radius: 9px;
+      align-self: flex-end;
+      font-weight: 700;
+      max-width: 90%;
+    }
+
+    .ltr-assistant-form {
+      display: flex;
+      gap: 6px;
+    }
+
+    .ltr-assistant-input {
+      flex: 1;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 11.5px;
+      outline: none;
+    }
+
+    .ltr-assistant-send {
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      background: #059669;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* ================= ROYAL BLUE FOOTER ================= */
+    .ltr-main-footer {
+      background: linear-gradient(180deg, var(--royal-blue) 0%, var(--royal-blue-deep) 100%);
+      color: var(--white);
+      padding: 50px 20px 24px;
+      border-top: 3px solid var(--emerald);
+    }
+
+    .ltr-footer-container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .ltr-footer-top {
+      display: grid;
+      grid-template-columns: 1.3fr 0.85fr 1.3fr 1.15fr;
+      gap: 26px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    @media (max-width: 960px) {
+      .ltr-footer-top {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .ltr-footer-top {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ltr-f-desc {
+      font-size: 11.5px;
+      color: #CBD5E1;
+      line-height: 1.58;
+      margin: 10px 0;
+    }
+
+    .ltr-f-script {
+      font-family: 'Caveat', cursive;
+      font-size: 22px;
+      color: #6EE7B7;
+    }
+
+    .ltr-f-head {
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #6EE7B7;
+      margin: 0 0 12px;
+    }
+
+    .ltr-f-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 11.5px;
+      color: #E2E8F0;
+    }
+
+    .ltr-f-list a {
+      color: #E2E8F0;
+      text-decoration: none;
+    }
+
+    .ltr-f-list a:hover {
+      color: #6EE7B7;
+    }
+
+    .ltr-f-bottom {
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11px;
+      color: #94A3B8;
+    }
+
+    .ltr-dev-credit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      color: #E2E8F0;
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .ltr-dev-credit-btn strong {
+      color: #6EE7B7;
+      font-weight: 800;
+    }
+
+    .ltr-dev-credit-btn:hover {
+      background: linear-gradient(135deg, #059669 0%, #10B981 100%);
+      border-color: #10B981;
+      color: #FFFFFF;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.35);
+    }
+
+    .ltr-dev-credit-btn:hover strong {
+      color: #FFFFFF;
+    }
+  </style>
+
+<style id="ltt-final-shared-ui">
+/* One shared navigation/header: keep the original top navigation visible */
+#lttSiteHeader{display:none!important}
+#lttGlobalAssistant{display:none!important}
+/* Remove the old floating assistant/WhatsApp clusters from every page */
+#ltr-circled-float-stack,.ltr-circled-float-stack,.fixed.bottom-5.right-5,.fixed.bottom-6.right-6,
+#ltrAssistantPanel,.ltr-assistant-panel,#ltrAssistantPopup,.ltr-assistant-popup-card,
+#ltrFooterAssistantBtn{display:none!important}
+/* Currency controls on the visible top navigation */
+#mainHeader button[onclick="openLogoModal()"]{display:none!important}
+#mainHeader select#currencySelector{min-width:88px;border-radius:999px;padding:7px 24px 7px 12px;background-color:rgba(255,255,255,.13);color:#fff;border:1px solid rgba(255,255,255,.28);font-weight:800;outline:none}
+#mainHeader select#currencySelector option{color:#10213b;background:#fff}
+/* New Lahiru Assistant */
+#lahiruAssistantRoot{position:fixed;right:22px;bottom:24px;z-index:99999;font-family:Inter,Arial,sans-serif}
+#lahiruAssistantLauncher{width:68px;height:68px;border:3px solid rgba(255,255,255,.9);border-radius:50%;background:linear-gradient(145deg,#10b981,#087f75);box-shadow:0 10px 30px #001b3d66;display:grid;place-items:center;cursor:pointer;color:#fff;transition:transform .2s}
+#lahiruAssistantLauncher:hover{transform:translateY(-3px) scale(1.04)}
+#lahiruAssistantLauncher svg{width:38px;height:38px}
+#lahiruAssistantWindow{display:none;position:absolute;right:0;bottom:82px;width:min(360px,calc(100vw - 32px));max-height: min(560px,75vh);background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 18px 60px #001b3d55;border:1px solid #dbeafe;color:#15243b}
+#lahiruAssistantWindow.open{display:flex;flex-direction:column}
+#lahiruAssistantHead{padding:17px 18px;background:linear-gradient(120deg,#082b55,#087f75);color:white;display:flex;align-items:center;gap:12px}
+#lahiruAssistantHead .traveller-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:#ffffff20;font-size:23px}
+#lahiruAssistantHead strong{display:block;font-size:15px}
+#lahiruAssistantHead small{display:block;opacity:.8;font-size:11px;margin-top:3px}
+#lahiruAssistantClose{margin-left:auto;background:#ffffff20;border:0;border-radius:50%;width:30px;height:30px;color:#fff;cursor:pointer}
+#lahiruAssistantMessages{padding:16px;overflow:auto;display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.5;min-height:140px}
+.ltt-chat-msg{padding:10px 12px;border-radius:14px;max-width:92%;background:#f1f5f9;align-self:flex-start}
+.ltt-chat-msg.user{background:#dcfce7;align-self:flex-end}
+#lahiruAssistantQuick{padding:0 14px 12px;display:flex;flex-wrap:wrap;gap:6px}
+#lahiruAssistantQuick button{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:7px 10px;font-size:11px;font-weight:700;cursor:pointer;color:#0f3856}
+#lahiruAssistantForm{display:flex;gap:7px;padding:12px;border-top:1px solid #e2e8f0}
+#lahiruAssistantInput{min-width:0;flex:1;border:1px solid #cbd5e1;border-radius:999px;padding:10px 13px;font-size:12px;outline:none}
+#lahiruAssistantForm button{border:0;border-radius:50%;width:40px;height:40px;background:#059669;color:#fff;font-size:17px;cursor:pointer}
+#lahiruAssistantContacts{display:flex;gap:7px;padding:0 12px 13px}
+#lahiruAssistantContacts a{flex:1;text-align:center;text-decoration:none;border-radius:10px;padding:9px 4px;font-size:11px;font-weight:800;color:#fff;background:#0f766e}
+#lahiruAssistantContacts a:nth-child(2){background:#16a34a}#lahiruAssistantContacts a:nth-child(3){background:#2563eb}
+@media(max-width:640px){#lahiruAssistantRoot{right:14px;bottom:16px}#lahiruAssistantLauncher{width:60px;height:60px}}
+</style>
+
+
+<style id="ltt-logo-and-fullwidth-nav-fix-v7">
+/* Full-width navigation bar with the supplied local logo path */
+#lttSiteHeader{display:block!important;visibility:visible!important;opacity:1!important;position:fixed!important;top:0!important;left:0!important;right:0!important;inset:0 0 auto 0!important;width:100%!important;max-width:none!important;margin:0!important;transform:none!important;z-index:100500!important;border-radius:0!important;overflow:visible!important;background:linear-gradient(105deg,rgba(8,25,52,.97),rgba(24,48,76,.94),rgba(20,58,62,.94))!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;box-shadow:0 8px 28px rgba(0,0,0,.24)!important;border-bottom:1px solid rgba(255,255,255,.18)!important}
+#lttSiteHeader .ltt-nav-inner{width:100%!important;max-width:1360px!important;min-height:78px!important;margin:0 auto!important;padding:10px clamp(18px,4vw,64px)!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:24px!important;box-sizing:border-box!important}
+#lttSiteHeader .ltt-brand{flex:0 0 auto!important;display:flex!important;align-items:center!important;gap:12px!important;min-width:230px!important}
+#lttSiteHeader #lttHeaderLogo{display:block!important;width:54px!important;height:54px!important;object-fit:contain!important;border-radius:10px!important;background:transparent!important;padding:0!important;box-shadow:none!important}
+#lttSiteHeader #lttHeaderFallback{display:none!important}
+#lttSiteHeader nav{display:flex!important;align-items:center!important;justify-content:center!important;gap:clamp(10px,2vw,30px)!important;flex:1 1 auto!important}
+#lttSiteHeader nav a{white-space:nowrap!important}
+#lttSiteHeader .ltt-nav-tools{flex:0 0 auto!important}
+body.ltt-has-global-nav{padding-top:88px!important}
+@media(max-width:850px){#lttSiteHeader .ltt-nav-inner{min-height:68px!important;padding:8px 14px!important;gap:10px!important}#lttSiteHeader #lttHeaderLogo{width:44px!important;height:44px!important}#lttSiteHeader nav{display:none!important}#lttSiteHeader #lttMobileToggle{display:inline-flex!important}body.ltt-has-global-nav{padding-top:76px!important}}
+</style>
+
+</head>
+<body id="home">
+
+<style id="ltt-shared-site-style">
+  body { padding-top:0!important; }
+  body > header#mainHeader, body > header:not(#lttSiteHeader) { display:none!important; }
+  #lttSiteHeader{position:fixed;inset:0 0 auto 0;z-index:99990;color:#fff;background:rgba(5,20,48,.96);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.13);box-shadow:0 8px 28px #0003;font-family:Inter,Arial,sans-serif}
+  #lttSiteHeader .ltt-nav-inner{max-width:1280px;margin:auto;min-height:76px;padding:10px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+  #lttSiteHeader .ltt-brand{display:flex;align-items:center;gap:11px;color:white;text-decoration:none;min-width:190px}
+  #lttSiteHeader .ltt-brand img{width:48px;height:48px;object-fit:contain;border-radius:13px;background:#fff;padding:3px;box-shadow:0 5px 18px #0004}
+  #lttSiteHeader .ltt-brand-mark{width:45px;height:45px;border-radius:14px;background:linear-gradient(135deg,#0b3b8c,#059669);display:grid;place-items:center;font-size:22px;box-shadow:0 5px 15px #0004}
+  #lttSiteHeader .ltt-brand strong{display:block;font-size:15px;letter-spacing:.06em;font-weight:900;line-height:1.2}
+  #lttSiteHeader .ltt-brand small{display:block;color:#b8c9df;font-size:9px;letter-spacing:.16em;text-transform:uppercase;margin-top:3px}
+  #lttSiteHeader nav{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}
+  #lttSiteHeader nav a{color:#eaf2ff;text-decoration:none;font-size:12px;font-weight:800;padding:10px 13px;border-radius:999px;transition:.2s}
+  #lttSiteHeader nav a:hover,#lttSiteHeader nav a.active{color:#fff;background:linear-gradient(135deg,#059669,#10b981)}
+  #lttSiteHeader .ltt-nav-tools{display:flex;align-items:center;gap:8px}
+  #lttCurrencyGlobal{border:1px solid #ffffff55;background:#ffffff18;color:white;border-radius:999px;padding:9px 12px;font-size:11px;font-weight:800;outline:none}
+  #lttCurrencyGlobal option{color:#111827}
+  #lttMobileToggle{display:none;border:1px solid #ffffff44;background:#ffffff12;color:white;border-radius:10px;padding:9px 12px;font-size:18px}
+  #lttMobileMenu{display:none;padding:5px 20px 16px;background:#07193d}
+  #lttMobileMenu a{display:block;color:#fff;text-decoration:none;padding:11px 8px;border-bottom:1px solid #ffffff16;font-size:13px;font-weight:700}
+  body.ltt-has-global-nav{padding-top:76px!important}
+  @media(max-width:900px){#lttSiteHeader .ltt-nav-inner{min-height:68px;padding:8px 14px}#lttSiteHeader nav{display:none}#lttMobileToggle{display:block}#lttSiteHeader .ltt-brand{min-width:0}body.ltt-has-global-nav{padding-top:68px!important}#lttMobileMenu.open{display:block}}
+  #lttGlobalAssistant{position:fixed;right:20px;bottom:20px;z-index:99999;font-family:Inter,Arial,sans-serif}
+  #lttAssistantToggle{display:flex;align-items:center;gap:10px;border:1px solid #ffffff55;border-radius:999px;padding:9px 18px 9px 10px;background:linear-gradient(135deg,#082b63,#087b68);color:white;font-weight:900;box-shadow:0 12px 30px #06132966;cursor:pointer;transition:transform .2s,box-shadow .2s}
+  #lttAssistantToggle:hover{transform:translateY(-3px);box-shadow:0 16px 34px #06132980}
+  .ltt-assistant-avatar{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#d8fff1,#fff);color:#075985;border:2px solid #9ff2d1;box-shadow:inset 0 0 0 2px #fff;font-size:20px}
+  .ltt-assistant-toggle-text{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;font-size:12px}
+  .ltt-assistant-toggle-text small{font-size:9px;font-weight:600;color:#c5f8e8;margin-top:3px;letter-spacing:.04em}
+  #lttAssistantPanel{display:none;width:min(340px,calc(100vw - 30px));margin-bottom:12px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 18px 55px #06132966;border:1px solid #dbe5ef}
+  #lttAssistantPanel.open{display:block}
+  #lttAssistantTop{padding:17px 18px;background:linear-gradient(120deg,#071b3b,#075c59);color:#fff;font-weight:900;font-size:16px}
+  #lttAssistantTop small{display:block;color:#b7e9dc;font-size:10px;font-weight:500;margin-top:5px}
+  #lttAssistantBody{padding:17px;color:#334155;font-size:12px;line-height:1.55}
+  .ltt-contact-action{display:flex;align-items:center;gap:11px;padding:12px 13px;margin-top:9px;border-radius:12px;text-decoration:none;color:#10233f;background:#f1f6fa;border:1px solid #e0e8ef;font-weight:800;font-size:12px;transition:.18s}
+  .ltt-contact-action:hover{transform:translateY(-1px);background:#e8f7f2;border-color:#a7e7d2}
+  .ltt-contact-action .ltt-contact-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#d9f7eb;font-size:17px}
+  .ltt-contact-action small{display:block;color:#64748b;font-size:10px;font-weight:500;margin-top:2px}
+  #lttAssistantClose{float:right;background:#ffffff20;color:white;border:0;border-radius:8px;padding:4px 8px;cursor:pointer}
+  #lttSharedFooter{background:radial-gradient(ellipse at 15% 0%,#164477 0%,transparent 38%),linear-gradient(135deg,#06152f,#092d4c 60%,#064e49);color:#d8e5f3;padding:42px 20px 18px;font-family:Inter,Arial,sans-serif;border-top:3px solid #10b981}
+  #lttSharedFooter .ltt-footer-wrap{max-width:1180px;margin:auto}
+  #lttSharedFooter .ltt-footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1.2fr;gap:34px;padding-bottom:28px;border-bottom:1px solid #ffffff22}
+  #lttSharedFooter .ltt-footer-brand{display:flex;align-items:center;gap:13px}
+  #lttSharedFooter .ltt-footer-brand img{width:62px;height:62px;object-fit:contain;border-radius:16px;background:#fff;padding:4px}
+  #lttSharedFooter .ltt-footer-brand strong{display:block;color:#fff;font-size:17px;letter-spacing:.04em}
+  #lttSharedFooter .ltt-footer-brand small{display:block;color:#9fc4d6;font-size:9px;letter-spacing:.16em;margin-top:4px}
+  #lttSharedFooter p{font-size:11px;line-height:1.7;color:#c0d0e0;max-width:390px;margin:14px 0 0}
+  #lttSharedFooter h3{font-size:11px;letter-spacing:.14em;color:#79e5c0;margin:5px 0 13px}
+  #lttSharedFooter .ltt-footer-links{display:grid;gap:9px}
+  #lttSharedFooter a{color:#e2edf7;text-decoration:none;font-size:11px;font-weight:650}
+  #lttSharedFooter a:hover{color:#7af0c4}
+  #lttSharedFooter .ltt-footer-contact{display:grid;gap:10px}
+  #lttSharedFooter .ltt-footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:18px;font-size:10px;color:#9fb3c8}
+  #lttSharedFooter .ltt-dev-button{display:inline-flex;align-items:center;gap:7px;border:1px solid #55d6ad88;background:#0b806a33;color:#fff;padding:8px 13px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.02em}
+  #lttSharedFooter .ltt-dev-button:hover{background:#0b806a;color:#fff}
+  /* Hide the old page-specific assistant buttons, docks and footers: one shared version is used everywhere. */
+  .ltr-assistant-btn,.ltr-assistant-panel,#ltrToggleAssistantBtn,#ltrFloatAssistantBtn,#ltrFooterAssistantBtn,#ltrCircleAssistantBtn,.ltr-float-dock,.ltr-float-row,.ltr-float-row-container,.ltr-main-footer,body footer:not(#lttSharedFooter){display:none!important}
+</style>
+<style id="ltt-nav-v3-css">
+#lttSiteHeader{display:block!important;position:fixed!important;z-index:100500!important;top:0!important;left:0!important;right:0!important;transform:none!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.2)!important;border-radius:0!important;background:linear-gradient(105deg,rgba(10,25,49,.94),rgba(25,48,75,.88),rgba(20,53,60,.88))!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;box-shadow:0 10px 30px rgba(0,0,0,.2)!important;font-family:Inter,Arial,sans-serif!important}
+#lttSiteHeader .ltt-nav-inner{min-height:78px!important;max-width:1180px!important;margin:0 auto!important;padding:10px 22px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:20px!important}
+#lttSiteHeader .ltt-brand{display:flex!important;align-items:center!important;gap:11px!important;min-width:230px!important;text-decoration:none!important;color:#fff!important}
+#lttSiteHeader .ltt-brand-mark{width:40px!important;height:40px!important;display:grid!important;place-items:center!important;flex:none!important;border-radius:11px!important;background:linear-gradient(145deg,#10b981,#0b5b86)!important;color:white!important;font-size:24px!important;font-weight:900!important;transform:skew(-8deg)!important;box-shadow:0 5px 15px #0003!important}
+#lttSiteHeader #lttHeaderLogo{width:42px!important;height:42px!important;object-fit:contain!important;border-radius:9px!important;background:rgba(255,255,255,.08)!important}
+#lttSiteHeader .ltt-brand strong{display:block!important;font-family:Georgia,serif!important;font-style:italic!important;font-size:23px!important;line-height:1.05!important;letter-spacing:.01em!important;color:#fff!important}
+#lttSiteHeader .ltt-brand small{display:block!important;margin-top:4px!important;font-size:9px!important;font-weight:800!important;letter-spacing:.13em!important;color:#8ce8c5!important;white-space:nowrap!important}
+#lttSiteHeader nav{display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;flex:1 1 auto!important;white-space:nowrap!important}
+#lttSiteHeader nav a,#lttSiteHeader #lttMobileMenu a{padding:10px 14px!important;border-radius:999px!important;color:#f7fbff!important;text-decoration:none!important;font-size:12px!important;font-weight:750!important;transition:background .2s,color .2s!important}
+#lttSiteHeader nav a:hover,#lttSiteHeader #lttMobileMenu a:hover{background:rgba(16,185,129,.2)!important;color:#9af2d0!important}
+#lttSiteHeader nav a.is-current{background:#10b981!important;color:white!important;box-shadow:0 5px 15px rgba(16,185,129,.24)!important}
+#lttSiteHeader .ltt-nav-tools{display:flex!important;align-items:center!important;gap:10px!important;min-width:112px!important;justify-content:flex-end!important}
+#lttSiteHeader #lttCurrencyGlobal{min-width:94px!important;padding:8px 13px!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:999px!important;background:rgba(255,255,255,.12)!important;color:#fff!important;font-size:11px!important;font-weight:850!important;outline:none!important;cursor:pointer!important}
+#lttSiteHeader #lttCurrencyGlobal option{background:#10213b!important;color:#fff!important}
+#lttSiteHeader #lttMobileToggle{display:none!important;border:1px solid #ffffff44!important;background:#ffffff12!important;color:white!important;border-radius:10px!important;padding:8px 11px!important;font-size:19px!important}
+#lttSiteHeader #lttMobileMenu{display:none!important;padding:0 14px 14px!important;flex-wrap:wrap!important;gap:4px!important}
+#lttSiteHeader #lttMobileMenu.open{display:flex!important}
+#mainHeader,body>header:not(#lttSiteHeader){display:none!important}
+@media(max-width:850px){#lttSiteHeader{width:100%!important;top:0!important;left:0!important;right:0!important;transform:none!important}#lttSiteHeader .ltt-nav-inner{min-height:66px!important;padding:8px 12px!important;gap:8px!important}#lttSiteHeader .ltt-brand{min-width:0!important;gap:7px!important}#lttSiteHeader .ltt-brand strong{font-size:19px!important}#lttSiteHeader .ltt-brand small{font-size:7px!important;letter-spacing:.08em!important}#lttSiteHeader nav{display:none!important}#lttSiteHeader .ltt-nav-tools{min-width:0!important}#lttSiteHeader #lttMobileToggle{display:inline-flex!important}#lttSiteHeader #lttMobileMenu{display:none!important}#lttSiteHeader #lttMobileMenu.open{display:flex!important}}
+@media(max-width:420px){#lttSiteHeader .ltt-brand strong{font-size:16px!important}#lttSiteHeader .ltt-brand small{font-size:6px!important}#lttSiteHeader #lttHeaderLogo,#lttSiteHeader .ltt-brand-mark{width:34px!important;height:34px!important}#lttSiteHeader #lttCurrencyGlobal{min-width:75px!important;padding:7px 8px!important;font-size:10px!important}}
+body{scroll-padding-top:100px!important}
+</style>
+<header id="lttSiteHeader">
+ <div class="ltt-nav-inner">
+  <a class="ltt-brand" href="index.html">
+   <span class="ltt-brand-mark" id="lttHeaderFallback">✦</span><img id="lttHeaderLogo" src="photo/Locations/logo.png" alt="Lahiru Tours logo" onerror="this.style.display='none';document.getElementById('lttHeaderFallback').style.display='grid'">
+   <span><strong>LAHIRU TOURS</strong><small>&amp; TRAVEL · SRI LANKA</small></span>
+  </a>
+  <nav aria-label="Main navigation"><a data-page="home" href="index.html">Home</a><a data-page="plan" href="plan.html">Plan</a><a data-page="destination" href="destination.html">Destination</a><a data-page="gallery" href="gallery.html">Gallery</a><a data-page="contact" href="contact.html">Contact</a></nav>
+  <div class="ltt-nav-tools"><select id="lttCurrencyGlobal" aria-label="Currency"><option>USD</option><option>LKR</option><option>EUR</option><option>GBP</option><option>INR</option><option>JPY</option><option>AUD</option><option>CAD</option><option>SGD</option><option>CHF</option></select><button id="lttMobileToggle" type="button" aria-label="Open menu">☰</button></div>
+ </div>
+ <div id="lttMobileMenu"><a href="index.html">Home</a><a href="plan.html">Plan</a><a href="destination.html">Destination</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></div>
+</header>
+
+
+
+  <!-- ===================================================================== -->
+  <!-- NAVBAR                                                                -->
+  <!-- ===================================================================== -->
+  <header id="mainHeader" class="fixed top-0 left-0 right-0 z-40 header-transparent transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20 gap-3">
+        <a href="#home" class="flex items-center gap-2.5 shrink-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center overflow-hidden shrink-0">
+            <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow">
+              <path d="M9 14L23 8L18 34L36 28L34 38L8 46L9 14Z" fill="#FFFFFF" />
+              <path d="M27 12L46 6L41 29L49 27L47 35L31 40L35 19L25 22L27 12Z" fill="#10B981" />
+              <path d="M10 49C18 46 29 45 47 41" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="font-script font-bold text-2xl sm:text-[28px] text-white tracking-wide leading-none drop-shadow">
+              Lahiru
+            </span>
+            <div class="flex flex-col justify-center leading-none">
+              <span class="font-sans font-extrabold text-[10px] sm:text-[11px] text-white tracking-[0.12em] uppercase whitespace-nowrap">
+                TOURS &amp; TRAVEL
+              </span>
+              <span class="font-sans font-semibold text-[8px] sm:text-[8.5px] tracking-[0.16em] text-emerald-300 uppercase whitespace-nowrap mt-0.5">
+                YOUR JOURNEY · OUR PRIORITY
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center space-x-1.5 xl:space-x-2.5 font-sans font-semibold text-[12.5px] xl:text-[13px] text-white/95 whitespace-nowrap shrink-0">
+          <a href="#home" class="nav-pill px-3 py-1.5 rounded-full hover:bg-brand-royal/50 hover:text-white transition">Home</a>
+          <a href="plan.html" class="nav-pill px-3 py-1.5 rounded-full hover:bg-brand-royal/50 hover:text-white transition">Plan Your Tour</a>
+          <a href="#lahiru-destinations-map" class="nav-pill is-active px-3.5 py-1.5 rounded-full transition">Destinations</a>
+          <a href="#lahiru-month-by-month" class="nav-pill px-3 py-1.5 rounded-full hover:bg-brand-royal/50 hover:text-white transition">By Month</a>
+          <a href="#lahiru-cta-footer" class="nav-pill px-3 py-1.5 rounded-full hover:bg-brand-royal/50 hover:text-white transition">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="flex items-center gap-1.5 bg-white/12 hover:bg-brand-royal/45 backdrop-blur-md transition px-3 py-1.5 rounded-full border border-white/25 text-white shadow-sm">
+            <i class="fa-solid fa-globe text-emerald-300 text-[11px]"></i>
+            <select id="currencySelector" aria-label="Select Currency" class="currency-select-clean bg-transparent text-white font-sans font-bold focus:outline-none cursor-pointer text-xs pr-4"><option value="USD">USD</option><option value="LKR">LKR</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="INR">INR</option><option value="JPY">JPY</option><option value="AUD">AUD</option><option value="CAD">CAD</option><option value="SGD">SGD</option><option value="CHF">CHF</option></select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- DESTINATIONS HERO BANNER                                              -->
+  <!-- ===================================================================== -->
+  <section class="ltr-dest-hero">
+    <div class="ltr-dest-hero-inner">
+      <div class="ltr-dest-kicker">TOP TOUR DESTINATIONS · LAHIRU TOURS AND TRAVEL</div>
+      <h1 class="ltr-dest-h1">Explore the rich culture, history and nature of Sri Lanka</h1>
+      <p class="ltr-dest-sub">
+        The island is only 430 km top to bottom. Beaches, jungles, mountains and ancient cities are never more than a few hours apart.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE FILTERABLE SRI LANKA MAP                                  -->
+  <!-- ===================================================================== -->
+  <section id="lahiru-destinations-map" class="ltr-map-explorer-sec">
+    <div class="ltr-map-explorer-inner">
+      <!-- Left Column: Category Pills + Selected Destination Card -->
+      <div>
+        <div class="ltr-filter-pills-wrap" id="ltrCategoryFilterRow">
+          <button type="button" class="ltr-cat-pill is-active" data-filter-cat="All places">All places</button>
+          <button type="button" class="ltr-cat-pill" data-filter-cat="Culture & Heritage">🏛️ Culture &amp; Heritage</button>
+          <button type="button" class="ltr-cat-pill" data-filter-cat="Hill Country">⛰️ Hill Country</button>
+          <button type="button" class="ltr-cat-pill" data-filter-cat="Beaches">🏖️ Beaches</button>
+          <button type="button" class="ltr-cat-pill" data-filter-cat="Wildlife">🐘 Wildlife</button>
+          <button type="button" class="ltr-cat-pill" data-filter-cat="Adventure">🚣 Adventure</button>
+        </div>
+
+        <div class="ltr-selected-place-card" id="ltrSelectedPlaceCard"></div>
+      </div>
+
+      <!-- Right Column: Upright Full-Height Sri Lanka Map with Category Markers -->
+      <div class="ltr-map-panel-box">
+        <div class="ltr-map-top-bar">
+          <span id="ltrMapActiveFilterLabel">📍 Showing: All places (18 marked locations)</span>
+          <span style="color:#059669;">&lt;3d: Per-KM LKR · 3+d: USD Day Package</span>
+        </div>
+
+        <div class="ltr-sl-map-stage" id="ltrMapStage">
+          <img
+            src="photo/Locations/Map.png"
+            alt="Sri Lanka Full Map"
+            class="ltr-map-base"
+          />
+          <div id="ltrMapMarkersLayer"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- WHERE TO GO, MONTH BY MONTH (JAN - DEC)                               -->
+  <!-- ===================================================================== -->
+  <section id="lahiru-month-by-month" class="ltr-month-sec">
+    <div class="ltr-month-inner">
+      <div class="ltr-sec-kicker">SEASONAL GUIDE</div>
+      <h2 class="ltr-sec-h2">WHERE TO GO, MONTH BY MONTH</h2>
+
+      <div class="ltr-month-tabs" id="ltrMonthTabs">
+        <button type="button" class="ltr-m-tab" data-month="JAN">JAN</button>
+        <button type="button" class="ltr-m-tab" data-month="FEB">FEB</button>
+        <button type="button" class="ltr-m-tab" data-month="MAR">MAR</button>
+        <button type="button" class="ltr-m-tab" data-month="APR">APR</button>
+        <button type="button" class="ltr-m-tab" data-month="MAY">MAY</button>
+        <button type="button" class="ltr-m-tab" data-month="JUN">JUN</button>
+        <button type="button" class="ltr-m-tab" data-month="JUL">JUL</button>
+        <button type="button" class="ltr-m-tab" data-month="AUG">AUG</button>
+        <button type="button" class="ltr-m-tab" data-month="SEP">SEP</button>
+        <button type="button" class="ltr-m-tab" data-month="OCT">OCT</button>
+        <button type="button" class="ltr-m-tab" data-month="NOV">NOV</button>
+        <button type="button" class="ltr-m-tab is-active" data-month="DEC">DEC</button>
+      </div>
+
+      <div class="ltr-month-grid">
+        <div class="ltr-month-info-card" id="ltrMonthInfoCard"></div>
+        <div>
+          <div style="font-size:10.5px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#64748B;margin-bottom:10px;" id="ltrBestPlacesLabel">
+            BEST PLACES TO GO IN DECEMBER
+          </div>
+          <div class="ltr-month-places-stack" id="ltrMonthPlacesStack"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- CATEGORY SECTIONS: CULTURE & HERITAGE, HILL COUNTRY, BEACHES, WILDLIFE, ADVENTURE -->
+  <!-- ===================================================================== -->
+  <section id="lahiru-category-sections" class="ltr-categories-sec">
+    <div class="ltr-categories-inner" id="ltrCategoriesContainer"></div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- BOTTOM-RIGHT CIRCLED ASSISTANT / WHATSAPP / MORE STACK                -->
+  <!-- ===================================================================== -->
+  <div class="ltr-circled-float-stack" aria-label="Lahiru Assistant & Quick Contact">
+    <div class="ltr-assistant-popup-card" id="ltrAssistantPopup">
+      <div class="ltr-assistant-popup-hdr">
+        <span><i class="fa-solid fa-robot text-emerald-600 mr-1.5"></i>Lahiru Assistant</span>
+        <button type="button" id="ltrCloseAssistantPopup" style="background:none;border:none;color:#64748B;font-size:15px;font-weight:900;cursor:pointer;">×</button>
+      </div>
+      <div class="ltr-assistant-log" id="ltrAssistantLog">
+        <div class="ltr-msg-bot">
+          Ayubowan! Ask me about Sri Lanka destinations, distances from Colombo, or &lt;3d per-km LKR / 3+d USD day-package prices.
+        </div>
+      </div>
+      <form class="ltr-assistant-form" id="ltrAssistantForm">
+        <input
+          type="text"
+          id="ltrAssistantInput"
+          class="ltr-assistant-input"
+          placeholder="Ask Lahiru Assistant..."
+        />
+        <button type="submit" class="ltr-assistant-send">Send</button>
+      </form>
+    </div>
+
+    <button type="button" id="ltrCircleAssistantBtn" class="ltr-float-row-item">
+      <span class="ltr-float-pill-label">Lahiru Assistant</span>
+      <span class="ltr-float-circle-icon" style="background: linear-gradient(135deg, #0B2559 0%, #059669 100%);">
+        <i class="fa-solid fa-robot text-sm"></i>
+      </span>
+    </button>
+
+    <a id="ltrCircleWaLink" href="https://wa.me/94715590699" target="_blank" rel="noopener noreferrer" class="ltr-float-row-item">
+      <span class="ltr-float-pill-label">WhatsApp</span>
+      <span class="ltr-float-circle-icon" style="background: #25D366;">
+        <i class="fa-brands fa-whatsapp text-lg"></i>
+      </span>
+    </a>
+
+    <div class="ltr-float-row-item" style="cursor:default;">
+      <span class="ltr-float-pill-label">More</span>
+      <div class="ltr-float-more-group">
+        <a href="mailto:lahirustours@example.com" class="ltr-more-mini-btn" style="background: #1D4ED8;" title="Send by Email">
+          <i class="fa-solid fa-envelope text-[11px]"></i>
+        </a>
+        <button type="button" id="ltrMoreAssistantBtn" class="ltr-more-mini-btn" style="background: #0B2559;" title="Open Lahiru Assistant">
+          <i class="fa-solid fa-comment-dots text-[11px]"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ROYAL BLUE FOOTER                                                     -->
+  <!-- ===================================================================== -->
+  <footer id="lahiru-cta-footer" class="ltr-main-footer">
+    <div class="ltr-footer-container">
+      <div class="ltr-footer-top">
+        <div>
+          <div style="font-family:'Caveat',cursive;font-size:28px;font-weight:700;color:#FFFFFF;line-height:1;">
+            Lahiru <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:800;letter-spacing:0.1em;color:#6EE7B7;">TOURS &amp; TRAVEL</span>
+          </div>
+          <div style="font-size:9px;letter-spacing:0.14em;color:#94A3B8;text-transform:uppercase;margin-top:4px;">
+            YOUR JOURNEY · OUR PRIORITY
+          </div>
+          <p class="ltr-f-desc">
+            Private Sri Lanka tours with your own driver. Clear per-km LKR (&lt;3 days) and day-package USD (3+ days) prices.
+          </p>
+          <div class="ltr-f-script">Let’s explore together</div>
+        </div>
+
+        <div>
+          <h3 class="ltr-f-head">EXPLORE</h3>
+          <ul class="ltr-f-list">
+            <li><a href="#home">Home</a></li>
+            <li><a href="plan.html">Plan Your Tour</a></li>
+            <li><a href="#lahiru-destinations-map">Destinations</a></li>
+            <li><a href="#lahiru-month-by-month">Month by Month</a></li>
+            <li><a href="#lahiru-cta-footer">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="ltr-f-head">CATEGORIES</h3>
+          <ul class="ltr-f-list">
+            <li>🏛️ Culture &amp; Heritage</li>
+            <li>⛰️ Hill Country</li>
+            <li>🏖️ Beaches</li>
+            <li>🐘 Wildlife</li>
+            <li>🚣 Adventure</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="ltr-f-head">CONTACT US</h3>
+          <ul class="ltr-f-list">
+            <li>📞 <a href="tel:+94715590699">+94 71 559 0699</a></li>
+            <li>💬 <a href="https://wa.me/94715590699" target="_blank" rel="noopener noreferrer">wa.me/94715590699</a></li>
+            <li>✉️ <a href="mailto:lahirustours@example.com">lahirustours@example.com</a></li>
+            <li>📍 Sri Lanka · Private Chauffeur &amp; Tours</li>
+            <li>★ 5.0 on Google</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ltr-f-bottom">
+        <span>© 2026 Lahiru Tours And Travel. Your journey · Our priority.</span>
+        <a
+          href="https://your-portfolio-link.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ltr-dev-credit-btn"
+        >
+          <span>Designed and developed by</span>
+          <strong>Kaveesha B. Wijewardana</strong>
+          <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const mainHeader = document.getElementById("mainHeader");
+      const currSelector = document.getElementById("currencySelector");
+
+      const LKR_PER_USD = 295;
+      const CURRENCIES = {
+        USD: { symbol: "$", rate: 1 },
+        JPY: { symbol: "¥", rate: 150 },
+        INR: { symbol: "₹", rate: 84.5 },
+        EUR: { symbol: "€", rate: 0.92 },
+        GBP: { symbol: "£", rate: 0.79 },
+        CHF: { symbol: "CHF ", rate: 0.88 },
+        LKR: { symbol: "Rs ", rate: LKR_PER_USD }
+      };
+
+      // Base budget car reference (Alto: Rs 100/km under 3 days, $55/day for 3+ days)
+      const BASE_UNDER3_LKR_PER_KM = 100;
+      const BASE_OVER3_USD_PER_DAY = 55;
+
+      let currCode = "USD";
+
+      function formatFromUsd(usdAmount) {
+        const c = CURRENCIES[currCode] || CURRENCIES.USD;
+        return c.symbol + Math.round(usdAmount * c.rate).toLocaleString("en-US");
+      }
+
+      // Calculates tour price using the exact rule:
+      // < 3 days => per-km LKR rate (converted to selected currency)
+      // >= 3 days => USD day package rate (converted to selected currency)
+      function calcTourPrice(days, roundTripKm) {
+        if (days < 3) {
+          const totalLkr = roundTripKm * BASE_UNDER3_LKR_PER_KM;
+          const usdEquiv = totalLkr / LKR_PER_USD;
+          return {
+            priceText: `from ${formatFromUsd(usdEquiv)}`,
+            basisText: `${days}d · ${roundTripKm}km @ Rs ${BASE_UNDER3_LKR_PER_KM}/km`
+          };
+        } else {
+          const totalUsd = days * BASE_OVER3_USD_PER_DAY;
+          return {
+            priceText: `from ${formatFromUsd(totalUsd)}`,
+            basisText: `${days} days @ $${BASE_OVER3_USD_PER_DAY}/day`
+          };
+        }
+      }
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (!mainHeader) return;
+          if (window.scrollY > 24) {
+            mainHeader.classList.remove("header-transparent");
+            mainHeader.classList.add("header-scrolled");
+          } else {
+            mainHeader.classList.add("header-transparent");
+            mainHeader.classList.remove("header-scrolled");
+          }
+        },
+        { passive: true }
+      );
+
+      // Category marker styles
+      const CAT_META = {
+        "Culture & Heritage": { color: "#D97706", icon: "🏛️" },
+        "Hill Country": { color: "#059669", icon: "⛰️" },
+        "Beaches": { color: "#0284C7", icon: "🏖️" },
+        "Wildlife": { color: "#15803D", icon: "🐘" },
+        "Adventure": { color: "#EA580C", icon: "🚣" }
+      };
+
+      // Coordinates mapped to upright Sri Lanka (x: West 25% -> East 78%, y: North 9% -> South 91%)
+      const DESTINATIONS = [
+        // CULTURE & HERITAGE
+        {
+          id: "sigiriya",
+          name: "Sigiriya",
+          category: "Culture & Heritage",
+          x: 48.9,
+          y: 47.1,
+          distColombo: "From Colombo: 166 km · 4 hrs",
+          bestTime: "Best: Jan – Apr",
+          desc: "The legendary Lion Rock fortress rising 200m above the jungle. Climb at sunrise for magic views.",
+          mustDo: ["Lion Rock climb", "Pidurangala sunrise", "Village tour by bullock cart"],
+          img: "photo/Locations/sigiriya.png",
+          tours: [
+            { title: "Grand Island Explorer", days: 7, km: 1180 },
+            { title: "Cultural Triangle Discovery", days: 4, km: 560 },
+            { title: "Sigiriya & Dambulla Day Tour", days: 1, km: 332 }
+          ]
+        },
+        {
+          id: "colombo",
+          name: "Colombo",
+          category: "Culture & Heritage",
+          x: 23.9,
+          y: 71.1,
+          distColombo: "Capital city · Airport 32 km (45 min)",
+          bestTime: "Best: Dec – Mar",
+          desc: "The buzzing commercial capital — street food at Galle Face, colonial landmarks and the Lotus Tower skyline.",
+          mustDo: ["Galle Face sunset walk", "Pettah & Fort heritage walk", "Lotus Tower observation deck"],
+          img: "photo/Locations/colombo.jpg",
+          tours: [
+            { title: "Colombo City Day Experience", days: 1, km: 95 },
+            { title: "West & South Heritage Loop", days: 3, km: 410 }
+          ]
+        },
+        {
+          id: "anuradhapura",
+          name: "Anuradhapura",
+          category: "Culture & Heritage",
+          x: 38.9,
+          y: 38.8,
+          distColombo: "From Colombo: 207 km · 4.5 hrs",
+          bestTime: "Best: May – Sep",
+          desc: "Sri Lanka's first ancient kingdom — giant white stupas and the 2,300-year-old sacred Jaya Sri Maha Bodhi tree.",
+          mustDo: ["Jaya Sri Maha Bodhi temple", "Ruwanwelisaya stupa", "Mihintale rock sanctuary"],
+          img: "photo/Locations/anuradhapura.jpg",
+          tours: [
+            { title: "Ancient Kingdoms Heritage Tour", days: 4, km: 620 },
+            { title: "Anuradhapura Day Trip", days: 2, km: 414 }
+          ]
+        },
+        {
+          id: "dambulla",
+          name: "Dambulla",
+          category: "Culture & Heritage",
+          x: 45.8,
+          y: 49.4,
+          distColombo: "From Colombo: 147 km · 3.5 hrs",
+          bestTime: "Best: Jan – Apr",
+          desc: "UNESCO Golden Cave Temple packed with 150+ Buddha statues and intricate ancient painted rock ceilings.",
+          mustDo: ["Golden Cave Temple", "Golden Buddha statue", "Namuna spice garden"],
+          img: "photo/Locations/dambulla.jpg",
+          tours: [
+            { title: "Sigiriya & Dambulla Day Tour", days: 1, km: 294 },
+            { title: "Cultural Triangle Discovery", days: 4, km: 560 }
+          ]
+        },
+        {
+          id: "polonnaruwa",
+          name: "Polonnaruwa",
+          category: "Culture & Heritage",
+          x: 55.5,
+          y: 47.5,
+          distColombo: "From Colombo: 216 km · 5 hrs",
+          bestTime: "Best: May – Sep",
+          desc: "Medieval royal city with atmospheric ruins and stone carvings — best explored at a relaxed pace.",
+          mustDo: ["Gal Vihara rock Buddhas", "Royal Palace & Quadrangle", "Parakrama Samudra lake"],
+          img: "photo/Locations/polonnaruwa.jpg",
+          tours: [
+            { title: "Cultural Triangle Discovery", days: 4, km: 560 },
+            { title: "Polonnaruwa 2-Day Explorer", days: 2, km: 432 }
+          ]
+        },
+        {
+          id: "kandy",
+          name: "Kandy",
+          category: "Culture & Heritage",
+          x: 45.3,
+          y: 62.6,
+          distColombo: "From Colombo: 114 km · 3 hrs",
+          bestTime: "Best: Jan – Apr",
+          desc: "The sacred hill capital and home of the Temple of the Sacred Tooth Relic, set around a serene mountain lake.",
+          mustDo: ["Temple of the Tooth Relic", "Royal Botanic Gardens Peradeniya", "Kandy Lake evening stroll"],
+          img: "photo/Locations/kandy.jpg",
+          tours: [
+            { title: "Kandy Day Excursion", days: 1, km: 228 },
+            { title: "Kandy & Tea Hills Private Tour", days: 3, km: 480 }
+          ]
+        },
+
+        // HILL COUNTRY
+        {
+          id: "nuwara-eliya",
+          name: "Nuwara Eliya",
+          category: "Hill Country",
+          x: 49.7,
+          y: 70.6,
+          distColombo: "From Colombo: 178 km · 5 hrs",
+          bestTime: "Best: Jan – Apr",
+          desc: "Cool misty highlands known as Little England — emerald tea estates, colonial bungalows and mountain gardens.",
+          mustDo: ["Working Ceylon tea factory", "Hakgala & Gregory Lake", "Horton Plains World's End"],
+          img: "photo/Locations/nuwaraeliya.jpg",
+          tours: [
+            { title: "Hill Country & Tea Trail", days: 4, km: 590 },
+            { title: "Nuwara Eliya 2-Day Escape", days: 2, km: 356 }
+          ]
+        },
+        {
+          id: "ella",
+          name: "Ella",
+          category: "Hill Country",
+          x: 56.8,
+          y: 72.5,
+          distColombo: "From Colombo: 210 km · 5.5 hrs",
+          bestTime: "Best: Jan – Apr",
+          desc: "Lush mountain village famous for the Nine Arch Bridge, Little Adam's Peak and misty valley viewpoints.",
+          mustDo: ["Nine Arch Bridge train spot", "Little Adam's Peak hike", "Ravana Falls viewpoint"],
+          img: "photo/Locations/ella.jpg",
+          tours: [
+            { title: "Ella & South Coast Explorer", days: 5, km: 780 },
+            { title: "Hill Country & Tea Trail", days: 4, km: 590 }
+          ]
+        },
+        {
+          id: "haputale",
+          name: "Haputale",
+          category: "Hill Country",
+          x: 54.2,
+          y: 74.9,
+          distColombo: "From Colombo: 195 km · 5 hrs",
+          bestTime: "Best: Jan – Apr",
+          desc: "Panoramic ridge town offering sweeping views down to the southern plains from Lipton's Seat at dawn.",
+          mustDo: ["Lipton's Seat sunrise", "Adisham Monastery", "Diyaluma Falls pools"],
+          img: "photo/Locations/haputale.jpg",
+          tours: [
+            { title: "Highland Ridge Chauffeur Tour", days: 4, km: 570 },
+            { title: "Haputale 2-Day Getaway", days: 2, km: 390 }
+          ]
+        },
+
+        // BEACHES
+        {
+          id: "galle",
+          name: "Galle",
+          category: "Beaches",
+          x: 33.9,
+          y: 91.4,
+          distColombo: "From Colombo: 120 km · 1.5–2 hrs",
+          bestTime: "Best: Dec – Apr",
+          desc: "UNESCO-listed 17th-century Dutch fort with cobblestone lanes, boutique cafes and golden southern beaches.",
+          mustDo: ["Galle Dutch Fort ramparts", "Unawatuna & Jungle Beach", "Japanese Peace Pagoda"],
+          img: "photo/Locations/galle.jpg",
+          tours: [
+            { title: "Galle Day Trip via Expressway", days: 1, km: 240 },
+            { title: "Southern Coast & Galle Escape", days: 3, km: 430 }
+          ]
+        },
+        {
+          id: "mirissa",
+          name: "Mirissa",
+          category: "Beaches",
+          x: 40.5,
+          y: 93.9,
+          distColombo: "From Colombo: 152 km · 2.5 hrs",
+          bestTime: "Best: Dec – Apr",
+          desc: "Palm-fringed crescent bay renowned for whale watching excursions, Coconut Tree Hill and laid-back sunsets.",
+          mustDo: ["Morning whale watching boat", "Coconut Tree Hill", "Parrot Rock sunset"],
+          img: "photo/Locations/mirissa.jpg",
+          tours: [
+            { title: "Mirissa 2-Day Beach Trip", days: 2, km: 304 },
+            { title: "South Coast Beaches Tour", days: 4, km: 540 }
+          ]
+        },
+        {
+          id: "trincomalee",
+          name: "Trincomalee",
+          category: "Beaches",
+          x: 61.5,
+          y: 32.4,
+          distColombo: "From Colombo: 257 km · 6 hrs",
+          bestTime: "Best: May – Sep",
+          desc: "Crystal-clear northeast bays, Nilaveli & Uppuveli sands, Pigeon Island snorkeling and Koneswaram Temple.",
+          mustDo: ["Nilaveli & Pigeon Island", "Koneswaram Temple", "Marble Beach"],
+          img: "photo/Locations/thrincomalee.jpg",
+          tours: [
+            { title: "East Coast Sun & Heritage", days: 5, km: 820 },
+            { title: "Trincomalee 2-Day Coastal Run", days: 2, km: 514 }
+          ]
+        },
+
+        // WILDLIFE
+        {
+          id: "yala",
+          name: "Yala National Park",
+          category: "Wildlife",
+          x: 69.9,
+          y: 84.1,
+          distColombo: "From Colombo: 280 km · 5.5 hrs",
+          bestTime: "Best: Feb – Jul",
+          desc: "Sri Lanka's most famous wildlife reserve — coastal scrub, lagoons, elephants, sloth bears and wild leopards.",
+          mustDo: ["Dawn 4x4 jeep safari", "Spotting leopards & elephants", "Tissa Lake birdwatching"],
+          img: "photo/Locations/yala.jpg",
+          tours: [
+            { title: "Yala 2-Day Safari Trip", days: 2, km: 560 },
+            { title: "Yala Safari & South Loop", days: 4, km: 680 }
+          ]
+        },
+        {
+          id: "udawalawe",
+          name: "Udawalawe",
+          category: "Wildlife",
+          x: 50.4,
+          y: 82.8,
+          distColombo: "From Colombo: 195 km · 4 hrs",
+          bestTime: "Best: All Year (Peak May–Sep)",
+          desc: "Open grasslands and reservoir landscapes offering reliable sightings of large wild elephant herds.",
+          mustDo: ["Udawalawe jeep safari", "Elephant Transit Home", "Sankhapala forest temple"],
+          img: "photo/Locations/udawalawe.jpeg",
+          tours: [
+            { title: "Udawalawe 2-Day Safari", days: 2, km: 390 },
+            { title: "Elephant Safari & Hill Transit", days: 3, km: 490 }
+          ]
+        },
+        {
+          id: "minneriya",
+          name: "Minneriya",
+          category: "Wildlife",
+          x: 52.8,
+          y: 45.3,
+          distColombo: "From Colombo: 185 km · 4.5 hrs",
+          bestTime: "Best: Jun – Oct",
+          desc: "Famous for 'The Gathering' — hundreds of wild elephants congregating around the ancient tank during dry months.",
+          mustDo: ["Afternoon elephant gathering", "Minneriya reservoir safari", "Combine with Sigiriya"],
+          img: "photo/Locations/minneriya.jpg",
+          tours: [
+            { title: "Minneriya 2-Day Elephant Run", days: 2, km: 370 },
+            { title: "Cultural & Elephant Safari", days: 4, km: 610 }
+          ]
+        },
+
+        // ADVENTURE
+        {
+          id: "kitulgala",
+          name: "Kitulgala",
+          category: "Adventure",
+          x: 39.2,
+          y: 69.6,
+          distColombo: "From Colombo: 88 km · 2 hrs",
+          bestTime: "Best: May – Dec",
+          desc: "White-water rafting, canyoning, waterfall abseiling and jungle zip-lining along the rushing Kelani River.",
+          mustDo: ["Kelani River white-water rafting", "Canyoning & waterfall jumps", "Makandawa rainforest trail"],
+          img: "photo/Locations/kitulgala.jpg",
+          tours: [
+            { title: "Kitulgala Adventure Day Trip", days: 1, km: 176 },
+            { title: "Rafting & Highlands Tour", days: 3, km: 440 }
+          ]
+        },
+        {
+          id: "arugam-bay",
+          name: "Arugam Bay",
+          category: "Adventure",
+          x: 78.8,
+          y: 73.1,
+          distColombo: "From Colombo: 316 km · 7 hrs",
+          bestTime: "Best: May – Sep",
+          desc: "World-class surf point breaks, laid-back coastal cafes, surf lessons and Kumana wildlife safaris on the east coast.",
+          mustDo: ["Main Point & Whisky Point surf", "Pottuvil Lagoon boat ride", "Kumana National Park"],
+          img: "photo/Locations/arugambay.jpg",
+          tours: [
+            { title: "Arugam Bay 2-Day Surf Trip", days: 2, km: 632 },
+            { title: "East Coast Surf & Safari", days: 5, km: 860 }
+          ]
+        },
+        {
+          id: "bentota",
+          name: "Bentota",
+          category: "Adventure",
+          x: 27.6,
+          y: 82.8,
+          distColombo: "From Colombo: 80 km · 1.5 hrs",
+          bestTime: "Best: Nov – Apr",
+          desc: "Water-sports hub — jet ski, banana boat, wakeboarding, river safaris and coastal turtle hatcheries.",
+          mustDo: ["Bentota river water sports", "Madu Ganga boat safari", "Kosgoda turtle hatchery"],
+          img: "photo/Locations/bentota.jpg",
+          tours: [
+            { title: "Bentota Water Sports Day Trip", days: 1, km: 160 },
+            { title: "West & South Coast Tour", days: 3, km: 390 }
+          ]
+        }
+      ];
+
+      // Month-by-Month Data (JAN - DEC)
+      const MONTHS_DATA = {
+        JAN: {
+          fullName: "January",
+          badge: "DRY PEAK & THAI PONGAL SEASON",
+          summary: "Dry, sunny skies across the west, south and hill country, Thai Pongal festivities, and prime whale watching off Mirissa.",
+          westSouth: "Sunny & dry (ideal beach weather)",
+          hill: "Crisp & clear (great tea trails)",
+          cultural: "Pleasant & dry (easy rock climbs)",
+          east: "Northeast monsoon showers",
+          highlights: ["Whale watching in Mirissa peaks", "Thai Pongal cultural celebrations", "Dry & clear climbing in Sigiriya & Ella"],
+          bestPlaces: [
+            { name: "Mirissa", note: "Prime whale watching season & calm turquoise bays", img: "photo/Locations/mirissa.jpg" },
+            { name: "Sigiriya", note: "Clear mornings and dry rock paths", img: "photo/Locations/sigiriya.png" },
+            { name: "Nuwara Eliya", note: "Cool highland sunshine & tea estates", img: "photo/Locations/nuwaraeliya.jpg" }
+          ]
+        },
+        FEB: {
+          fullName: "February",
+          badge: "INDEPENDENCE DAY & GOLDEN BEACHES",
+          summary: "Sri Lanka celebrates Independence Day (Feb 4) with warm, sunny beach weather in the south and dry wildlife conditions.",
+          westSouth: "Warm, calm & sunny coast",
+          hill: "Bright mornings, cool nights",
+          cultural: "Warm & dry heritage days",
+          east: "Late monsoon transition",
+          highlights: ["Independence Day celebrations (Feb 4)", "Calm seas for south coast swimming", "Great leopard & elephant tracking"],
+          bestPlaces: [
+            { name: "Galle", note: "Sunny fort walks & southern beaches", img: "photo/Locations/galle.jpg" },
+            { name: "Yala National Park", note: "Dry tracks & active wildlife sightings", img: "photo/Locations/yala.jpg" },
+            { name: "Bentota", note: "Calm river & water-sports weather", img: "photo/Locations/bentota.jpg" }
+          ]
+        },
+        MAR: {
+          fullName: "March",
+          badge: "MAHA SHIVARATRI & WARM COASTS",
+          summary: "Warm tropical sunshine across the island, Maha Shivaratri temple observances, and vibrant southern beach vibes.",
+          westSouth: "Hot, sunny & beach-ready",
+          hill: "Warm days & scenic train rides",
+          cultural: "Warm ancient city exploration",
+          east: "Drying up ahead of summer",
+          highlights: ["Maha Shivaratri sacred temple observances", "Clear visibility on hill country hikes", "Last prime month for southwest beaches"],
+          bestPlaces: [
+            { name: "Ella", note: "Lush green hills & Nine Arch Bridge", img: "photo/Locations/ella.jpg" },
+            { name: "Kandy", note: "Sacred tooth temple & botanical gardens", img: "photo/Locations/kandy.jpg" },
+            { name: "Mirissa", note: "Warm ocean & coastal cafes", img: "photo/Locations/mirissa.jpg" }
+          ]
+        },
+        APR: {
+          fullName: "April",
+          badge: "SINHALA & TAMIL NEW YEAR (AVURUDU)",
+          summary: "Sri Lanka's biggest cultural celebration — Sinhala & Tamil New Year (Avurudu) with traditional games, sweets and family warmth.",
+          westSouth: "Warm & festive coastal days",
+          hill: "April season blooms & cool air",
+          cultural: "Avurudu cultural traditions",
+          east: "Warm & increasingly dry",
+          highlights: ["Sinhala & Tamil New Year (Avurudu) festivities", "Traditional oil anointing & cultural games", "April highland flower & tea season"],
+          bestPlaces: [
+            { name: "Nuwara Eliya", note: "Cool highland escape during April heat", img: "photo/Locations/nuwaraeliya.jpg" },
+            { name: "Kandy", note: "Cultural heart & festive atmosphere", img: "photo/Locations/kandy.jpg" },
+            { name: "Sigiriya", note: "Sunrise fortress climb & village life", img: "photo/Locations/sigiriya.png" }
+          ]
+        },
+        MAY: {
+          fullName: "May",
+          badge: "VESAK LANTERN FESTIVAL & EAST COAST START",
+          summary: "Vesak festival lights up Sri Lanka with glowing lanterns and pandals, while the east coast opens up for sunny beach & surf days.",
+          westSouth: "Southwest monsoon starts (brief showers)",
+          hill: "Lush green & misty hills",
+          cultural: "Vesak lanterns & temple lights",
+          east: "Sunny & dry east coast begins",
+          highlights: ["Vesak lantern & pandal lights across Sri Lanka", "East coast surf & beach season opens", "Rushing rivers for rafting in Kitulgala"],
+          bestPlaces: [
+            { name: "Trincomalee", note: "Crystal-clear northeast waters & Nilaveli", img: "photo/Locations/thrincomalee.jpg" },
+            { name: "Arugam Bay", note: "East coast surf swells start rolling in", img: "photo/Locations/arugambay.jpg" },
+            { name: "Kitulgala", note: "Exciting river rafting season", img: "photo/Locations/kitulgala.jpg" }
+          ]
+        },
+        JUN: {
+          fullName: "June",
+          badge: "POSON FESTIVAL & EAST COAST SUNSHINE",
+          summary: "Poson pilgrimage celebrations and bright, sunny conditions along Sri Lanka's east coast and northern peninsula.",
+          westSouth: "Intermittent monsoon showers",
+          hill: "Emerald tea hills & dramatic clouds",
+          cultural: "Poson festival in Anuradhapura & Mihintale",
+          east: "Prime sunny east coast weather",
+          highlights: ["Poson celebrations marking Buddhism's arrival", "Sunny east coast beaches & Pigeon Island", "Elephant herds gathering in national parks"],
+          bestPlaces: [
+            { name: "Trincomalee", note: "Calm sunny bays & snorkeling", img: "photo/Locations/thrincomalee.jpg" },
+            { name: "Anuradhapura", note: "Ancient sacred stupas & heritage", img: "photo/Locations/anuradhapura.jpg" },
+            { name: "Arugam Bay", note: "Sunny surf days & laid-back coast", img: "photo/Locations/arugambay.jpg" }
+          ]
+        },
+        JUL: {
+          fullName: "July",
+          badge: "ESALA PERAHERA & WILDLIFE GATHERING",
+          summary: "Sri Lanka's grandest cultural procession — the Kandy Esala Perahera — plus prime east coast beaches and wildlife.",
+          westSouth: "Mixed showers / green coast",
+          hill: "Cool hills & scenic rail journeys",
+          cultural: "Esala Perahera cultural season begins",
+          east: "Sunny & dry east coast",
+          highlights: ["Kandy Esala Perahera traditional processions", "East coast surfing & beach relaxation", "Wild elephant herds in dry parks"],
+          bestPlaces: [
+            { name: "Kandy", note: "Esala cultural heritage & lake", img: "photo/Locations/kandy.jpg" },
+            { name: "Arugam Bay", note: "Peak east coast surf & sunshine", img: "photo/Locations/arugambay.jpg" },
+            { name: "Udawalawe", note: "Large elephant herds on open plains", img: "photo/Locations/udawalawe.jpeg" }
+          ]
+        },
+        AUG: {
+          fullName: "August",
+          badge: "KANDY ESALA PERAHERA & ELEPHANT GATHERING",
+          summary: "Full-moon Kandy Esala Perahera with drummers, dancers and fire performers, plus massive elephant gatherings in Minneriya.",
+          westSouth: "Mostly dry breaks & warm air",
+          hill: "Misty peaks & green valleys",
+          cultural: "Grand Kandy Esala Perahera",
+          east: "Sunny & dry east coast",
+          highlights: ["Grand Kandy Esala Perahera finale", "Minneriya elephant gathering at peak", "Great east coast beach & surf days"],
+          bestPlaces: [
+            { name: "Kandy", note: "Esala Perahera cultural spectacle", img: "photo/Locations/kandy.jpg" },
+            { name: "Minneriya", note: "Large wild elephant herds by the tank", img: "photo/Locations/minneriya.jpg" },
+            { name: "Trincomalee", note: "Clear waters & sunny east beaches", img: "photo/Locations/thrincomalee.jpg" }
+          ]
+        },
+        SEP: {
+          fullName: "September",
+          badge: "WILDLIFE PEAK & EAST COAST FINALE",
+          summary: "Incredible wildlife viewing across Sri Lanka's national parks and warm, sunny days on the east coast.",
+          westSouth: "Warm & transitioning",
+          hill: "Lush green tea landscapes",
+          cultural: "Ancient ruins in dry northern plains",
+          east: "Warm & sunny east coast",
+          highlights: ["Peak elephant gatherings in Cultural Triangle", "Final month of peak east coast surf", "Quiet, uncrowded cultural sites"],
+          bestPlaces: [
+            { name: "Minneriya", note: "Elephant gathering & wildlife safaris", img: "photo/Locations/minneriya.jpg" },
+            { name: "Polonnaruwa", note: "Ancient ruins & peaceful trails", img: "photo/Locations/polonnaruwa.jpg" },
+            { name: "Arugam Bay", note: "East coast beaches & surf", img: "photo/Locations/arugambay.jpg" }
+          ]
+        },
+        OCT: {
+          fullName: "October",
+          badge: "INTER-MONSOON & EMERALD HILLS",
+          summary: "Lush green scenery everywhere with inter-monsoon afternoon showers and peaceful, uncrowded travel across the island.",
+          westSouth: "Tropical showers & warm air",
+          hill: "Lush emerald tea hills",
+          cultural: "Green jungle backdrop around ruins",
+          east: "Monsoon transition begins",
+          highlights: ["Vibrant green landscapes after rains", "Fewer crowds at top landmarks", "Waterfall & river scenery at full flow"],
+          bestPlaces: [
+            { name: "Ella", note: "Lush green hills & waterfalls", img: "photo/Locations/ella.jpg" },
+            { name: "Dambulla", note: "Cave temples & lush central plains", img: "photo/Locations/dambulla.jpg" },
+            { name: "Udawalawe", note: "Fresh greenery & elephant safaris", img: "photo/Locations/udawalawe.jpeg" }
+          ]
+        },
+        NOV: {
+          fullName: "November",
+          badge: "DEEPAVALI LIGHTS & SOUTH SEASON STARTS",
+          summary: "Deepavali lights brighten Sri Lanka as the southwest and south coast dry out and welcome sunny beach days.",
+          westSouth: "Warming up & drier days",
+          hill: "Fresh mountain air & mist",
+          cultural: "Deepavali celebrations & temple lights",
+          east: "Northeast monsoon rains",
+          highlights: ["Deepavali festival lights & celebrations", "South coast beaches warming up", "Great value shoulder-season travel"],
+          bestPlaces: [
+            { name: "Galle", note: "Fort cafes, art & southern coast", img: "photo/Locations/galle.jpg" },
+            { name: "Bentota", note: "River safaris & coastal relaxation", img: "photo/Locations/bentota.jpg" },
+            { name: "Haputale", note: "Highland views & Lipton's Seat", img: "photo/Locations/haputale.jpg" }
+          ]
+        },
+        DEC: {
+          fullName: "December",
+          badge: "FESTIVE HIGH SEASON",
+          summary: "Sunny beaches, festive lights in Colombo and Galle, and the start of the Adam's Peak climbing season.",
+          westSouth: "Great weather",
+          hill: "Great weather",
+          cultural: "Mixed / showers",
+          east: "Rainy season",
+          highlights: ["Adam's Peak season opens", "Festive lights in Colombo & Galle", "Whale watching season starts"],
+          bestPlaces: [
+            { name: "Galle", note: "UNESCO-listed Dutch fort with cobbled lanes, boutique cafés and ocean..", img: "photo/Locations/galle.jpg" },
+            { name: "Mirissa", note: "Golden crescent bay, whale watching & sunsets", img: "photo/Locations/mirissa.jpg" },
+            { name: "Ella", note: "Nine Arch Bridge, tea hills & mountain air", img: "photo/Locations/ella.jpg" }
+          ]
+        }
+      };
+
+      let activeFilterCat = "All places";
+      let activePlaceId = "sigiriya";
+      let activeMonthKey = "DEC";
+
+      const filterRowEl = document.getElementById("ltrCategoryFilterRow");
+      const markersLayerEl = document.getElementById("ltrMapMarkersLayer");
+      const selectedPlaceCardEl = document.getElementById("ltrSelectedPlaceCard");
+      const mapActiveFilterLabelEl = document.getElementById("ltrMapActiveFilterLabel");
+
+      function renderMapAndSelectedCard() {
+        const visibleList =
+          activeFilterCat === "All places"
+            ? DESTINATIONS
+            : DESTINATIONS.filter((d) => d.category === activeFilterCat);
+
+        mapActiveFilterLabelEl.textContent =
+          `📍 Showing: ${activeFilterCat} (${visibleList.length} marked location${visibleList.length === 1 ? "" : "s"})`;
+
+        if (!visibleList.some((d) => d.id === activePlaceId) && visibleList.length > 0) {
+          activePlaceId = visibleList[0].id;
+        }
+
+        markersLayerEl.innerHTML = DESTINATIONS.map((d) => {
+          const meta = CAT_META[d.category] || { color: "#0B2559", icon: "📍" };
+          const matchesCat = activeFilterCat === "All places" || d.category === activeFilterCat;
+          const isSelected = d.id === activePlaceId;
+          return `
+            <button
+              type="button"
+              class="ltr-map-marker ${isSelected ? "is-active" : ""} ${!matchesCat ? "is-dimmed" : ""}"
+              style="left: ${d.x}%; top: ${d.y}%; background: ${meta.color};"
+              data-pin-id="${d.id}"
+              title="${d.name} (${d.category})"
+            >
+              <span aria-hidden="true">${meta.icon}</span>
+              <span class="ltr-marker-sr-only">${d.name}</span>
+            </button>
+          `;
+        }).join("");
+
+        const sel = DESTINATIONS.find((d) => d.id === activePlaceId) || visibleList[0];
+        if (!sel) {
+          selectedPlaceCardEl.innerHTML = "";
+          return;
+        }
+
+        const catStyle = CAT_META[sel.category] || { color: "#D97706", icon: "📍" };
+        selectedPlaceCardEl.innerHTML = `
+          <div class="ltr-spc-img-wrap">
+            <img src="${sel.img}" alt="${sel.name}" />
+            <span class="ltr-spc-cat-tag" style="background: ${catStyle.color};">${sel.category}</span>
+            <button type="button" class="ltr-spc-close-btn" id="ltrClearFilterBtn" title="Show All places">×</button>
+          </div>
+          <div class="ltr-spc-body">
+            <h3 class="ltr-spc-title">${sel.name}</h3>
+            <p class="ltr-spc-desc">${sel.desc}</p>
+            <div class="ltr-spc-meta">
+              <span>📅 ${sel.bestTime}</span>
+              <span>🚗 ${sel.distColombo}</span>
+            </div>
+            <div style="font-size:10px;font-weight:800;letter-spacing:0.08em;color:#64748B;text-transform:uppercase;margin-bottom:5px;">MUST DO</div>
+            <ul class="ltr-spc-must-do">
+              ${sel.mustDo.map((m) => `<li>✓ ${m}</li>`).join("")}
+            </ul>
+            <div style="font-size:10px;font-weight:800;letter-spacing:0.08em;color:#64748B;text-transform:uppercase;margin-bottom:6px;">TOURS THAT GO HERE</div>
+            ${sel.tours
+              .map((t) => {
+                const pInfo = calcTourPrice(t.days, t.km);
+                return `
+                  <a href="plan.html?place=${encodeURIComponent(sel.name)}&amp;tour=${encodeURIComponent(t.title)}" class="ltr-spc-tour-link">
+                    <span>${t.title}</span>
+                    <span class="ltr-spc-tour-price-wrap">
+                      <span class="ltr-spc-tour-price">${pInfo.priceText}</span>
+                      <span class="ltr-spc-tour-basis">${pInfo.basisText}</span>
+                    </span>
+                  </a>
+                `;
+              })
+              .join("")}
+          </div>
+        `;
+
+        const clearBtn = document.getElementById("ltrClearFilterBtn");
+        if (clearBtn) {
+          clearBtn.addEventListener("click", () => {
+            activeFilterCat = "All places";
+            filterRowEl.querySelectorAll(".ltr-cat-pill").forEach((b) => {
+              b.classList.toggle("is-active", b.getAttribute("data-filter-cat") === "All places");
+            });
+            renderMapAndSelectedCard();
+          });
+        }
+      }
+
+      filterRowEl.addEventListener("click", (e) => {
+        const btn = e.target.closest(".ltr-cat-pill");
+        if (!btn) return;
+        activeFilterCat = btn.getAttribute("data-filter-cat");
+        filterRowEl.querySelectorAll(".ltr-cat-pill").forEach((b) => {
+          b.classList.toggle("is-active", b === btn);
+        });
+        renderMapAndSelectedCard();
+      });
+
+      markersLayerEl.addEventListener("click", (e) => {
+        const pin = e.target.closest(".ltr-map-marker");
+        if (!pin) return;
+        activePlaceId = pin.getAttribute("data-pin-id");
+        renderMapAndSelectedCard();
+      });
+
+      // Month-by-Month renderer
+      const monthTabsEl = document.getElementById("ltrMonthTabs");
+      const monthInfoCardEl = document.getElementById("ltrMonthInfoCard");
+      const monthPlacesStackEl = document.getElementById("ltrMonthPlacesStack");
+      const bestPlacesLabelEl = document.getElementById("ltrBestPlacesLabel");
+
+      function renderMonthSection() {
+        const m = MONTHS_DATA[activeMonthKey] || MONTHS_DATA.DEC;
+        bestPlacesLabelEl.textContent = `BEST PLACES TO GO IN ${m.fullName.toUpperCase()}`;
+
+        monthInfoCardEl.innerHTML = `
+          <div style="font-family:'Caveat',cursive;font-size:28px;font-weight:700;color:#D97706;line-height:1;">${m.fullName}</div>
+          <h3 style="margin:4px 0 8px;font-size:17px;font-weight:900;color:#0F172A;text-transform:uppercase;">${m.badge}</h3>
+          <p style="margin:0 0 14px;font-size:12.5px;color:#475569;line-height:1.55;">${m.summary}</p>
+
+          <div class="ltr-region-weather-grid">
+            <div class="ltr-rw-box warm">
+              <strong style="display:block;color:#0F172A;">☀️ West &amp; South coast</strong>
+              <span style="color:#475569;font-size:11px;">${m.westSouth}</span>
+            </div>
+            <div class="ltr-rw-box warm">
+              <strong style="display:block;color:#0F172A;">☀️ Hill Country</strong>
+              <span style="color:#475569;font-size:11px;">${m.hill}</span>
+            </div>
+            <div class="ltr-rw-box cool">
+              <strong style="display:block;color:#0F172A;">🏛️ Cultural Triangle</strong>
+              <span style="color:#475569;font-size:11px;">${m.cultural}</span>
+            </div>
+            <div class="ltr-rw-box cool">
+              <strong style="display:block;color:#0F172A;">🏖️ East coast</strong>
+              <span style="color:#475569;font-size:11px;">${m.east}</span>
+            </div>
+          </div>
+
+          <div style="font-size:10px;font-weight:800;letter-spacing:0.1em;color:#64748B;text-transform:uppercase;margin-bottom:6px;">DON'T MISS IN SRI LANKA</div>
+          <ul style="list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:5px;font-size:12px;color:#1E293B;">
+            ${m.highlights.map((h) => `<li><span style="color:#16A34A;font-weight:900;">•</span> ${h}</li>`).join("")}
+          </ul>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a href="plan.html" style="background:#F59E0B;color:#0F172A;font-size:11.5px;font-weight:800;padding:8px 14px;border-radius:10px;text-decoration:none;">
+              📅 Price a 10-day trip
+            </a>
+            <a href="plan.html" style="background:#FFFFFF;color:#0F172A;border:1px solid #CBD5E1;font-size:11.5px;font-weight:700;padding:8px 14px;border-radius:10px;text-decoration:none;">
+              Grand Island Explorer →
+            </a>
+          </div>
+        `;
+
+        monthPlacesStackEl.innerHTML = m.bestPlaces
+          .map(
+            (bp) => `
+            <a href="plan.html?place=${encodeURIComponent(bp.name)}&amp;month=${encodeURIComponent(({JAN:"January",FEB:"February",MAR:"March",APR:"April",MAY:"May",JUN:"June",JUL:"July",AUG:"August",SEP:"September",OCT:"October",NOV:"November",DEC:"December"})[activeMonthKey]||"")}" class="ltr-m-place-card">
+              <img src="${bp.img}" alt="${bp.name}" />
+              <div>
+                <div style="font-size:16px;font-weight:900;margin-bottom:2px;">${bp.name}</div>
+                <div style="font-size:11.5px;color:#E2E8F0;">${bp.note}</div>
+              </div>
+            </a>
+          `
+          )
+          .join("");
+      }
+
+      monthTabsEl.addEventListener("click", (e) => {
+        const tab = e.target.closest(".ltr-m-tab");
+        if (!tab) return;
+        activeMonthKey = tab.getAttribute("data-month");
+        monthTabsEl.querySelectorAll(".ltr-m-tab").forEach((t) => {
+          t.classList.toggle("is-active", t === tab);
+        });
+        renderMonthSection();
+      });
+
+      // Category Sections
+      const categoriesContainerEl = document.getElementById("ltrCategoriesContainer");
+      function renderCategorySections() {
+        const order = ["Culture & Heritage", "Hill Country", "Beaches", "Wildlife", "Adventure"];
+        categoriesContainerEl.innerHTML = order
+          .map((catName) => {
+            const meta = CAT_META[catName] || { color: "#D97706", icon: "📍" };
+            const items = DESTINATIONS.filter((d) => d.category === catName);
+            return `
+              <div>
+                <div class="ltr-cat-group-hdr">
+                  <span class="ltr-cat-bar" style="background: ${meta.color};"></span>
+                  <h3 class="ltr-cat-group-title">${meta.icon} ${catName}</h3>
+                </div>
+                <div class="ltr-cards-grid-3">
+                  ${items
+                    .map(
+                      (item) => `
+                      <article class="ltr-dest-card">
+                        <div class="ltr-dest-card-img">
+                          <img src="${item.img}" alt="${item.name}" loading="lazy" />
+                          <span class="ltr-dist-badge">🚗 ${item.distColombo}</span>
+                        </div>
+                        <div class="ltr-dest-card-body">
+                          <h4 class="ltr-dest-card-title">${item.name}</h4>
+                          <p class="ltr-dest-card-desc">${item.desc}</p>
+                          <div class="ltr-dest-card-best">${item.bestTime}</div>
+                        </div>
+                      </article>
+                    `
+                    )
+                    .join("")}
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      currSelector.addEventListener("change", (e) => {
+        currCode = e.target.value;
+        renderMapAndSelectedCard();
+      });
+
+      // Bottom-right Assistant widget
+      const assistantPopupEl = document.getElementById("ltrAssistantPopup");
+      const assistantLogEl = document.getElementById("ltrAssistantLog");
+      const assistantFormEl = document.getElementById("ltrAssistantForm");
+      const assistantInputEl = document.getElementById("ltrAssistantInput");
+
+      function toggleAssistant(openState) {
+        if (typeof openState === "boolean") {
+          assistantPopupEl.classList.toggle("open", openState);
+        } else {
+          assistantPopupEl.classList.toggle("open");
+        }
+        if (assistantPopupEl.classList.contains("open")) assistantInputEl.focus();
+      }
+
+      document.getElementById("ltrCircleAssistantBtn").addEventListener("click", () => toggleAssistant());
+      document.getElementById("ltrMoreAssistantBtn").addEventListener("click", () => toggleAssistant(true));
+      document.getElementById("ltrCloseAssistantPopup").addEventListener("click", () => toggleAssistant(false));
+
+      assistantFormEl.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const q = (assistantInputEl.value || "").trim();
+        if (!q) return;
+        const uMsg = document.createElement("div");
+        uMsg.className = "ltr-msg-user";
+        uMsg.textContent = q;
+        assistantLogEl.appendChild(uMsg);
+
+        const match = DESTINATIONS.find((d) => q.toLowerCase().includes(d.name.toLowerCase()));
+        const reply = match
+          ? `${match.name} (${match.category}): ${match.distColombo} · ${match.bestTime}. ${match.desc}`
+          : `Under 3 days uses per-km LKR rates; 3+ days uses USD day-package rates. Click any location pin or pill to check distance and tour pricing!`;
+
+        const bMsg = document.createElement("div");
+        bMsg.className = "ltr-msg-bot";
+        bMsg.textContent = reply;
+        assistantLogEl.appendChild(bMsg);
+
+        assistantInputEl.value = "";
+        assistantLogEl.scrollTop = assistantLogEl.scrollHeight;
+      });
+
+      renderMapAndSelectedCard();
+      renderMonthSection();
+      renderCategorySections();
+    })();
+  </script>
+
+<script>
+document.addEventListener('click',function(e){
+ const a=e.target.closest('a[href="#lahiru-category-sections"],a[href="#lahiru-destinations-map"],a[href="#lahiru-month-by-month"]');
+ if(!a)return;
+ const t=(a.innerText||'').trim();const month=(t.match(/January|February|March|April|May|June|July|August|September|October|November|December/i)||[])[0];
+ if(/plan|price|trip|tour/i.test(t)||month){e.preventDefault();location.href='plan.html'+(month?'?month='+encodeURIComponent(month):'');}
+},true);
+</script>
+
+<script>
+document.addEventListener('click',function(e){
+ const card=e.target.closest('.ltr-dest-card');
+ if(card){const name=card.querySelector('.ltr-dest-card-title')?.textContent?.trim();if(name){e.preventDefault();location.href='plan.html?place='+encodeURIComponent(name);}}
+},true);
+</script>
+
+<footer id="lttSharedFooter">
+ <div class="ltt-footer-wrap">
+  <div class="ltt-footer-grid">
+   <div><div class="ltt-footer-brand"><img src="photo/Locations/logo.png" alt="Lahiru Tours logo" onerror="this.style.display='none'"><span><strong>LAHIRU TOURS &amp; TRAVEL</strong><small>YOUR JOURNEY · OUR PRIORITY</small></span></div><p>Discover Sri Lanka with comfortable private tours, carefully planned journeys and friendly local support. Let’s make your island journey memorable.</p></div>
+   <div><h3>EXPLORE</h3><div class="ltt-footer-links"><a href="index.html">Home</a><a href="plan.html">Plan Your Tour</a><a href="destination.html">Destinations</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></div></div>
+   <div><h3>CONTACT LAHIRU TOURS</h3><div class="ltt-footer-contact"><a href="https://wa.me/94715590699" target="_blank" rel="noopener">WhatsApp · +94 71 559 0699</a><a href="https://t.me/+94715590699" target="_blank" rel="noopener">Telegram</a><a href="mailto:lahirutoursandtravel@gmail.com">lahirutoursandtravel@gmail.com</a></div></div>
+  </div>
+  <div class="ltt-footer-bottom"><span>© 2026 Lahiru Tours &amp; Travel · Sri Lanka</span><a class="ltt-dev-button" href="KAVISHA_PROFILE_URL" target="_blank" rel="noopener">Designed and Developed by Kavisha B. Wijayawardana ↗</a></div>
+ </div>
+</footer>
+
+<div id="lahiruAssistantRoot">
+ <div id="lahiruAssistantWindow" role="dialog" aria-label="Lahiru Assistant">
+  <div id="lahiruAssistantHead"><span class="traveller-mark">🧳</span><span><strong>Lahiru Assistant</strong><small>Your Sri Lanka travel helper · Ask us anything</small></span><button id="lahiruAssistantClose" aria-label="Close">×</button></div>
+  <div id="lahiruAssistantMessages"><div class="ltt-chat-msg">Hello! Welcome to Lahiru Tours &amp; Travel. I can help with tours, destinations, vehicles, pricing, trip planning and contacting our team. What would you like to know?</div></div>
+  <div id="lahiruAssistantQuick"><button data-q="What tours and destinations do you offer?">Destinations &amp; tours</button><button data-q="What vehicles can I book?">Vehicles</button><button data-q="How does pricing work?">Pricing</button><button data-q="How can I plan my trip?">Plan a trip</button></div>
+  <div id="lahiruAssistantContacts"><a href="https://wa.me/94715590699" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+94715590699">Call</a><a href="mailto:lahirutoursandtravel@gmail.com">Email</a></div>
+  <form id="lahiruAssistantForm"><input id="lahiruAssistantInput" placeholder="Ask about your Sri Lanka trip..." autocomplete="off"><button aria-label="Send">➤</button></form>
+ </div>
+ <button id="lahiruAssistantLauncher" type="button" aria-label="Open Lahiru Assistant" title="Lahiru Assistant">
+  <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 30c0-13 9-22 22-22s22 9 22 22v13c0 5-4 9-9 9h-5v-9h9V30c0-10-7-17-17-17s-17 7-17 17v13h9v9h-5c-5 0-9-4-9-9V30Z" fill="white"/><path d="M23 33h18v12c0 5-4 9-9 9s-9-4-9-9V33Z" fill="#075b55"/><circle cx="26" cy="29" r="3" fill="white"/><circle cx="38" cy="29" r="3" fill="white"/><path d="M27 42c3 3 7 3 10 0" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>
+ </button>
+</div>
+
+
+<script id="ltt-final-ui-script">
+(function(){
+ const root=document.getElementById('lahiruAssistantRoot');
+ if(!root) return;
+ const win=document.getElementById('lahiruAssistantWindow');
+ const launch=document.getElementById('lahiruAssistantLauncher');
+ const close=document.getElementById('lahiruAssistantClose');
+ const msgs=document.getElementById('lahiruAssistantMessages');
+ const input=document.getElementById('lahiruAssistantInput');
+ const form=document.getElementById('lahiruAssistantForm');
+ function toggle(force){win.classList.toggle('open',typeof force==='boolean'?force:!win.classList.contains('open'))}
+ launch.addEventListener('click',()=>toggle());
+ close.addEventListener('click',()=>toggle(false));
+ function addMsg(text,who){const d=document.createElement('div');d.className='ltt-chat-msg'+(who?' user':'');d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+ function answer(q){
+  const t=q.toLowerCase();
+  if(/price|cost|rate|budget|expensive|charge/.test(t)) return 'Our pricing depends on the vehicle, travel distance or number of days, route and trip requirements. The Plan Your Tour page lets you choose a vehicle and enter your trip details to see an estimate. For a confirmed quote, contact our team.';
+  if(/vehicle|car|van|alto|wagon|prius|kdh|transport/.test(t)) return 'Lahiru Tours & Travel offers private vehicles with a friendly driver, with options for different group sizes and travel needs. Visit the Plan Your Tour page to view the available vehicle options and select one.';
+  if(/destination|place|where|galle|ella|sigiriya|kandy|beach|tour|route/.test(t)) return 'Explore Sri Lanka destinations on the Destinations page, including places, routes and suggested tours. You can choose a destination there and continue to Plan Your Tour with that place selected.';
+  if(/plan|book|trip|date|month|coming|itinerary/.test(t)) return 'To plan your journey, open Plan Your Tour, select your vehicle, travel dates and destinations, then review the estimate. You can also contact our team to discuss a custom itinerary.';
+  if(/gallery|photo|picture/.test(t)) return 'Visit the Gallery page to explore travel and destination photos from Sri Lanka.';
+  if(/contact|whatsapp|telegram|email|call|phone/.test(t)) return 'You can contact Lahiru Tours & Travel using the WhatsApp, Call or Email buttons below. Our team can help with availability and a personalised quote.';
+  if(/hello|hi|ayubowan/.test(t)) return 'Ayubowan! Welcome to Sri Lanka. I can help you explore destinations, choose a vehicle, understand pricing and plan your tour.';
+  return 'I can help with information about this website, Sri Lanka destinations, tours, vehicles, pricing, the gallery and trip planning. For a detailed or personalised answer, please contact our team using WhatsApp, Call or Email below.';
+ }
+ function send(q){q=(q||'').trim();if(!q)return;addMsg(q,true);addMsg(answer(q),false);input.value=''}
+ form.addEventListener('submit',e=>{e.preventDefault();send(input.value)});
+ document.querySelectorAll('#lahiruAssistantQuick button').forEach(b=>b.addEventListener('click',()=>send(b.dataset.q)));
+ // Shared currency selector: keep the selected currency in sync with every page calculator.
+ const currencyCodes=['USD','LKR','EUR','GBP','INR','JPY','AUD','CAD','SGD','CHF'];
+ const globalCurrency=document.getElementById('lttCurrencyGlobal');
+ const pageCurrencySelectors=[...document.querySelectorAll('select#currencySelector,select#ltrCurrencySelect,select#ltrMonthCurrency,select#ltrIslandCurrency')];
+ let applyingSharedCurrency=false;
+ function applySharedCurrency(code,source,firePageEvents=true){
+   if(!currencyCodes.includes(code)||applyingSharedCurrency)return;
+   applyingSharedCurrency=true;
+   try{localStorage.setItem('ltt-currency',code)}catch(e){}
+   try{sessionStorage.setItem('ltt-currency',code)}catch(e){}
+   if(globalCurrency && globalCurrency.value!==code)globalCurrency.value=code;
+   pageCurrencySelectors.forEach(sel=>{if([...sel.options].some(o=>o.value===code))sel.value=code;});
+   window.__LTT_CURRENCY=code;
+   if(typeof window.setLttCurrency==='function'){
+     try{window.setLttCurrency(code)}catch(e){}
+   }
+   window.dispatchEvent(new CustomEvent('ltt-currency-change',{detail:{currency:code}}));
+   if(firePageEvents){
+     pageCurrencySelectors.forEach(sel=>{
+       if(sel!==source && [...sel.options].some(o=>o.value===code))sel.dispatchEvent(new Event('change',{bubbles:true}));
+     });
+   }
+   applyingSharedCurrency=false;
+ }
+ const initialCurrency=(()=>{
+   const params=new URLSearchParams(location.search);
+   let v=params.get('currency');
+   if(!currencyCodes.includes(v||'')){try{v=localStorage.getItem('ltt-currency')||sessionStorage.getItem('ltt-currency')}catch(e){v=null}}
+   return currencyCodes.includes(v||'')?v:'USD';
+ })();
+ if(globalCurrency){globalCurrency.value=initialCurrency;globalCurrency.addEventListener('change',()=>applySharedCurrency(globalCurrency.value,globalCurrency,true));}
+ pageCurrencySelectors.forEach(sel=>sel.addEventListener('change',()=>applySharedCurrency(sel.value,sel,true)));
+ // Apply after page scripts have initialized their pricing calculators.
+ applySharedCurrency(initialCurrency,globalCurrency,false);
+ setTimeout(()=>applySharedCurrency(initialCurrency,globalCurrency,true),180);
+ // Keep the selected currency when using the common navigation or any normal internal page link.
+ document.addEventListener('click',ev=>{
+   const a=ev.target.closest('a[href]');if(!a)return;
+   const href=a.getAttribute('href');if(!href||href.startsWith('#')||href.startsWith('mailto:')||href.startsWith('tel:')||href.startsWith('https://')||href.startsWith('http://'))return;
+   try{const u=new URL(href,location.href);if(/\/(index|plan|destination|gallery|contact)\.html$/i.test(u.pathname)){u.searchParams.set('currency',globalCurrency?.value||initialCurrency);a.href=u.pathname.split('/').pop()+u.search+u.hash;}}catch(e){}
+ },true);
+ // Mobile menu.
+ const mobileToggle=document.getElementById('lttMobileToggle');
+ const mobileMenu=document.getElementById('lttMobileMenu');
+ if(mobileToggle&&mobileMenu)mobileToggle.addEventListener('click',()=>mobileMenu.classList.toggle('open'));
+ // Highlight the current page in the shared navbar.
+ const currentFile=(location.pathname.split('/').pop()||'index.html').toLowerCase();
+ document.querySelectorAll('#lttSiteHeader nav a,#lttSiteHeader #lttMobileMenu a').forEach(a=>{
+   const target=(a.getAttribute('href')||'').split('?')[0].split('#')[0].toLowerCase();
+   const isCurrent=(currentFile==='home.html'&&target==='index.html')||target===currentFile;
+   a.classList.toggle('is-current',isCurrent);
+ });
+})();
+</script>
+
+</body>
+</html>

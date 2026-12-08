@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact & Plan Your Sri Lanka Trip | Lahiru Tours & Travel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FAF7F0;
+            color: #1A2B49;
+        }
+        .brand-navy { background-color: #162B56; }
+        .brand-navy-text { color: #162B56; }
+        .brand-gold { background-color: #F4C430; }
+        .brand-gold-text { color: #F4C430; }
+        .whatsapp-green { background-color: #25D366; }
+        .whatsapp-green:hover { background-color: #1EBE5D; }
+        
+        /* Interest Pill Toggle */
+        .interest-pill {
+            transition: all 0.2s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+        .interest-pill.active {
+            background-color: #162B56;
+            color: #FFFFFF;
+            border-color: #162B56;
+        }
+    </style>
+
+<style id="ltt-final-shared-ui">
+/* One shared navigation/header: keep the original top navigation visible */
+#lttSiteHeader{display:none!important}
+#lttGlobalAssistant{display:none!important}
+/* Remove the old floating assistant/WhatsApp clusters from every page */
+#ltr-circled-float-stack,.ltr-circled-float-stack,.fixed.bottom-5.right-5,.fixed.bottom-6.right-6,
+#ltrAssistantPanel,.ltr-assistant-panel,#ltrAssistantPopup,.ltr-assistant-popup-card,
+#ltrFooterAssistantBtn{display:none!important}
+/* Currency controls on the visible top navigation */
+#mainHeader button[onclick="openLogoModal()"]{display:none!important}
+#mainHeader select#currencySelector{min-width:88px;border-radius:999px;padding:7px 24px 7px 12px;background-color:rgba(255,255,255,.13);color:#fff;border:1px solid rgba(255,255,255,.28);font-weight:800;outline:none}
+#mainHeader select#currencySelector option{color:#10213b;background:#fff}
+/* New Lahiru Assistant */
+#lahiruAssistantRoot{position:fixed;right:22px;bottom:24px;z-index:99999;font-family:Inter,Arial,sans-serif}
+#lahiruAssistantLauncher{width:68px;height:68px;border:3px solid rgba(255,255,255,.9);border-radius:50%;background:linear-gradient(145deg,#10b981,#087f75);box-shadow:0 10px 30px #001b3d66;display:grid;place-items:center;cursor:pointer;color:#fff;transition:transform .2s}
+#lahiruAssistantLauncher:hover{transform:translateY(-3px) scale(1.04)}
+#lahiruAssistantLauncher svg{width:38px;height:38px}
+#lahiruAssistantWindow{display:none;position:absolute;right:0;bottom:82px;width:min(360px,calc(100vw - 32px));max-height: min(560px,75vh);background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 18px 60px #001b3d55;border:1px solid #dbeafe;color:#15243b}
+#lahiruAssistantWindow.open{display:flex;flex-direction:column}
+#lahiruAssistantHead{padding:17px 18px;background:linear-gradient(120deg,#082b55,#087f75);color:white;display:flex;align-items:center;gap:12px}
+#lahiruAssistantHead .traveller-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:#ffffff20;font-size:23px}
+#lahiruAssistantHead strong{display:block;font-size:15px}
+#lahiruAssistantHead small{display:block;opacity:.8;font-size:11px;margin-top:3px}
+#lahiruAssistantClose{margin-left:auto;background:#ffffff20;border:0;border-radius:50%;width:30px;height:30px;color:#fff;cursor:pointer}
+#lahiruAssistantMessages{padding:16px;overflow:auto;display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.5;min-height:140px}
+.ltt-chat-msg{padding:10px 12px;border-radius:14px;max-width:92%;background:#f1f5f9;align-self:flex-start}
+.ltt-chat-msg.user{background:#dcfce7;align-self:flex-end}
+#lahiruAssistantQuick{padding:0 14px 12px;display:flex;flex-wrap:wrap;gap:6px}
+#lahiruAssistantQuick button{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:7px 10px;font-size:11px;font-weight:700;cursor:pointer;color:#0f3856}
+#lahiruAssistantForm{display:flex;gap:7px;padding:12px;border-top:1px solid #e2e8f0}
+#lahiruAssistantInput{min-width:0;flex:1;border:1px solid #cbd5e1;border-radius:999px;padding:10px 13px;font-size:12px;outline:none}
+#lahiruAssistantForm button{border:0;border-radius:50%;width:40px;height:40px;background:#059669;color:#fff;font-size:17px;cursor:pointer}
+#lahiruAssistantContacts{display:flex;gap:7px;padding:0 12px 13px}
+#lahiruAssistantContacts a{flex:1;text-align:center;text-decoration:none;border-radius:10px;padding:9px 4px;font-size:11px;font-weight:800;color:#fff;background:#0f766e}
+#lahiruAssistantContacts a:nth-child(2){background:#16a34a}#lahiruAssistantContacts a:nth-child(3){background:#2563eb}
+@media(max-width:640px){#lahiruAssistantRoot{right:14px;bottom:16px}#lahiruAssistantLauncher{width:60px;height:60px}}
+</style>
+
+
+<style id="ltt-logo-and-fullwidth-nav-fix-v7">
+/* Full-width navigation bar with the supplied local logo path */
+#lttSiteHeader{display:block!important;visibility:visible!important;opacity:1!important;position:fixed!important;top:0!important;left:0!important;right:0!important;inset:0 0 auto 0!important;width:100%!important;max-width:none!important;margin:0!important;transform:none!important;z-index:100500!important;border-radius:0!important;overflow:visible!important;background:linear-gradient(105deg,rgba(8,25,52,.97),rgba(24,48,76,.94),rgba(20,58,62,.94))!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;box-shadow:0 8px 28px rgba(0,0,0,.24)!important;border-bottom:1px solid rgba(255,255,255,.18)!important}
+#lttSiteHeader .ltt-nav-inner{width:100%!important;max-width:1360px!important;min-height:78px!important;margin:0 auto!important;padding:10px clamp(18px,4vw,64px)!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:24px!important;box-sizing:border-box!important}
+#lttSiteHeader .ltt-brand{flex:0 0 auto!important;display:flex!important;align-items:center!important;gap:12px!important;min-width:230px!important}
+#lttSiteHeader #lttHeaderLogo{display:block!important;width:54px!important;height:54px!important;object-fit:contain!important;border-radius:10px!important;background:transparent!important;padding:0!important;box-shadow:none!important}
+#lttSiteHeader #lttHeaderFallback{display:none!important}
+#lttSiteHeader nav{display:flex!important;align-items:center!important;justify-content:center!important;gap:clamp(10px,2vw,30px)!important;flex:1 1 auto!important}
+#lttSiteHeader nav a{white-space:nowrap!important}
+#lttSiteHeader .ltt-nav-tools{flex:0 0 auto!important}
+body.ltt-has-global-nav{padding-top:88px!important}
+@media(max-width:850px){#lttSiteHeader .ltt-nav-inner{min-height:68px!important;padding:8px 14px!important;gap:10px!important}#lttSiteHeader #lttHeaderLogo{width:44px!important;height:44px!important}#lttSiteHeader nav{display:none!important}#lttSiteHeader #lttMobileToggle{display:inline-flex!important}body.ltt-has-global-nav{padding-top:76px!important}}
+</style>
+
+</head>
+<body class="antialiased">
+
+<style id="ltt-shared-site-style">
+  body { padding-top:0!important; }
+  body > header#mainHeader, body > header:not(#lttSiteHeader) { display:none!important; }
+  #lttSiteHeader{position:fixed;inset:0 0 auto 0;z-index:99990;color:#fff;background:rgba(5,20,48,.96);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.13);box-shadow:0 8px 28px #0003;font-family:Inter,Arial,sans-serif}
+  #lttSiteHeader .ltt-nav-inner{max-width:1280px;margin:auto;min-height:76px;padding:10px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+  #lttSiteHeader .ltt-brand{display:flex;align-items:center;gap:11px;color:white;text-decoration:none;min-width:190px}
+  #lttSiteHeader .ltt-brand img{width:48px;height:48px;object-fit:contain;border-radius:13px;background:#fff;padding:3px;box-shadow:0 5px 18px #0004}
+  #lttSiteHeader .ltt-brand-mark{width:45px;height:45px;border-radius:14px;background:linear-gradient(135deg,#0b3b8c,#059669);display:grid;place-items:center;font-size:22px;box-shadow:0 5px 15px #0004}
+  #lttSiteHeader .ltt-brand strong{display:block;font-size:15px;letter-spacing:.06em;font-weight:900;line-height:1.2}
+  #lttSiteHeader .ltt-brand small{display:block;color:#b8c9df;font-size:9px;letter-spacing:.16em;text-transform:uppercase;margin-top:3px}
+  #lttSiteHeader nav{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}
+  #lttSiteHeader nav a{color:#eaf2ff;text-decoration:none;font-size:12px;font-weight:800;padding:10px 13px;border-radius:999px;transition:.2s}
+  #lttSiteHeader nav a:hover,#lttSiteHeader nav a.active{color:#fff;background:linear-gradient(135deg,#059669,#10b981)}
+  #lttSiteHeader .ltt-nav-tools{display:flex;align-items:center;gap:8px}
+  #lttCurrencyGlobal{border:1px solid #ffffff55;background:#ffffff18;color:white;border-radius:999px;padding:9px 12px;font-size:11px;font-weight:800;outline:none}
+  #lttCurrencyGlobal option{color:#111827}
+  #lttMobileToggle{display:none;border:1px solid #ffffff44;background:#ffffff12;color:white;border-radius:10px;padding:9px 12px;font-size:18px}
+  #lttMobileMenu{display:none;padding:5px 20px 16px;background:#07193d}
+  #lttMobileMenu a{display:block;color:#fff;text-decoration:none;padding:11px 8px;border-bottom:1px solid #ffffff16;font-size:13px;font-weight:700}
+  body.ltt-has-global-nav{padding-top:76px!important}
+  @media(max-width:900px){#lttSiteHeader .ltt-nav-inner{min-height:68px;padding:8px 14px}#lttSiteHeader nav{display:none}#lttMobileToggle{display:block}#lttSiteHeader .ltt-brand{min-width:0}body.ltt-has-global-nav{padding-top:68px!important}#lttMobileMenu.open{display:block}}
+  #lttGlobalAssistant{position:fixed;right:20px;bottom:20px;z-index:99999;font-family:Inter,Arial,sans-serif}
+  #lttAssistantToggle{display:flex;align-items:center;gap:10px;border:1px solid #ffffff55;border-radius:999px;padding:9px 18px 9px 10px;background:linear-gradient(135deg,#082b63,#087b68);color:white;font-weight:900;box-shadow:0 12px 30px #06132966;cursor:pointer;transition:transform .2s,box-shadow .2s}
+  #lttAssistantToggle:hover{transform:translateY(-3px);box-shadow:0 16px 34px #06132980}
+  .ltt-assistant-avatar{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#d8fff1,#fff);color:#075985;border:2px solid #9ff2d1;box-shadow:inset 0 0 0 2px #fff;font-size:20px}
+  .ltt-assistant-toggle-text{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;font-size:12px}
+  .ltt-assistant-toggle-text small{font-size:9px;font-weight:600;color:#c5f8e8;margin-top:3px;letter-spacing:.04em}
+  #lttAssistantPanel{display:none;width:min(340px,calc(100vw - 30px));margin-bottom:12px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 18px 55px #06132966;border:1px solid #dbe5ef}
+  #lttAssistantPanel.open{display:block}
+  #lttAssistantTop{padding:17px 18px;background:linear-gradient(120deg,#071b3b,#075c59);color:#fff;font-weight:900;font-size:16px}
+  #lttAssistantTop small{display:block;color:#b7e9dc;font-size:10px;font-weight:500;margin-top:5px}
+  #lttAssistantBody{padding:17px;color:#334155;font-size:12px;line-height:1.55}
+  .ltt-contact-action{display:flex;align-items:center;gap:11px;padding:12px 13px;margin-top:9px;border-radius:12px;text-decoration:none;color:#10233f;background:#f1f6fa;border:1px solid #e0e8ef;font-weight:800;font-size:12px;transition:.18s}
+  .ltt-contact-action:hover{transform:translateY(-1px);background:#e8f7f2;border-color:#a7e7d2}
+  .ltt-contact-action .ltt-contact-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#d9f7eb;font-size:17px}
+  .ltt-contact-action small{display:block;color:#64748b;font-size:10px;font-weight:500;margin-top:2px}
+  #lttAssistantClose{float:right;background:#ffffff20;color:white;border:0;border-radius:8px;padding:4px 8px;cursor:pointer}
+  #lttSharedFooter{background:radial-gradient(ellipse at 15% 0%,#164477 0%,transparent 38%),linear-gradient(135deg,#06152f,#092d4c 60%,#064e49);color:#d8e5f3;padding:42px 20px 18px;font-family:Inter,Arial,sans-serif;border-top:3px solid #10b981}
+  #lttSharedFooter .ltt-footer-wrap{max-width:1180px;margin:auto}
+  #lttSharedFooter .ltt-footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1.2fr;gap:34px;padding-bottom:28px;border-bottom:1px solid #ffffff22}
+  #lttSharedFooter .ltt-footer-brand{display:flex;align-items:center;gap:13px}
+  #lttSharedFooter .ltt-footer-brand img{width:62px;height:62px;object-fit:contain;border-radius:16px;background:#fff;padding:4px}
+  #lttSharedFooter .ltt-footer-brand strong{display:block;color:#fff;font-size:17px;letter-spacing:.04em}
+  #lttSharedFooter .ltt-footer-brand small{display:block;color:#9fc4d6;font-size:9px;letter-spacing:.16em;margin-top:4px}
+  #lttSharedFooter p{font-size:11px;line-height:1.7;color:#c0d0e0;max-width:390px;margin:14px 0 0}
+  #lttSharedFooter h3{font-size:11px;letter-spacing:.14em;color:#79e5c0;margin:5px 0 13px}
+  #lttSharedFooter .ltt-footer-links{display:grid;gap:9px}
+  #lttSharedFooter a{color:#e2edf7;text-decoration:none;font-size:11px;font-weight:650}
+  #lttSharedFooter a:hover{color:#7af0c4}
+  #lttSharedFooter .ltt-footer-contact{display:grid;gap:10px}
+  #lttSharedFooter .ltt-footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:18px;font-size:10px;color:#9fb3c8}
+  #lttSharedFooter .ltt-dev-button{display:inline-flex;align-items:center;gap:7px;border:1px solid #55d6ad88;background:#0b806a33;color:#fff;padding:8px 13px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.02em}
+  #lttSharedFooter .ltt-dev-button:hover{background:#0b806a;color:#fff}
+  /* Hide the old page-specific assistant buttons, docks and footers: one shared version is used everywhere. */
+  .ltr-assistant-btn,.ltr-assistant-panel,#ltrToggleAssistantBtn,#ltrFloatAssistantBtn,#ltrFooterAssistantBtn,#ltrCircleAssistantBtn,.ltr-float-dock,.ltr-float-row,.ltr-float-row-container,.ltr-main-footer,body footer:not(#lttSharedFooter){display:none!important}
+</style>
+<style id="ltt-nav-v3-css">
+#lttSiteHeader{display:block!important;position:fixed!important;z-index:100500!important;top:0!important;left:0!important;right:0!important;transform:none!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.2)!important;border-radius:0!important;background:linear-gradient(105deg,rgba(10,25,49,.94),rgba(25,48,75,.88),rgba(20,53,60,.88))!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;box-shadow:0 10px 30px rgba(0,0,0,.2)!important;font-family:Inter,Arial,sans-serif!important}
+#lttSiteHeader .ltt-nav-inner{min-height:78px!important;max-width:1180px!important;margin:0 auto!important;padding:10px 22px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:20px!important}
+#lttSiteHeader .ltt-brand{display:flex!important;align-items:center!important;gap:11px!important;min-width:230px!important;text-decoration:none!important;color:#fff!important}
+#lttSiteHeader .ltt-brand-mark{width:40px!important;height:40px!important;display:grid!important;place-items:center!important;flex:none!important;border-radius:11px!important;background:linear-gradient(145deg,#10b981,#0b5b86)!important;color:white!important;font-size:24px!important;font-weight:900!important;transform:skew(-8deg)!important;box-shadow:0 5px 15px #0003!important}
+#lttSiteHeader #lttHeaderLogo{width:42px!important;height:42px!important;object-fit:contain!important;border-radius:9px!important;background:rgba(255,255,255,.08)!important}
+#lttSiteHeader .ltt-brand strong{display:block!important;font-family:Georgia,serif!important;font-style:italic!important;font-size:23px!important;line-height:1.05!important;letter-spacing:.01em!important;color:#fff!important}
+#lttSiteHeader .ltt-brand small{display:block!important;margin-top:4px!important;font-size:9px!important;font-weight:800!important;letter-spacing:.13em!important;color:#8ce8c5!important;white-space:nowrap!important}
+#lttSiteHeader nav{display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;flex:1 1 auto!important;white-space:nowrap!important}
+#lttSiteHeader nav a,#lttSiteHeader #lttMobileMenu a{padding:10px 14px!important;border-radius:999px!important;color:#f7fbff!important;text-decoration:none!important;font-size:12px!important;font-weight:750!important;transition:background .2s,color .2s!important}
+#lttSiteHeader nav a:hover,#lttSiteHeader #lttMobileMenu a:hover{background:rgba(16,185,129,.2)!important;color:#9af2d0!important}
+#lttSiteHeader nav a.is-current{background:#10b981!important;color:white!important;box-shadow:0 5px 15px rgba(16,185,129,.24)!important}
+#lttSiteHeader .ltt-nav-tools{display:flex!important;align-items:center!important;gap:10px!important;min-width:112px!important;justify-content:flex-end!important}
+#lttSiteHeader #lttCurrencyGlobal{min-width:94px!important;padding:8px 13px!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:999px!important;background:rgba(255,255,255,.12)!important;color:#fff!important;font-size:11px!important;font-weight:850!important;outline:none!important;cursor:pointer!important}
+#lttSiteHeader #lttCurrencyGlobal option{background:#10213b!important;color:#fff!important}
+#lttSiteHeader #lttMobileToggle{display:none!important;border:1px solid #ffffff44!important;background:#ffffff12!important;color:white!important;border-radius:10px!important;padding:8px 11px!important;font-size:19px!important}
+#lttSiteHeader #lttMobileMenu{display:none!important;padding:0 14px 14px!important;flex-wrap:wrap!important;gap:4px!important}
+#lttSiteHeader #lttMobileMenu.open{display:flex!important}
+#mainHeader,body>header:not(#lttSiteHeader){display:none!important}
+@media(max-width:850px){#lttSiteHeader{width:100%!important;top:0!important;left:0!important;right:0!important;transform:none!important}#lttSiteHeader .ltt-nav-inner{min-height:66px!important;padding:8px 12px!important;gap:8px!important}#lttSiteHeader .ltt-brand{min-width:0!important;gap:7px!important}#lttSiteHeader .ltt-brand strong{font-size:19px!important}#lttSiteHeader .ltt-brand small{font-size:7px!important;letter-spacing:.08em!important}#lttSiteHeader nav{display:none!important}#lttSiteHeader .ltt-nav-tools{min-width:0!important}#lttSiteHeader #lttMobileToggle{display:inline-flex!important}#lttSiteHeader #lttMobileMenu{display:none!important}#lttSiteHeader #lttMobileMenu.open{display:flex!important}}
+@media(max-width:420px){#lttSiteHeader .ltt-brand strong{font-size:16px!important}#lttSiteHeader .ltt-brand small{font-size:6px!important}#lttSiteHeader #lttHeaderLogo,#lttSiteHeader .ltt-brand-mark{width:34px!important;height:34px!important}#lttSiteHeader #lttCurrencyGlobal{min-width:75px!important;padding:7px 8px!important;font-size:10px!important}}
+body{scroll-padding-top:100px!important}
+</style>
+<header id="lttSiteHeader">
+ <div class="ltt-nav-inner">
+  <a class="ltt-brand" href="index.html">
+   <span class="ltt-brand-mark" id="lttHeaderFallback">✦</span><img id="lttHeaderLogo" src="photo/Locations/logo.png" alt="Lahiru Tours logo" onerror="this.style.display='none';document.getElementById('lttHeaderFallback').style.display='grid'">
+   <span><strong>LAHIRU TOURS</strong><small>&amp; TRAVEL · SRI LANKA</small></span>
+  </a>
+  <nav aria-label="Main navigation"><a data-page="home" href="index.html">Home</a><a data-page="plan" href="plan.html">Plan</a><a data-page="destination" href="destination.html">Destination</a><a data-page="gallery" href="gallery.html">Gallery</a><a data-page="contact" href="contact.html">Contact</a></nav>
+  <div class="ltt-nav-tools"><select id="lttCurrencyGlobal" aria-label="Currency"><option>USD</option><option>LKR</option><option>EUR</option><option>GBP</option><option>INR</option><option>JPY</option><option>AUD</option><option>CAD</option><option>SGD</option><option>CHF</option></select><button id="lttMobileToggle" type="button" aria-label="Open menu">☰</button></div>
+ </div>
+ <div id="lttMobileMenu"><a href="index.html">Home</a><a href="plan.html">Plan</a><a href="destination.html">Destination</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></div>
+</header>
+
+
+
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center space-x-2">
+                    <div class="flex flex-col">
+                        <span class="text-2xl font-extrabold tracking-tight brand-navy-text leading-none">LAHIRU</span>
+                        <span class="text-[10px] font-bold tracking-widest text-slate-500 uppercase">Tours & Travel</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex items-center space-x-7 text-sm font-semibold text-slate-700">
+                    <a href="index.html" class="hover:text-[#162B56] transition">Home</a>
+                    <a href="plan.html" class="hover:text-[#162B56] transition">Plan Your Tour</a>
+                    <a href="destination.html" class="hover:text-[#162B56] transition">Tour Packages</a>
+                    <a href="destination.html" class="hover:text-[#162B56] transition">Experiences</a>
+                    <a href="destination.html" class="hover:text-[#162B56] transition">Destinations</a>
+                    <a href="contact.html" class="hover:text-[#162B56] transition">Guides</a>
+                    <a href="gallery.html" class="hover:text-[#162B56] transition">Gallery</a>
+                    <a href="contact.html" class="brand-gold brand-navy-text px-4 py-2 rounded-full font-bold shadow-sm">Contact</a>
+                    
+                    <!-- Currency Selector -->
+                    <select id="currencySelector" class="border border-slate-200 rounded-full px-3 py-1.5 text-xs font-bold text-slate-700 bg-slate-50 focus:outline-none"><option value="USD">USD</option><option value="LKR">LKR</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="INR">INR</option><option value="JPY">JPY</option><option value="AUD">AUD</option><option value="CAD">CAD</option><option value="SGD">SGD</option><option value="CHF">CHF</option></select>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="lg:hidden text-slate-700 focus:outline-none p-2">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-100 px-6 py-4 space-y-3 text-sm font-semibold">
+            <a href="index.html" class="block py-1">Home</a>
+            <a href="plan.html" class="block py-1">Plan Your Tour</a>
+            <a href="destination.html" class="block py-1">Tour Packages</a>
+            <a href="destination.html" class="block py-1">Experiences</a>
+            <a href="destination.html" class="block py-1">Destinations</a>
+            <a href="contact.html" class="block py-1">Guides</a>
+            <a href="gallery.html" class="block py-1">Gallery</a>
+            <a href="contact.html" class="block py-2 px-4 rounded-full brand-gold brand-navy-text w-max font-bold">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="relative h-[340px] sm:h-[380px] flex items-center bg-slate-900 overflow-hidden">
+        <!-- Background Image (Galle Fort / Sri Lanka Scenic) -->
+        <img src="photo/Locations/arugambay.jpg" 
+             alt="Sri Lanka Coastal Fort" 
+             class="absolute inset-0 w-full h-full object-cover opacity-55">
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0F1E3D]/90 via-[#0F1E3D]/60 to-transparent"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <p class="text-xs sm:text-sm font-bold tracking-widest uppercase brand-gold-text mb-3">CONTACT US</p>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-white max-w-2xl leading-tight mb-4">
+                Let's plan your Sri Lanka adventure
+            </h1>
+            <p class="text-slate-200 text-sm sm:text-base max-w-xl leading-relaxed">
+                Tell us a little about your trip and we'll reply on WhatsApp or email with the vehicle, route and final price.
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 -mt-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Left Column: Trip Planner Card (7 cols) -->
+            <div class="lg:col-span-7 bg-white rounded-3xl shadow-md p-6 sm:p-10 border border-slate-100">
+                <h2 class="text-2xl font-extrabold brand-navy-text tracking-tight uppercase mb-6">TRIP PLANNER</h2>
+                
+                <form id="tripPlannerForm" class="space-y-5">
+                    <!-- Name & Country -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Your name</label>
+                            <input type="text" id="tpName" placeholder="John Doe" required
+                                   class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#162B56]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Country</label>
+                            <input type="text" id="tpCountry" placeholder="United Kingdom"
+                                   class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#162B56]">
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                            Email <span class="text-slate-400 font-normal">(email or WhatsApp number required)</span>
+                        </label>
+                        <input type="email" id="tpEmail" placeholder="you@example.com"
+                               class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#162B56]">
+                    </div>
+
+                    <!-- WhatsApp Number -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                            WhatsApp number <span class="text-slate-400 font-normal">(or this, with country code)</span>
+                        </label>
+                        <input type="tel" id="tpWhatsapp" placeholder="+44 7700 900077"
+                               class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#162B56]">
+                    </div>
+
+                    <!-- Arrival Date, Days, Travellers -->
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                        <div class="sm:col-span-6">
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Arrival date</label>
+                            <input type="date" id="tpDate"
+                                   class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm text-slate-700 focus:outline-none focus:border-[#162B56]">
+                        </div>
+                        <div class="sm:col-span-3">
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Days</label>
+                            <input type="number" id="tpDays" value="7" min="1" max="60"
+                                   class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#162B56]">
+                        </div>
+                        <div class="sm:col-span-3">
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Travellers</label>
+                            <input type="number" id="tpTravellers" value="2" min="1" max="50"
+                                   class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#162B56]">
+                        </div>
+                    </div>
+
+                    <!-- Vehicle Package -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Vehicle package</label>
+                        <select id="tpVehicle" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-[#162B56]">
+                            <option value="Not sure yet — please suggest">Not sure yet — please suggest</option>
+                            <option value="Package 1 - Mini Car (from $40/day)">Package 1 - Mini Car (from $40/day)</option>
+                            <option value="Package 2 - Sedan Car (from $60/day)">Package 2 - Sedan Car (from $60/day)</option>
+                            <option value="Package 3 - Mini Van (from $55/day)">Package 3 - Mini Van (from $55/day)</option>
+                            <option value="Package 4 - Luxury HiAce Van (from $99/day)">Package 4 - Luxury HiAce Van (from $99/day)</option>
+                            <option value="Package 5 - Mini Bus (from $100/day)">Package 5 - Mini Bus (from $100/day)</option>
+                            <option value="Package 6 - Coach (from $175/day)">Package 6 - Coach (from $175/day)</option>
+                        </select>
+                    </div>
+
+                    <!-- Itinerary -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Itinerary (optional)</label>
+                        <select id="tpItinerary" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-[#162B56]">
+                            <option value="Custom trip / not sure yet">Custom trip / not sure yet</option>
+                            <option value="Cultural Triangle & Hill Country (7 Days)">Cultural Triangle & Hill Country (7 Days)</option>
+                            <option value="Classic Sri Lanka & South Coast (10 Days)">Classic Sri Lanka & South Coast (10 Days)</option>
+                            <option value="Wildlife, Tea & Beaches (14 Days)">Wildlife, Tea & Beaches (14 Days)</option>
+                            <option value="Airport Transfer Only">Airport Transfer Only</option>
+                        </select>
+                    </div>
+
+                    <!-- What do you love? (Multi-select Pills) -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-2">What do you love?</label>
+                        <div id="interestContainer" class="flex flex-wrap gap-2">
+                            <span class="interest-pill px-4 py-2 rounded-full border border-slate-200 text-xs font-semibold text-slate-700 hover:border-[#162B56]" data-val="Culture">Culture</span>
+                            <span class="interest-pill px-4 py-2 rounded-full border border-slate-200 text-xs font-semibold text-slate-700 hover:border-[#162B56]" data-val="Beaches">Beaches</span>
+                            <span class="interest-pill px-4 py-2 rounded-full border border-slate-200 text-xs font-semibold text-slate-700 hover:border-[#162B56]" data-val="Wildlife">Wildlife</span>
+                            <span class="interest-pill px-4 py-2 rounded-full border border-slate-200 text-xs font-semibold text-slate-700 hover:border-[#162B56]" data-val="Hiking">Hiking</span>
+                            <span class="interest-pill px-4 py-2 rounded-full border border-slate-200 text-xs font-semibold text-slate-700 hover:border-[#162B56]" data-val="Surfing">Surfing</span>
+                            <span class="interest-pill px-4 py-2 rounded-full border border-slate-200 text-xs font-semibold text-slate-700 hover:border-[#162B56]" data-val="Food">Food</span>
+                            <span class="interest-pill px-4 py-2 rounded-full border border-slate-200 text-xs font-semibold text-slate-700 hover:border-[#162B56]" data-val="Photography">Photography</span>
+                            <span class="interest-pill px-4 py-2 rounded-full border border-slate-200 text-xs font-semibold text-slate-700 hover:border-[#162B56]" data-val="Honeymoon">Honeymoon</span>
+                        </div>
+                    </div>
+
+                    <!-- Anything else? -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Anything else?</label>
+                        <textarea id="tpNotes" rows="3" placeholder="Budget, hotel style, special occasions..."
+                                  class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#162B56]"></textarea>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <button type="button" onclick="sendTripViaWhatsApp()" 
+                                class="whatsapp-green text-white font-bold py-3.5 px-6 rounded-full flex items-center justify-center space-x-2 shadow-sm transition">
+                            <i class="fab fa-whatsapp text-lg"></i>
+                            <span>Send via WhatsApp</span>
+                        </button>
+                        <button type="button" onclick="sendTripViaEmail()" 
+                                class="brand-navy hover:bg-[#0F1E3D] text-white font-bold py-3.5 px-6 rounded-full flex items-center justify-center space-x-2 shadow-sm transition">
+                            <i class="far fa-envelope text-base"></i>
+                            <span>Send by email</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Right Column: Contact Cards & Quick Message (5 cols) -->
+            <div class="lg:col-span-5 space-y-4">
+                
+                <!-- Call Us Card -->
+                <a href="tel:+94715590699" class="block bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:shadow-md transition flex items-center space-x-4">
+                    <div class="w-12 h-12 rounded-xl brand-navy text-white flex items-center justify-center shrink-0">
+                        <i class="fas fa-phone-alt text-lg"></i>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-bold tracking-wider uppercase text-slate-400">CALL US</p>
+                        <p class="text-base font-extrabold brand-navy-text">071 559 0699</p>
+                    </div>
+                </a>
+
+                <!-- Chat on WhatsApp Card -->
+                <a href="https://wa.me/94715590699?text=Hi%20Lahiru%20Tours%20%26%20Travel!" target="_blank" 
+                   class="block bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:border-[#25D366] hover:shadow-md transition flex items-center space-x-4">
+                    <div class="w-12 h-12 rounded-xl whatsapp-green text-white flex items-center justify-center shrink-0">
+                        <i class="fab fa-whatsapp text-2xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-bold tracking-wider uppercase text-slate-400">CHAT ON WHATSAPP</p>
+                        <p class="text-base font-extrabold brand-navy-text">wa.me/94715590699</p>
+                    </div>
+                </a>
+
+                <!-- Chat on Telegram Card -->
+                <a href="https://t.me/+94715590699" target="_blank" 
+                   class="block bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:shadow-md transition flex items-center space-x-4">
+                    <div class="w-12 h-12 rounded-xl bg-[#229ED9] text-white flex items-center justify-center shrink-0">
+                        <i class="fab fa-telegram-plane text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-bold tracking-wider uppercase text-slate-400">CHAT ON TELEGRAM</p>
+                        <p class="text-base font-extrabold brand-navy-text">+94 71 559 0699</p>
+                    </div>
+                </a>
+
+                <!-- Follow Us on TikTok Card -->
+                <a href="https://www.tiktok.com/@lahiru.tours8" target="_blank" rel="noopener noreferrer"
+                   class="block bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:shadow-md transition flex items-center space-x-4">
+                    <div class="w-12 h-12 rounded-xl bg-black text-white flex items-center justify-center shrink-0">
+                        <i class="fab fa-tiktok text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-bold tracking-wider uppercase text-slate-400">FOLLOW US ON TIKTOK</p>
+                        <p class="text-base font-extrabold brand-navy-text">@lahiru.tours8</p>
+                    </div>
+                </a>
+
+                <!-- Email Us Card -->
+                <a href="mailto:lahirutoursandtravel@gmail.com"
+                   class="block bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:shadow-md transition flex items-center space-x-4">
+                    <div class="w-12 h-12 rounded-xl brand-gold brand-navy-text flex items-center justify-center shrink-0">
+                        <i class="far fa-envelope text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-bold tracking-wider uppercase text-slate-400">SEND EMAIL</p>
+                        <p class="text-sm sm:text-base font-extrabold brand-navy-text break-all">lahirutoursandtravel@gmail.com</p>
+                    </div>
+                </a>
+
+                <!-- Send Us a Message Card -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100">
+                    <div class="flex items-center space-x-3 mb-5">
+                        <div class="w-11 h-11 rounded-xl brand-navy text-white flex items-center justify-center shrink-0">
+                            <i class="far fa-envelope text-lg"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold tracking-wider uppercase text-slate-400">CONTACT US</p>
+                            <h3 class="text-lg font-extrabold brand-navy-text">Send us a message</h3>
+                        </div>
+                    </div>
+
+                    <form id="quickContactForm" onsubmit="sendQuickMessage(event)" class="space-y-3.5">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Your name</label>
+                            <input type="text" id="qcName" required
+                                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#162B56]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Email</label>
+                            <input type="email" id="qcEmail" required
+                                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#162B56]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">
+                                Phone / WhatsApp <span class="text-slate-400 font-normal">(optional)</span>
+                            </label>
+                            <input type="tel" id="qcPhone"
+                                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#162B56]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Message</label>
+                            <textarea id="qcMessage" rows="3" required placeholder="Where would you like to go, dates, number of travellers..."
+                                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#162B56]"></textarea>
+                        </div>
+                        <button type="submit" 
+                                class="w-full brand-navy hover:bg-[#0F1E3D] text-white font-bold py-3 rounded-full flex items-center justify-center space-x-2 transition">
+                            <i class="far fa-envelope"></i>
+                            <span>Send message</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Find Us Google Maps Card -->
+                <a href="https://maps.google.com" target="_blank" 
+                   class="block bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:shadow-md transition flex items-center space-x-4">
+                    <div class="w-11 h-11 rounded-full brand-gold brand-navy-text flex items-center justify-center shrink-0">
+                        <i class="fas fa-map-marker-alt text-lg"></i>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-bold tracking-wider uppercase text-slate-400">FIND US · GOOGLE MAPS</p>
+                        <p class="text-xs sm:text-sm font-bold brand-navy-text leading-snug">
+                            No. 45, Main Street, Kandy / Colombo Road, Sri Lanka
+                        </p>
+                    </div>
+                </a>
+
+                <!-- Want a Price First? CTA Card -->
+                <div class="brand-navy rounded-3xl p-6 text-white shadow-md">
+                    <div class="w-10 h-10 rounded-lg bg-white/10 brand-gold-text flex items-center justify-center mb-4">
+                        <i class="fas fa-calculator text-lg"></i>
+                    </div>
+                    <h4 class="text-base font-extrabold tracking-wide uppercase mb-2">WANT A PRICE FIRST?</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-5">
+                        Plan your trip day by day and see the price straight away. No hidden charges.
+                    </p>
+                    <a href="plan.html" class="inline-block brand-gold hover:bg-yellow-400 brand-navy-text font-bold text-xs px-5 py-2.5 rounded-full transition">
+                        Plan my tour
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="brand-navy text-white pt-16 pb-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                
+                <!-- Col 1: Brand -->
+                <div>
+                    <div class="mb-4">
+                        <span class="text-2xl font-extrabold tracking-tight text-white block leading-none">LAHIRU</span>
+                        <span class="text-[10px] font-bold tracking-widest text-slate-300 uppercase">Tours & Travel</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-5">
+                        Private Sri Lanka tours with your own driver. Clear per-km and per-day prices – fuel, tolls, parking and driver's stay included.
+                    </p>
+                    <p class="brand-gold-text italic font-semibold text-sm">Let's explore together</p>
+                </div>
+
+                <!-- Col 2: Explore -->
+                <div>
+                    <h4 class="text-xs font-extrabold tracking-wider uppercase mb-4">EXPLORE</h4>
+                    <ul class="space-y-2.5 text-xs text-slate-300">
+                        <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                        <li><a href="plan.html" class="hover:text-white transition">Plan Your Tour</a></li>
+                        <li><a href="destination.html" class="hover:text-white transition">Tour Packages</a></li>
+                        <li><a href="destination.html" class="hover:text-white transition">Experiences</a></li>
+                        <li><a href="destination.html" class="hover:text-white transition">Destinations</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition">Guides</a></li>
+                        <li><a href="gallery.html" class="hover:text-white transition">Gallery</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Our Vehicles -->
+                <div>
+                    <h4 class="text-xs font-extrabold tracking-wider uppercase mb-4">OUR VEHICLES</h4>
+                    <ul class="space-y-2.5 text-xs text-slate-300">
+                        <li>Package 1 - Mini Car – from $40/day</li>
+                        <li>Package 2 - Sedan Car – from $60/day</li>
+                        <li>Package 3 - Mini Van – from $55/day</li>
+                        <li>Package 4 - Luxury HiAce Van – from $99/day</li>
+                        <li>Package 5 - Mini Bus – from $100/day</li>
+                        <li>Package 6 - Coach – from $175/day</li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Contact Us -->
+                <div>
+                    <h4 class="text-xs font-extrabold tracking-wider uppercase mb-4">CONTACT US</h4>
+                    <ul class="space-y-3 text-xs text-slate-300">
+                        <li class="flex items-center space-x-2.5">
+                            <i class="fas fa-phone-alt text-slate-400"></i>
+                            <span>071 559 0699</span>
+                        </li>
+                        <li class="flex items-center space-x-2.5">
+                            <i class="fab fa-whatsapp text-[#25D366] text-sm"></i>
+                            <span>wa.me/94715590699</span>
+                        </li>
+                        <li class="flex items-center space-x-2.5">
+                            <i class="fab fa-telegram-plane text-[#229ED9] text-sm"></i>
+                            <span>Telegram</span>
+                        </li>
+                        <li class="flex items-center space-x-2.5">
+                            <i class="far fa-envelope text-slate-300 text-sm"></i>
+                            <a href="mailto:lahirutoursandtravel@gmail.com">lahirutoursandtravel@gmail.com</a>
+                        </li>
+                        <li class="flex items-center space-x-2.5">
+                            <i class="fab fa-tiktok text-white text-sm"></i>
+                            <a href="https://www.tiktok.com/@lahiru.tours8" target="_blank" rel="noopener noreferrer">TikTok · @lahiru.tours8</a>
+                        </li>
+                        <li class="flex items-start space-x-2.5">
+                            <i class="fas fa-map-marker-alt brand-gold-text mt-0.5"></i>
+                            <span>No. 45, Main Street, Sri Lanka</span>
+                        </li>
+                        <li class="flex items-center space-x-2.5 pt-1">
+                            <i class="fas fa-star brand-gold-text"></i>
+                            <span class="font-semibold text-white">5.0 on Google (15 reviews)</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-6 text-center text-[11px] text-slate-400">
+                © 2026 Lahiru Tours & Travel. Your journey · Our priority.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/94715590699?text=Hi%20Lahiru%20Tours%20%26%20Travel!" target="_blank"
+       class="fixed bottom-6 right-6 z-50 flex items-center space-x-2 bg-white pl-4 pr-2 py-2 rounded-full shadow-lg border border-slate-100 hover:scale-105 transition">
+        <span class="text-xs font-bold brand-navy-text">WhatsApp</span>
+        <span class="w-10 h-10 rounded-full whatsapp-green text-white flex items-center justify-center">
+            <i class="fab fa-whatsapp text-xl"></i>
+        </span>
+    </a>
+
+    <!-- JavaScript for Interactive Features -->
+    <script>
+        // Replace with Lahiru Tours actual WhatsApp number & Email
+        const BUSINESS_WHATSAPP = "94715590699"; 
+        const BUSINESS_EMAIL = "lahirutoursandtravel@gmail.com";
+
+        // Mobile Menu Toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        // Interest Pills Multi-Select Toggle
+        document.querySelectorAll('.interest-pill').forEach(pill => {
+            pill.addEventListener('click', () => {
+                pill.classList.toggle('active');
+            });
+        });
+
+        // Helper to gather Trip Planner Form Data
+        function getTripPlannerData() {
+            const name = document.getElementById('tpName').value.trim();
+            const country = document.getElementById('tpCountry').value.trim();
+            const email = document.getElementById('tpEmail').value.trim();
+            const whatsapp = document.getElementById('tpWhatsapp').value.trim();
+            const date = document.getElementById('tpDate').value;
+            const days = document.getElementById('tpDays').value;
+            const travellers = document.getElementById('tpTravellers').value;
+            const vehicle = document.getElementById('tpVehicle').value;
+            const itinerary = document.getElementById('tpItinerary').value;
+            const notes = document.getElementById('tpNotes').value.trim();
+
+            const selectedInterests = Array.from(document.querySelectorAll('.interest-pill.active'))
+                .map(el => el.getAttribute('data-val'));
+
+            if (!email && !whatsapp) {
+                alert("Please enter either your Email address or WhatsApp number so we can reply to you.");
+                return null;
+            }
+
+            return {
+                name: name || "Not specified",
+                country: country || "Not specified",
+                email: email || "Not specified",
+                whatsapp: whatsapp || "Not specified",
+                date: date || "Flexible",
+                days,
+                travellers,
+                vehicle,
+                itinerary,
+                interests: selectedInterests.length > 0 ? selectedInterests.join(", ") : "General Sightseeing",
+                notes: notes || "None"
+            };
+        }
+
+        // Send Trip Planner via WhatsApp
+        function sendTripViaWhatsApp() {
+            const data = getTripPlannerData();
+            if (!data) return;
+
+            const message = `*New Trip Inquiry - Lahiru Tours & Travel*%0A%0A` +
+                `*Name:* ${encodeURIComponent(data.name)}%0A` +
+                `*Country:* ${encodeURIComponent(data.country)}%0A` +
+                `*Email:* ${encodeURIComponent(data.email)}%0A` +
+                `*WhatsApp:* ${encodeURIComponent(data.whatsapp)}%0A` +
+                `*Arrival Date:* ${encodeURIComponent(data.date)}%0A` +
+                `*Duration:* ${encodeURIComponent(data.days)} Days%0A` +
+                `*Travellers:* ${encodeURIComponent(data.travellers)}%0A` +
+                `*Vehicle:* ${encodeURIComponent(data.vehicle)}%0A` +
+                `*Itinerary:* ${encodeURIComponent(data.itinerary)}%0A` +
+                `*Interests:* ${encodeURIComponent(data.interests)}%0A` +
+                `*Notes:* ${encodeURIComponent(data.notes)}`;
+
+            window.open(`https://wa.me/${BUSINESS_WHATSAPP}?text=${message}`, '_blank');
+        }
+
+        // Send Trip Planner via Email
+        function sendTripViaEmail() {
+            const data = getTripPlannerData();
+            if (!data) return;
+
+            const subject = `Sri Lanka Trip Inquiry - ${data.name} (${data.days} Days)`;
+            const body = `Hello Lahiru Tours & Travel,\n\nHere are my trip details:\n\n` +
+                `Name: ${data.name}\n` +
+                `Country: ${data.country}\n` +
+                `Email: ${data.email}\n` +
+                `WhatsApp: ${data.whatsapp}\n` +
+                `Arrival Date: ${data.date}\n` +
+                `Days: ${data.days}\n` +
+                `Travellers: ${data.travellers}\n` +
+                `Vehicle Package: ${data.vehicle}\n` +
+                `Itinerary: ${data.itinerary}\n` +
+                `Interests: ${data.interests}\n` +
+                `Additional Notes: ${data.notes}\n\n` +
+                `Looking forward to your quote!`;
+
+            window.location.href = `mailto:${BUSINESS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+
+        // Quick Contact Form Submit
+        function sendQuickMessage(e) {
+            e.preventDefault();
+            const name = document.getElementById('qcName').value.trim();
+            const email = document.getElementById('qcEmail').value.trim();
+            const phone = document.getElementById('qcPhone').value.trim();
+            const msg = document.getElementById('qcMessage').value.trim();
+
+            const subject = `Website Contact Message from ${name}`;
+            const body = `Name: ${name}\nEmail: ${email}\nPhone/WhatsApp: ${phone || 'N/A'}\n\nMessage:\n${msg}`;
+
+            window.location.href = `mailto:${BUSINESS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+    </script>
+<footer id="lttSharedFooter">
+ <div class="ltt-footer-wrap">
+  <div class="ltt-footer-grid">
+   <div><div class="ltt-footer-brand"><img src="photo/Locations/logo.png" alt="Lahiru Tours logo" onerror="this.style.display='none'"><span><strong>LAHIRU TOURS &amp; TRAVEL</strong><small>YOUR JOURNEY · OUR PRIORITY</small></span></div><p>Discover Sri Lanka with comfortable private tours, carefully planned journeys and friendly local support. Let’s make your island journey memorable.</p></div>
+   <div><h3>EXPLORE</h3><div class="ltt-footer-links"><a href="index.html">Home</a><a href="plan.html">Plan Your Tour</a><a href="destination.html">Destinations</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></div></div>
+   <div><h3>CONTACT LAHIRU TOURS</h3><div class="ltt-footer-contact"><a href="https://wa.me/94715590699" target="_blank" rel="noopener">WhatsApp · +94 71 559 0699</a><a href="https://t.me/+94715590699" target="_blank" rel="noopener">Telegram</a><a href="mailto:lahirutoursandtravel@gmail.com">lahirutoursandtravel@gmail.com</a></div></div>
+  </div>
+  <div class="ltt-footer-bottom"><span>© 2026 Lahiru Tours &amp; Travel · Sri Lanka</span><a class="ltt-dev-button" href="KAVISHA_PROFILE_URL" target="_blank" rel="noopener">Designed and Developed by Kavisha B. Wijayawardana ↗</a></div>
+ </div>
+</footer>
+
+<div id="lahiruAssistantRoot">
+ <div id="lahiruAssistantWindow" role="dialog" aria-label="Lahiru Assistant">
+  <div id="lahiruAssistantHead"><span class="traveller-mark">🧳</span><span><strong>Lahiru Assistant</strong><small>Your Sri Lanka travel helper · Ask us anything</small></span><button id="lahiruAssistantClose" aria-label="Close">×</button></div>
+  <div id="lahiruAssistantMessages"><div class="ltt-chat-msg">Hello! Welcome to Lahiru Tours &amp; Travel. I can help with tours, destinations, vehicles, pricing, trip planning and contacting our team. What would you like to know?</div></div>
+  <div id="lahiruAssistantQuick"><button data-q="What tours and destinations do you offer?">Destinations &amp; tours</button><button data-q="What vehicles can I book?">Vehicles</button><button data-q="How does pricing work?">Pricing</button><button data-q="How can I plan my trip?">Plan a trip</button></div>
+  <div id="lahiruAssistantContacts"><a href="https://wa.me/94715590699" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+94715590699">Call</a><a href="mailto:lahirutoursandtravel@gmail.com">Email</a></div>
+  <form id="lahiruAssistantForm"><input id="lahiruAssistantInput" placeholder="Ask about your Sri Lanka trip..." autocomplete="off"><button aria-label="Send">➤</button></form>
+ </div>
+ <button id="lahiruAssistantLauncher" type="button" aria-label="Open Lahiru Assistant" title="Lahiru Assistant">
+  <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 30c0-13 9-22 22-22s22 9 22 22v13c0 5-4 9-9 9h-5v-9h9V30c0-10-7-17-17-17s-17 7-17 17v13h9v9h-5c-5 0-9-4-9-9V30Z" fill="white"/><path d="M23 33h18v12c0 5-4 9-9 9s-9-4-9-9V33Z" fill="#075b55"/><circle cx="26" cy="29" r="3" fill="white"/><circle cx="38" cy="29" r="3" fill="white"/><path d="M27 42c3 3 7 3 10 0" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>
+ </button>
+</div>
+
+
+<script id="ltt-final-ui-script">
+(function(){
+ const root=document.getElementById('lahiruAssistantRoot');
+ if(!root) return;
+ const win=document.getElementById('lahiruAssistantWindow');
+ const launch=document.getElementById('lahiruAssistantLauncher');
+ const close=document.getElementById('lahiruAssistantClose');
+ const msgs=document.getElementById('lahiruAssistantMessages');
+ const input=document.getElementById('lahiruAssistantInput');
+ const form=document.getElementById('lahiruAssistantForm');
+ function toggle(force){win.classList.toggle('open',typeof force==='boolean'?force:!win.classList.contains('open'))}
+ launch.addEventListener('click',()=>toggle());
+ close.addEventListener('click',()=>toggle(false));
+ function addMsg(text,who){const d=document.createElement('div');d.className='ltt-chat-msg'+(who?' user':'');d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+ function answer(q){
+  const t=q.toLowerCase();
+  if(/price|cost|rate|budget|expensive|charge/.test(t)) return 'Our pricing depends on the vehicle, travel distance or number of days, route and trip requirements. The Plan Your Tour page lets you choose a vehicle and enter your trip details to see an estimate. For a confirmed quote, contact our team.';
+  if(/vehicle|car|van|alto|wagon|prius|kdh|transport/.test(t)) return 'Lahiru Tours & Travel offers private vehicles with a friendly driver, with options for different group sizes and travel needs. Visit the Plan Your Tour page to view the available vehicle options and select one.';
+  if(/destination|place|where|galle|ella|sigiriya|kandy|beach|tour|route/.test(t)) return 'Explore Sri Lanka destinations on the Destinations page, including places, routes and suggested tours. You can choose a destination there and continue to Plan Your Tour with that place selected.';
+  if(/plan|book|trip|date|month|coming|itinerary/.test(t)) return 'To plan your journey, open Plan Your Tour, select your vehicle, travel dates and destinations, then review the estimate. You can also contact our team to discuss a custom itinerary.';
+  if(/gallery|photo|picture/.test(t)) return 'Visit the Gallery page to explore travel and destination photos from Sri Lanka.';
+  if(/contact|whatsapp|telegram|email|call|phone/.test(t)) return 'You can contact Lahiru Tours & Travel using the WhatsApp, Call or Email buttons below. Our team can help with availability and a personalised quote.';
+  if(/hello|hi|ayubowan/.test(t)) return 'Ayubowan! Welcome to Sri Lanka. I can help you explore destinations, choose a vehicle, understand pricing and plan your tour.';
+  return 'I can help with information about this website, Sri Lanka destinations, tours, vehicles, pricing, the gallery and trip planning. For a detailed or personalised answer, please contact our team using WhatsApp, Call or Email below.';
+ }
+ function send(q){q=(q||'').trim();if(!q)return;addMsg(q,true);addMsg(answer(q),false);input.value=''}
+ form.addEventListener('submit',e=>{e.preventDefault();send(input.value)});
+ document.querySelectorAll('#lahiruAssistantQuick button').forEach(b=>b.addEventListener('click',()=>send(b.dataset.q)));
+ // Shared currency selector: keep the selected currency in sync with every page calculator.
+ const currencyCodes=['USD','LKR','EUR','GBP','INR','JPY','AUD','CAD','SGD','CHF'];
+ const globalCurrency=document.getElementById('lttCurrencyGlobal');
+ const pageCurrencySelectors=[...document.querySelectorAll('select#currencySelector,select#ltrCurrencySelect,select#ltrMonthCurrency,select#ltrIslandCurrency')];
+ let applyingSharedCurrency=false;
+ function applySharedCurrency(code,source,firePageEvents=true){
+   if(!currencyCodes.includes(code)||applyingSharedCurrency)return;
+   applyingSharedCurrency=true;
+   try{localStorage.setItem('ltt-currency',code)}catch(e){}
+   try{sessionStorage.setItem('ltt-currency',code)}catch(e){}
+   if(globalCurrency && globalCurrency.value!==code)globalCurrency.value=code;
+   pageCurrencySelectors.forEach(sel=>{if([...sel.options].some(o=>o.value===code))sel.value=code;});
+   window.__LTT_CURRENCY=code;
+   if(typeof window.setLttCurrency==='function'){
+     try{window.setLttCurrency(code)}catch(e){}
+   }
+   window.dispatchEvent(new CustomEvent('ltt-currency-change',{detail:{currency:code}}));
+   if(firePageEvents){
+     pageCurrencySelectors.forEach(sel=>{
+       if(sel!==source && [...sel.options].some(o=>o.value===code))sel.dispatchEvent(new Event('change',{bubbles:true}));
+     });
+   }
+   applyingSharedCurrency=false;
+ }
+ const initialCurrency=(()=>{
+   const params=new URLSearchParams(location.search);
+   let v=params.get('currency');
+   if(!currencyCodes.includes(v||'')){try{v=localStorage.getItem('ltt-currency')||sessionStorage.getItem('ltt-currency')}catch(e){v=null}}
+   return currencyCodes.includes(v||'')?v:'USD';
+ })();
+ if(globalCurrency){globalCurrency.value=initialCurrency;globalCurrency.addEventListener('change',()=>applySharedCurrency(globalCurrency.value,globalCurrency,true));}
+ pageCurrencySelectors.forEach(sel=>sel.addEventListener('change',()=>applySharedCurrency(sel.value,sel,true)));
+ // Apply after page scripts have initialized their pricing calculators.
+ applySharedCurrency(initialCurrency,globalCurrency,false);
+ setTimeout(()=>applySharedCurrency(initialCurrency,globalCurrency,true),180);
+ // Keep the selected currency when using the common navigation or any normal internal page link.
+ document.addEventListener('click',ev=>{
+   const a=ev.target.closest('a[href]');if(!a)return;
+   const href=a.getAttribute('href');if(!href||href.startsWith('#')||href.startsWith('mailto:')||href.startsWith('tel:')||href.startsWith('https://')||href.startsWith('http://'))return;
+   try{const u=new URL(href,location.href);if(/\/(index|plan|destination|gallery|contact)\.html$/i.test(u.pathname)){u.searchParams.set('currency',globalCurrency?.value||initialCurrency);a.href=u.pathname.split('/').pop()+u.search+u.hash;}}catch(e){}
+ },true);
+ // Mobile menu.
+ const mobileToggle=document.getElementById('lttMobileToggle');
+ const mobileMenu=document.getElementById('lttMobileMenu');
+ if(mobileToggle&&mobileMenu)mobileToggle.addEventListener('click',()=>mobileMenu.classList.toggle('open'));
+ // Highlight the current page in the shared navbar.
+ const currentFile=(location.pathname.split('/').pop()||'index.html').toLowerCase();
+ document.querySelectorAll('#lttSiteHeader nav a,#lttSiteHeader #lttMobileMenu a').forEach(a=>{
+   const target=(a.getAttribute('href')||'').split('?')[0].split('#')[0].toLowerCase();
+   const isCurrent=(currentFile==='home.html'&&target==='index.html')||target===currentFile;
+   a.classList.toggle('is-current',isCurrent);
+ });
+})();
+</script>
+
+</body>
+</html>

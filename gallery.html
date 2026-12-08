@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Guest Photo Gallery | Real moments from real trips across Sri Lanka with Lahiru Tours & Travel." />
+  <title>Guest Photo Gallery | Lahiru Tours &amp; Travel</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            body: ['"Poppins"', 'sans-serif'],
+            script: ['"Dancing Script"', 'cursive'],
+          },
+          colors: {
+            brand: {
+              blue: '#0B3B8C',
+              royal: '#1E40AF',
+              navy: '#081C3A',
+              sky: '#E0F2FE',
+              green: '#059669',
+              emerald: '#10B981',
+              mint: '#34D399',
+              dark: '#061329'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #F8FAFC; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #0B3B8C, #059669);
+      border-radius: 9999px;
+    }
+
+    .header-scrolled {
+      background: rgba(8, 28, 58, 0.97);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.35);
+    }
+
+    #mainHeader .ltr-curr-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    #mainHeader .ltr-curr-pill:hover {
+      background: rgba(15, 61, 145, 0.55);
+      border-color: rgba(110, 231, 183, 0.55);
+    }
+    #mainHeader .nav-pill.is-active {
+      background: #059669;
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.35);
+    }
+
+    /* Gallery Page Styles */
+    .ltr-gal-page {
+      padding-top: 64px;
+      background: #f7f5ef;
+      color: #111827;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+    @media (min-width: 1024px) {
+      .ltr-gal-page { padding-top: 80px; }
+    }
+
+    .ltr-gal-hero {
+      background: linear-gradient(110deg, rgba(5, 20, 48, 0.82), rgba(5, 32, 55, 0.55)), url("photo/Gallery/10.jpg") center 48% / cover no-repeat;
+      color: #ffffff;
+      padding: 64px 24px;
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+    }
+    .ltr-gal-hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .ltr-gal-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      margin: 0 0 8px 0;
+    }
+    .ltr-gal-title {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px 0;
+      color: #ffffff;
+    }
+    .ltr-gal-subtitle {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #cbd5e1;
+      margin: 0;
+    }
+    .ltr-gal-rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+    .ltr-gal-rating-pill:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: translateY(-1px);
+    }
+    .ltr-gal-rating-pill .ltr-star { color: #fbbf24; }
+
+    .ltr-gal-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 24px 60px;
+    }
+
+    /* Filter Pills */
+    .ltr-gal-filters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .ltr-filter-btn {
+      appearance: none;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #1e293b;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+    .ltr-filter-btn:hover {
+      border-color: #0f294a;
+      background: #f1f5f9;
+    }
+    .ltr-filter-btn.is-active {
+      background: #0f294a;
+      color: #ffffff;
+      border-color: #0f294a;
+    }
+    .ltr-filter-count {
+      font-size: 11px;
+      opacity: 0.78;
+      font-weight: 700;
+    }
+
+    /* Editorial Bento Grid */
+    .ltr-gal-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+    .ltr-gal-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0f172a;
+      cursor: pointer;
+      aspect-ratio: 4 / 3;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .ltr-gal-grid.is-all-view .ltr-gal-card:nth-child(1) {
+      grid-column: span 6;
+      grid-row: span 2;
+      aspect-ratio: auto;
+      min-height: 436px;
+    }
+    .ltr-gal-grid.is-all-view .ltr-gal-card:nth-child(2) {
+      grid-column: span 3;
+      grid-row: span 2;
+      aspect-ratio: auto;
+      min-height: 436px;
+    }
+    .ltr-gal-grid.is-all-view .ltr-gal-card:nth-child(3),
+    .ltr-gal-grid.is-all-view .ltr-gal-card:nth-child(4) {
+      grid-column: span 3;
+      aspect-ratio: 16 / 10;
+      min-height: 210px;
+    }
+    .ltr-gal-grid.is-all-view .ltr-gal-card:nth-child(n+5),
+    .ltr-gal-grid:not(.is-all-view) .ltr-gal-card {
+      grid-column: span 4;
+      aspect-ratio: 16 / 10;
+    }
+    .ltr-gal-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16);
+    }
+    .ltr-gal-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .ltr-gal-card:hover img { transform: scale(1.04); }
+
+    .ltr-gal-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(6, 15, 30, 0.88) 0%,
+        rgba(6, 15, 30, 0.32) 48%,
+        rgba(6, 15, 30, 0.04) 100%
+      );
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 18px 20px;
+      color: #ffffff;
+    }
+    .ltr-gal-loc {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e2e8f0;
+      margin-bottom: 5px;
+    }
+    .ltr-gal-caption {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0;
+      color: #ffffff;
+    }
+    .ltr-gal-grid.is-all-view .ltr-gal-card:nth-child(1) .ltr-gal-caption {
+      font-size: 20px;
+    }
+
+    /* CTA Box */
+    .ltr-gal-cta-box {
+      margin-top: 38px;
+      background: linear-gradient(135deg, #0b2347 0%, #102e5c 100%);
+      border-radius: 20px;
+      padding: 40px 28px;
+      text-align: center;
+      color: #ffffff;
+      box-shadow: 0 14px 32px rgba(11, 35, 71, 0.16);
+    }
+    .ltr-gal-cta-title {
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 800;
+      margin: 0 0 10px 0;
+      color: #ffffff;
+    }
+    .ltr-gal-cta-desc {
+      max-width: 540px;
+      margin: 0 auto 22px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+    .ltr-gal-cta-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ltr-btn-amber {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f5b82e;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .ltr-btn-amber:hover { background: #eab308; transform: translateY(-1px); }
+
+    .ltr-btn-green {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #22c55e;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .ltr-btn-green:hover { background: #16a34a; transform: translateY(-1px); }
+
+    /* Lightbox Modal */
+    .ltr-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 10, 22, 0.88);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .ltr-lightbox.is-open { display: flex; }
+    .ltr-lightbox-inner {
+      position: relative;
+      max-width: 880px;
+      width: 100%;
+      background: #0f172a;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+    .ltr-lightbox-inner img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: cover;
+      display: block;
+    }
+    .ltr-lightbox-meta {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .ltr-lightbox-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      font-size: 20px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    @media (max-width: 960px) {
+      .ltr-gal-grid.is-all-view .ltr-gal-card:nth-child(1),
+      .ltr-gal-grid.is-all-view .ltr-gal-card:nth-child(2),
+      .ltr-gal-grid.is-all-view .ltr-gal-card:nth-child(3),
+      .ltr-gal-grid.is-all-view .ltr-gal-card:nth-child(4),
+      .ltr-gal-grid.is-all-view .ltr-gal-card:nth-child(n+5),
+      .ltr-gal-grid:not(.is-all-view) .ltr-gal-card {
+        grid-column: span 6;
+        grid-row: auto;
+        min-height: 220px;
+        aspect-ratio: 4 / 3;
+      }
+    }
+    @media (max-width: 600px) {
+      .ltr-gal-grid.is-all-view .ltr-gal-card:nth-child(n),
+      .ltr-gal-grid:not(.is-all-view) .ltr-gal-card {
+        grid-column: span 12;
+        min-height: 210px;
+      }
+    }
+
+    /* Footer Styles */
+    #lahiru-cta-footer, #lahiru-cta-footer * { box-sizing: border-box; }
+    #lahiru-cta-footer .ltr-f-inner { max-width: 1160px; margin: 0 auto; }
+    #lahiru-cta-footer .ltr-f-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.8fr 1.45fr 1.1fr;
+      gap: 26px;
+      padding-bottom: 34px;
+      border-bottom: 1px solid rgba(110, 231, 183, 0.28);
+    }
+    @media (max-width: 980px) {
+      #lahiru-cta-footer .ltr-f-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      #lahiru-cta-footer .ltr-f-grid { grid-template-columns: 1fr; }
+    }
+    #lahiru-cta-footer .ltr-f-brand-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    #lahiru-cta-footer .ltr-f-logo {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, #2563EB 0%, #059669 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 14px; color: #A7F3D0;
+      border: 2px solid #10B981; flex-shrink: 0;
+    }
+    #lahiru-cta-footer .ltr-f-name { display: block; font-size: 16px; font-weight: 900; color: #6EE7B7; }
+    #lahiru-cta-footer .ltr-f-tag { display: block; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #34D399; margin-top: 2px; }
+    #lahiru-cta-footer .ltr-f-about { font-size: 12.5px; line-height: 1.65; color: #93C5FD; margin: 0 0 12px; }
+    #lahiru-cta-footer .ltr-f-script {
+      display: inline-block; font-family: 'Caveat', cursive; font-size: 24px; font-weight: 700;
+      color: #A7F3D0; background: rgba(16, 185, 129, 0.18); border: 1px solid #10B981;
+      padding: 2px 12px 4px; border-radius: 999px;
+    }
+    #lahiru-cta-footer .ltr-f-title {
+      font-size: 11px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase;
+      color: #6EE7B7; margin: 0 0 14px; padding-bottom: 6px; border-bottom: 2px solid #10B981; display: inline-block;
+    }
+    #lahiru-cta-footer .ltr-f-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    #lahiru-cta-footer .ltr-f-links a {
+      color: #A7F3D0; text-decoration: none; font-size: 12.5px; font-weight: 700;
+      display: inline-block; padding: 5px 11px; border-radius: 8px;
+      background: rgba(37, 99, 235, 0.28); border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    #lahiru-cta-footer .ltr-f-links a:hover { background: #059669; border-color: #6EE7B7; color: #D1FAE5; }
+    #lahiru-cta-footer .ltr-f-veh { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 11.5px; color: #BAE6FD; }
+    #lahiru-cta-footer .ltr-f-veh li {
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.32) 0%, rgba(5, 150, 105, 0.24) 100%);
+      border: 1px solid rgba(110, 231, 183, 0.35); border-left: 4px solid #10B981;
+      border-radius: 8px; padding: 6px 10px; line-height: 1.4;
+    }
+    #lahiru-cta-footer .ltr-f-veh strong { color: #6EE7B7; }
+    #lahiru-cta-footer .ltr-f-contact { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: #A7F3D0; }
+    #lahiru-cta-footer .ltr-f-contact li {
+      display: flex; align-items: center; gap: 8px; background: rgba(37, 99, 235, 0.22);
+      border: 1px solid rgba(16, 185, 129, 0.28); padding: 6px 10px; border-radius: 9px;
+    }
+    #lahiru-cta-footer .ltr-f-badge {
+      width: 24px; height: 24px; border-radius: 7px; background: #059669; color: #D1FAE5;
+      border: 1px solid #34D399; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800; flex-shrink: 0;
+    }
+    #lahiru-cta-footer .ltr-f-contact a { color: #A7F3D0; text-decoration: none; font-weight: 700; }
+    #lahiru-cta-footer .ltr-f-contact a:hover { color: #34D399; }
+    #lahiru-cta-footer .ltr-f-bottom {
+      padding-top: 18px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 12px; font-size: 11.5px; color: #60A5FA;
+    }
+    #lahiru-cta-footer .ltr-f-credit {
+      text-decoration: none; background: linear-gradient(135deg, #047857 0%, #059669 100%);
+      color: #D1FAE5; padding: 6px 14px; border-radius: 999px; font-weight: 800;
+      font-size: 11px; border: 1px solid #34D399;
+    }
+  </style>
+
+<style id="ltt-final-shared-ui">
+/* One shared navigation/header: keep the original top navigation visible */
+#lttSiteHeader{display:none!important}
+#lttGlobalAssistant{display:none!important}
+/* Remove the old floating assistant/WhatsApp clusters from every page */
+#ltr-circled-float-stack,.ltr-circled-float-stack,.fixed.bottom-5.right-5,.fixed.bottom-6.right-6,
+#ltrAssistantPanel,.ltr-assistant-panel,#ltrAssistantPopup,.ltr-assistant-popup-card,
+#ltrFooterAssistantBtn{display:none!important}
+/* Currency controls on the visible top navigation */
+#mainHeader button[onclick="openLogoModal()"]{display:none!important}
+#mainHeader select#currencySelector{min-width:88px;border-radius:999px;padding:7px 24px 7px 12px;background-color:rgba(255,255,255,.13);color:#fff;border:1px solid rgba(255,255,255,.28);font-weight:800;outline:none}
+#mainHeader select#currencySelector option{color:#10213b;background:#fff}
+/* New Lahiru Assistant */
+#lahiruAssistantRoot{position:fixed;right:22px;bottom:24px;z-index:99999;font-family:Inter,Arial,sans-serif}
+#lahiruAssistantLauncher{width:68px;height:68px;border:3px solid rgba(255,255,255,.9);border-radius:50%;background:linear-gradient(145deg,#10b981,#087f75);box-shadow:0 10px 30px #001b3d66;display:grid;place-items:center;cursor:pointer;color:#fff;transition:transform .2s}
+#lahiruAssistantLauncher:hover{transform:translateY(-3px) scale(1.04)}
+#lahiruAssistantLauncher svg{width:38px;height:38px}
+#lahiruAssistantWindow{display:none;position:absolute;right:0;bottom:82px;width:min(360px,calc(100vw - 32px));max-height: min(560px,75vh);background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 18px 60px #001b3d55;border:1px solid #dbeafe;color:#15243b}
+#lahiruAssistantWindow.open{display:flex;flex-direction:column}
+#lahiruAssistantHead{padding:17px 18px;background:linear-gradient(120deg,#082b55,#087f75);color:white;display:flex;align-items:center;gap:12px}
+#lahiruAssistantHead .traveller-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:#ffffff20;font-size:23px}
+#lahiruAssistantHead strong{display:block;font-size:15px}
+#lahiruAssistantHead small{display:block;opacity:.8;font-size:11px;margin-top:3px}
+#lahiruAssistantClose{margin-left:auto;background:#ffffff20;border:0;border-radius:50%;width:30px;height:30px;color:#fff;cursor:pointer}
+#lahiruAssistantMessages{padding:16px;overflow:auto;display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.5;min-height:140px}
+.ltt-chat-msg{padding:10px 12px;border-radius:14px;max-width:92%;background:#f1f5f9;align-self:flex-start}
+.ltt-chat-msg.user{background:#dcfce7;align-self:flex-end}
+#lahiruAssistantQuick{padding:0 14px 12px;display:flex;flex-wrap:wrap;gap:6px}
+#lahiruAssistantQuick button{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:7px 10px;font-size:11px;font-weight:700;cursor:pointer;color:#0f3856}
+#lahiruAssistantForm{display:flex;gap:7px;padding:12px;border-top:1px solid #e2e8f0}
+#lahiruAssistantInput{min-width:0;flex:1;border:1px solid #cbd5e1;border-radius:999px;padding:10px 13px;font-size:12px;outline:none}
+#lahiruAssistantForm button{border:0;border-radius:50%;width:40px;height:40px;background:#059669;color:#fff;font-size:17px;cursor:pointer}
+#lahiruAssistantContacts{display:flex;gap:7px;padding:0 12px 13px}
+#lahiruAssistantContacts a{flex:1;text-align:center;text-decoration:none;border-radius:10px;padding:9px 4px;font-size:11px;font-weight:800;color:#fff;background:#0f766e}
+#lahiruAssistantContacts a:nth-child(2){background:#16a34a}#lahiruAssistantContacts a:nth-child(3){background:#2563eb}
+@media(max-width:640px){#lahiruAssistantRoot{right:14px;bottom:16px}#lahiruAssistantLauncher{width:60px;height:60px}}
+</style>
+
+
+<style id="ltt-logo-and-fullwidth-nav-fix-v7">
+/* Full-width navigation bar with the supplied local logo path */
+#lttSiteHeader{display:block!important;visibility:visible!important;opacity:1!important;position:fixed!important;top:0!important;left:0!important;right:0!important;inset:0 0 auto 0!important;width:100%!important;max-width:none!important;margin:0!important;transform:none!important;z-index:100500!important;border-radius:0!important;overflow:visible!important;background:linear-gradient(105deg,rgba(8,25,52,.97),rgba(24,48,76,.94),rgba(20,58,62,.94))!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;box-shadow:0 8px 28px rgba(0,0,0,.24)!important;border-bottom:1px solid rgba(255,255,255,.18)!important}
+#lttSiteHeader .ltt-nav-inner{width:100%!important;max-width:1360px!important;min-height:78px!important;margin:0 auto!important;padding:10px clamp(18px,4vw,64px)!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:24px!important;box-sizing:border-box!important}
+#lttSiteHeader .ltt-brand{flex:0 0 auto!important;display:flex!important;align-items:center!important;gap:12px!important;min-width:230px!important}
+#lttSiteHeader #lttHeaderLogo{display:block!important;width:54px!important;height:54px!important;object-fit:contain!important;border-radius:10px!important;background:transparent!important;padding:0!important;box-shadow:none!important}
+#lttSiteHeader #lttHeaderFallback{display:none!important}
+#lttSiteHeader nav{display:flex!important;align-items:center!important;justify-content:center!important;gap:clamp(10px,2vw,30px)!important;flex:1 1 auto!important}
+#lttSiteHeader nav a{white-space:nowrap!important}
+#lttSiteHeader .ltt-nav-tools{flex:0 0 auto!important}
+body.ltt-has-global-nav{padding-top:88px!important}
+@media(max-width:850px){#lttSiteHeader .ltt-nav-inner{min-height:68px!important;padding:8px 14px!important;gap:10px!important}#lttSiteHeader #lttHeaderLogo{width:44px!important;height:44px!important}#lttSiteHeader nav{display:none!important}#lttSiteHeader #lttMobileToggle{display:inline-flex!important}body.ltt-has-global-nav{padding-top:76px!important}}
+</style>
+
+</head>
+<body class="bg-[#f7f5ef] text-slate-900 antialiased">
+
+<style id="ltt-shared-site-style">
+  body { padding-top:0!important; }
+  body > header#mainHeader, body > header:not(#lttSiteHeader) { display:none!important; }
+  #lttSiteHeader{position:fixed;inset:0 0 auto 0;z-index:99990;color:#fff;background:rgba(5,20,48,.96);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.13);box-shadow:0 8px 28px #0003;font-family:Inter,Arial,sans-serif}
+  #lttSiteHeader .ltt-nav-inner{max-width:1280px;margin:auto;min-height:76px;padding:10px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+  #lttSiteHeader .ltt-brand{display:flex;align-items:center;gap:11px;color:white;text-decoration:none;min-width:190px}
+  #lttSiteHeader .ltt-brand img{width:48px;height:48px;object-fit:contain;border-radius:13px;background:#fff;padding:3px;box-shadow:0 5px 18px #0004}
+  #lttSiteHeader .ltt-brand-mark{width:45px;height:45px;border-radius:14px;background:linear-gradient(135deg,#0b3b8c,#059669);display:grid;place-items:center;font-size:22px;box-shadow:0 5px 15px #0004}
+  #lttSiteHeader .ltt-brand strong{display:block;font-size:15px;letter-spacing:.06em;font-weight:900;line-height:1.2}
+  #lttSiteHeader .ltt-brand small{display:block;color:#b8c9df;font-size:9px;letter-spacing:.16em;text-transform:uppercase;margin-top:3px}
+  #lttSiteHeader nav{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}
+  #lttSiteHeader nav a{color:#eaf2ff;text-decoration:none;font-size:12px;font-weight:800;padding:10px 13px;border-radius:999px;transition:.2s}
+  #lttSiteHeader nav a:hover,#lttSiteHeader nav a.active{color:#fff;background:linear-gradient(135deg,#059669,#10b981)}
+  #lttSiteHeader .ltt-nav-tools{display:flex;align-items:center;gap:8px}
+  #lttCurrencyGlobal{border:1px solid #ffffff55;background:#ffffff18;color:white;border-radius:999px;padding:9px 12px;font-size:11px;font-weight:800;outline:none}
+  #lttCurrencyGlobal option{color:#111827}
+  #lttMobileToggle{display:none;border:1px solid #ffffff44;background:#ffffff12;color:white;border-radius:10px;padding:9px 12px;font-size:18px}
+  #lttMobileMenu{display:none;padding:5px 20px 16px;background:#07193d}
+  #lttMobileMenu a{display:block;color:#fff;text-decoration:none;padding:11px 8px;border-bottom:1px solid #ffffff16;font-size:13px;font-weight:700}
+  body.ltt-has-global-nav{padding-top:76px!important}
+  @media(max-width:900px){#lttSiteHeader .ltt-nav-inner{min-height:68px;padding:8px 14px}#lttSiteHeader nav{display:none}#lttMobileToggle{display:block}#lttSiteHeader .ltt-brand{min-width:0}body.ltt-has-global-nav{padding-top:68px!important}#lttMobileMenu.open{display:block}}
+  #lttGlobalAssistant{position:fixed;right:20px;bottom:20px;z-index:99999;font-family:Inter,Arial,sans-serif}
+  #lttAssistantToggle{display:flex;align-items:center;gap:10px;border:1px solid #ffffff55;border-radius:999px;padding:9px 18px 9px 10px;background:linear-gradient(135deg,#082b63,#087b68);color:white;font-weight:900;box-shadow:0 12px 30px #06132966;cursor:pointer;transition:transform .2s,box-shadow .2s}
+  #lttAssistantToggle:hover{transform:translateY(-3px);box-shadow:0 16px 34px #06132980}
+  .ltt-assistant-avatar{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#d8fff1,#fff);color:#075985;border:2px solid #9ff2d1;box-shadow:inset 0 0 0 2px #fff;font-size:20px}
+  .ltt-assistant-toggle-text{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;font-size:12px}
+  .ltt-assistant-toggle-text small{font-size:9px;font-weight:600;color:#c5f8e8;margin-top:3px;letter-spacing:.04em}
+  #lttAssistantPanel{display:none;width:min(340px,calc(100vw - 30px));margin-bottom:12px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 18px 55px #06132966;border:1px solid #dbe5ef}
+  #lttAssistantPanel.open{display:block}
+  #lttAssistantTop{padding:17px 18px;background:linear-gradient(120deg,#071b3b,#075c59);color:#fff;font-weight:900;font-size:16px}
+  #lttAssistantTop small{display:block;color:#b7e9dc;font-size:10px;font-weight:500;margin-top:5px}
+  #lttAssistantBody{padding:17px;color:#334155;font-size:12px;line-height:1.55}
+  .ltt-contact-action{display:flex;align-items:center;gap:11px;padding:12px 13px;margin-top:9px;border-radius:12px;text-decoration:none;color:#10233f;background:#f1f6fa;border:1px solid #e0e8ef;font-weight:800;font-size:12px;transition:.18s}
+  .ltt-contact-action:hover{transform:translateY(-1px);background:#e8f7f2;border-color:#a7e7d2}
+  .ltt-contact-action .ltt-contact-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#d9f7eb;font-size:17px}
+  .ltt-contact-action small{display:block;color:#64748b;font-size:10px;font-weight:500;margin-top:2px}
+  #lttAssistantClose{float:right;background:#ffffff20;color:white;border:0;border-radius:8px;padding:4px 8px;cursor:pointer}
+  #lttSharedFooter{background:radial-gradient(ellipse at 15% 0%,#164477 0%,transparent 38%),linear-gradient(135deg,#06152f,#092d4c 60%,#064e49);color:#d8e5f3;padding:42px 20px 18px;font-family:Inter,Arial,sans-serif;border-top:3px solid #10b981}
+  #lttSharedFooter .ltt-footer-wrap{max-width:1180px;margin:auto}
+  #lttSharedFooter .ltt-footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1.2fr;gap:34px;padding-bottom:28px;border-bottom:1px solid #ffffff22}
+  #lttSharedFooter .ltt-footer-brand{display:flex;align-items:center;gap:13px}
+  #lttSharedFooter .ltt-footer-brand img{width:62px;height:62px;object-fit:contain;border-radius:16px;background:#fff;padding:4px}
+  #lttSharedFooter .ltt-footer-brand strong{display:block;color:#fff;font-size:17px;letter-spacing:.04em}
+  #lttSharedFooter .ltt-footer-brand small{display:block;color:#9fc4d6;font-size:9px;letter-spacing:.16em;margin-top:4px}
+  #lttSharedFooter p{font-size:11px;line-height:1.7;color:#c0d0e0;max-width:390px;margin:14px 0 0}
+  #lttSharedFooter h3{font-size:11px;letter-spacing:.14em;color:#79e5c0;margin:5px 0 13px}
+  #lttSharedFooter .ltt-footer-links{display:grid;gap:9px}
+  #lttSharedFooter a{color:#e2edf7;text-decoration:none;font-size:11px;font-weight:650}
+  #lttSharedFooter a:hover{color:#7af0c4}
+  #lttSharedFooter .ltt-footer-contact{display:grid;gap:10px}
+  #lttSharedFooter .ltt-footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:18px;font-size:10px;color:#9fb3c8}
+  #lttSharedFooter .ltt-dev-button{display:inline-flex;align-items:center;gap:7px;border:1px solid #55d6ad88;background:#0b806a33;color:#fff;padding:8px 13px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.02em}
+  #lttSharedFooter .ltt-dev-button:hover{background:#0b806a;color:#fff}
+  /* Hide the old page-specific assistant buttons, docks and footers: one shared version is used everywhere. */
+  .ltr-assistant-btn,.ltr-assistant-panel,#ltrToggleAssistantBtn,#ltrFloatAssistantBtn,#ltrFooterAssistantBtn,#ltrCircleAssistantBtn,.ltr-float-dock,.ltr-float-row,.ltr-float-row-container,.ltr-main-footer,body footer:not(#lttSharedFooter){display:none!important}
+</style>
+<style id="ltt-nav-v3-css">
+#lttSiteHeader{display:block!important;position:fixed!important;z-index:100500!important;top:0!important;left:0!important;right:0!important;transform:none!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.2)!important;border-radius:0!important;background:linear-gradient(105deg,rgba(10,25,49,.94),rgba(25,48,75,.88),rgba(20,53,60,.88))!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;box-shadow:0 10px 30px rgba(0,0,0,.2)!important;font-family:Inter,Arial,sans-serif!important}
+#lttSiteHeader .ltt-nav-inner{min-height:78px!important;max-width:1180px!important;margin:0 auto!important;padding:10px 22px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:20px!important}
+#lttSiteHeader .ltt-brand{display:flex!important;align-items:center!important;gap:11px!important;min-width:230px!important;text-decoration:none!important;color:#fff!important}
+#lttSiteHeader .ltt-brand-mark{width:40px!important;height:40px!important;display:grid!important;place-items:center!important;flex:none!important;border-radius:11px!important;background:linear-gradient(145deg,#10b981,#0b5b86)!important;color:white!important;font-size:24px!important;font-weight:900!important;transform:skew(-8deg)!important;box-shadow:0 5px 15px #0003!important}
+#lttSiteHeader #lttHeaderLogo{width:42px!important;height:42px!important;object-fit:contain!important;border-radius:9px!important;background:rgba(255,255,255,.08)!important}
+#lttSiteHeader .ltt-brand strong{display:block!important;font-family:Georgia,serif!important;font-style:italic!important;font-size:23px!important;line-height:1.05!important;letter-spacing:.01em!important;color:#fff!important}
+#lttSiteHeader .ltt-brand small{display:block!important;margin-top:4px!important;font-size:9px!important;font-weight:800!important;letter-spacing:.13em!important;color:#8ce8c5!important;white-space:nowrap!important}
+#lttSiteHeader nav{display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;flex:1 1 auto!important;white-space:nowrap!important}
+#lttSiteHeader nav a,#lttSiteHeader #lttMobileMenu a{padding:10px 14px!important;border-radius:999px!important;color:#f7fbff!important;text-decoration:none!important;font-size:12px!important;font-weight:750!important;transition:background .2s,color .2s!important}
+#lttSiteHeader nav a:hover,#lttSiteHeader #lttMobileMenu a:hover{background:rgba(16,185,129,.2)!important;color:#9af2d0!important}
+#lttSiteHeader nav a.is-current{background:#10b981!important;color:white!important;box-shadow:0 5px 15px rgba(16,185,129,.24)!important}
+#lttSiteHeader .ltt-nav-tools{display:flex!important;align-items:center!important;gap:10px!important;min-width:112px!important;justify-content:flex-end!important}
+#lttSiteHeader #lttCurrencyGlobal{min-width:94px!important;padding:8px 13px!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:999px!important;background:rgba(255,255,255,.12)!important;color:#fff!important;font-size:11px!important;font-weight:850!important;outline:none!important;cursor:pointer!important}
+#lttSiteHeader #lttCurrencyGlobal option{background:#10213b!important;color:#fff!important}
+#lttSiteHeader #lttMobileToggle{display:none!important;border:1px solid #ffffff44!important;background:#ffffff12!important;color:white!important;border-radius:10px!important;padding:8px 11px!important;font-size:19px!important}
+#lttSiteHeader #lttMobileMenu{display:none!important;padding:0 14px 14px!important;flex-wrap:wrap!important;gap:4px!important}
+#lttSiteHeader #lttMobileMenu.open{display:flex!important}
+#mainHeader,body>header:not(#lttSiteHeader){display:none!important}
+@media(max-width:850px){#lttSiteHeader{width:100%!important;top:0!important;left:0!important;right:0!important;transform:none!important}#lttSiteHeader .ltt-nav-inner{min-height:66px!important;padding:8px 12px!important;gap:8px!important}#lttSiteHeader .ltt-brand{min-width:0!important;gap:7px!important}#lttSiteHeader .ltt-brand strong{font-size:19px!important}#lttSiteHeader .ltt-brand small{font-size:7px!important;letter-spacing:.08em!important}#lttSiteHeader nav{display:none!important}#lttSiteHeader .ltt-nav-tools{min-width:0!important}#lttSiteHeader #lttMobileToggle{display:inline-flex!important}#lttSiteHeader #lttMobileMenu{display:none!important}#lttSiteHeader #lttMobileMenu.open{display:flex!important}}
+@media(max-width:420px){#lttSiteHeader .ltt-brand strong{font-size:16px!important}#lttSiteHeader .ltt-brand small{font-size:6px!important}#lttSiteHeader #lttHeaderLogo,#lttSiteHeader .ltt-brand-mark{width:34px!important;height:34px!important}#lttSiteHeader #lttCurrencyGlobal{min-width:75px!important;padding:7px 8px!important;font-size:10px!important}}
+body{scroll-padding-top:100px!important}
+</style>
+<header id="lttSiteHeader">
+ <div class="ltt-nav-inner">
+  <a class="ltt-brand" href="index.html">
+   <span class="ltt-brand-mark" id="lttHeaderFallback">✦</span><img id="lttHeaderLogo" src="photo/Locations/logo.png" alt="Lahiru Tours logo" onerror="this.style.display='none';document.getElementById('lttHeaderFallback').style.display='grid'">
+   <span><strong>LAHIRU TOURS</strong><small>&amp; TRAVEL · SRI LANKA</small></span>
+  </a>
+  <nav aria-label="Main navigation"><a data-page="home" href="index.html">Home</a><a data-page="plan" href="plan.html">Plan</a><a data-page="destination" href="destination.html">Destination</a><a data-page="gallery" href="gallery.html">Gallery</a><a data-page="contact" href="contact.html">Contact</a></nav>
+  <div class="ltt-nav-tools"><select id="lttCurrencyGlobal" aria-label="Currency"><option>USD</option><option>LKR</option><option>EUR</option><option>GBP</option><option>INR</option><option>JPY</option><option>AUD</option><option>CAD</option><option>SGD</option><option>CHF</option></select><button id="lttMobileToggle" type="button" aria-label="Open menu">☰</button></div>
+ </div>
+ <div id="lttMobileMenu"><a href="index.html">Home</a><a href="plan.html">Plan</a><a href="destination.html">Destination</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></div>
+</header>
+
+
+
+
+  <!-- TOP NAVIGATION BAR (MATCHING INDEX.HTML) -->
+  <header class="fixed top-0 left-0 right-0 z-40 header-scrolled transition-all duration-300" id="mainHeader">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20 gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-2 shrink-0">
+          <a class="flex items-center gap-2.5 group" href="index.html#home">
+            <div class="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center group-hover:scale-105 transition-transform overflow-hidden shrink-0">
+              <svg class="w-full h-full drop-shadow" fill="none" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 14L23 8L18 34L36 28L34 38L8 46L9 14Z" fill="#FFFFFF"></path>
+                <path d="M27 12L46 6L41 29L49 27L47 35L31 40L35 19L25 22L27 12Z" fill="#10B981"></path>
+                <path d="M10 49C18 46 29 45 47 41" stroke="#3B82F6" stroke-linecap="round" stroke-width="2.5"></path>
+              </svg>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="font-script font-bold text-2xl sm:text-[28px] text-white tracking-wide leading-none drop-shadow">Lahiru</span>
+              <div class="flex flex-col justify-center leading-none">
+                <span class="font-sans font-extrabold text-[10px] sm:text-[11px] text-white tracking-[0.12em] uppercase whitespace-nowrap">TOURS &amp; TRAVEL</span>
+                <span class="font-sans font-semibold text-[8px] sm:text-[8.5px] tracking-[0.16em] text-emerald-300 uppercase whitespace-nowrap mt-0.5">YOUR JOURNEY · OUR PRIORITY</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Desktop Navigation Links -->
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center space-x-1 xl:space-x-1.5 font-sans font-semibold text-[12.5px] xl:text-[13px] text-white/95 whitespace-nowrap shrink-0">
+          <a class="nav-pill px-3 py-1.5 rounded-full hover:bg-blue-900/60 hover:text-emerald-200 transition" href="index.html#home">Home</a>
+          <a class="nav-pill px-3 py-1.5 rounded-full hover:bg-blue-900/60 hover:text-emerald-200 transition" href="plan.html">Plan Your Tour</a>
+          <a class="nav-pill px-3 py-1.5 rounded-full hover:bg-blue-900/60 hover:text-emerald-200 transition" href="index.html#lahiru-explore-island">Destinations</a>
+          <a class="nav-pill is-active px-3.5 py-1.5 rounded-full hover:bg-emerald-600 text-white transition" href="gallery.html">Gallery</a>
+          <a class="nav-pill px-3 py-1.5 rounded-full hover:bg-blue-900/60 hover:text-emerald-200 transition" href="#lahiru-cta-footer">Contact</a>
+        </nav>
+
+        <!-- Right: Currency Switcher + Mobile Menu Toggle -->
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="ltr-curr-pill flex items-center gap-1.5 backdrop-blur-md transition px-3 py-1.5 rounded-full border text-white shadow-sm">
+            <i class="fa-solid fa-globe text-emerald-300 text-[11px]"></i>
+            <select aria-label="Select Currency" class="bg-transparent text-white font-sans font-bold focus:outline-none cursor-pointer text-xs pr-2" id="currencySelector"><option value="USD">USD</option><option value="LKR">LKR</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="INR">INR</option><option value="JPY">JPY</option><option value="AUD">AUD</option><option value="CAD">CAD</option><option value="SGD">SGD</option><option value="CHF">CHF</option></select>
+          </div>
+          <button aria-label="Toggle Menu" class="lg:hidden w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center border border-white/25 transition" id="mobileMenuBtn" type="button">
+            <i class="fa-solid fa-bars text-sm"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav aria-label="Mobile Navigation" class="hidden lg:hidden bg-brand-navy/98 backdrop-blur-xl border-t border-white/10 px-5 pt-4 pb-6 space-y-2 text-white shadow-2xl" id="mobileMenu">
+      <a class="block rounded-lg px-3 py-2 hover:bg-white/10" href="index.html#home">Home</a>
+      <a class="block rounded-lg px-3 py-2 hover:bg-white/10" href="plan.html">Plan Your Tour</a>
+      <a class="block rounded-lg px-3 py-2 hover:bg-white/10" href="index.html#lahiru-explore-island">Destinations</a>
+      <a class="block rounded-lg px-3 py-2 bg-emerald-600/80 font-bold" href="gallery.html">Gallery</a>
+      <a class="block rounded-lg px-3 py-2 hover:bg-white/10" href="plan.html">Plan by Month</a>
+      <a class="block rounded-lg px-3 py-2 hover:bg-white/10" href="#lahiru-cta-footer">Contact</a>
+    </nav>
+  </header>
+
+  <!-- MAIN GALLERY CONTENT -->
+  <main class="ltr-gal-page">
+    <!-- Hero Banner -->
+    <section class="ltr-gal-hero">
+      <div class="ltr-gal-hero-inner">
+        <div>
+          <p class="ltr-gal-eyebrow">GALLERY</p>
+          <h1 class="ltr-gal-title">Our guests in Sri Lanka</h1>
+          <p class="ltr-gal-subtitle">Real moments from real trips with our drivers. Tap a photo to see it big.</p>
+        </div>
+        <a href="index.html#reviews" class="ltr-gal-rating-pill">
+          <span class="ltr-star">★</span>
+          <span>5.0 on Google · read the reviews</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Filter Tabs, Photo Grid & CTA -->
+    <div class="ltr-gal-container">
+      <div id="ltrGalleryFilters" class="ltr-gal-filters" role="tablist" aria-label="Filter gallery by category"></div>
+      <div id="ltrGalleryGrid" class="ltr-gal-grid is-all-view"></div>
+
+      <!-- Call to Action Box -->
+      <div class="ltr-gal-cta-box">
+        <h2 class="ltr-gal-cta-title">Your photos could be next</h2>
+        <p class="ltr-gal-cta-desc">
+          Tell us where you want to go. We plan the route, drive you there and stop for all the photos you want.
+        </p>
+        <div class="ltr-gal-cta-actions">
+          <a href="plan.html" class="ltr-btn-amber">📅 Plan my trip</a>
+          <a href="https://wa.me/94715590699" target="_blank" rel="noopener noreferrer" class="ltr-btn-green">💬 Chat on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="ltrLightbox" class="ltr-lightbox" role="dialog" aria-modal="true" aria-label="Photo preview">
+    <div class="ltr-lightbox-inner">
+      <button id="ltrLightboxClose" class="ltr-lightbox-close" type="button" aria-label="Close photo preview">×</button>
+      <img id="ltrLightboxImg" src="" alt="" />
+      <div class="ltr-lightbox-meta">
+        <div>
+          <div id="ltrLightboxLoc" class="ltr-gal-loc"></div>
+          <p id="ltrLightboxCaption" class="ltr-gal-caption"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER (MATCHING INDEX.HTML) -->
+  <footer id="lahiru-cta-footer" style="position:relative; box-sizing:border-box; font-family:'Inter','Plus Jakarta Sans',Arial,sans-serif; background:linear-gradient(180deg,#0C2D72 0%,#06173B 100%); color:#A7F3D0; padding:54px 20px 26px; border-top:4px solid #10B981; width:100%; display:block;">
+    <div class="ltr-f-inner">
+      <div class="ltr-f-grid">
+        <div>
+          <div class="ltr-f-brand-row">
+            <span class="ltr-f-logo">LTR</span>
+            <div>
+              <span class="ltr-f-name">Lahiru Tours And Travel</span>
+              <span class="ltr-f-tag">Your Journey · Our Priority</span>
+            </div>
+          </div>
+          <p class="ltr-f-about">
+            Private Sri Lanka tours with your own local driver. Clear per-km and per-day
+            prices — fuel, tolls, parking and driver stay included.
+          </p>
+          <div class="ltr-f-script">Let’s explore together</div>
+        </div>
+
+        <div>
+          <h3 class="ltr-f-title">Explore</h3>
+          <ul class="ltr-f-links">
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="plan.html">Plan by Month</a></li>
+            <li><a href="index.html#lahiru-explore-island">Explore The Island</a></li>
+            <li><a href="plan.html">Pick Your Ride</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="ltr-f-title">Our Vehicles</h3>
+          <ul class="ltr-f-veh" id="ltrFooterVehList"></ul>
+        </div>
+
+        <div>
+          <h3 class="ltr-f-title">Contact Us</h3>
+          <ul class="ltr-f-contact">
+            <li><span class="ltr-f-badge">📞</span><a href="tel:+94715590699">+94 71 559 0699</a></li>
+            <li><span class="ltr-f-badge">💬</span><a href="https://wa.me/94715590699" rel="noopener noreferrer" target="_blank">wa.me/94715590699</a></li>
+            <li><span class="ltr-f-badge">✈</span><a href="#lahiru-cta-footer">Telegram</a></li>
+            <li><span class="ltr-f-badge">f</span><a href="#lahiru-cta-footer">Facebook</a></li>
+            <li><span class="ltr-f-badge">📍</span><span>Sri Lanka · Private Chauffeur</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ltr-f-bottom">
+        <span>© 2026 Lahiru Tours And Travel. All rights reserved.</span>
+        <a class="ltr-f-credit" href="index.html#home">Designed and Developed by Kaveesha B Wijewardhana</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-2.5">
+    <a href="https://wa.me/94715590699" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-2.5">
+      <span class="px-4 py-2 rounded-full bg-white text-slate-900 font-sans font-bold text-xs sm:text-sm shadow-xl border border-slate-100 group-hover:scale-105 transition">
+        WhatsApp
+      </span>
+      <span class="w-12 h-12 rounded-full bg-[#22c55e] text-white flex items-center justify-center shadow-xl border-2 border-white group-hover:scale-105 transition">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+      </span>
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile Menu Toggle
+      const mobileBtn = document.getElementById("mobileMenuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener("click", () => {
+          mobileMenu.classList.toggle("hidden");
+        });
+      }
+
+      // Footer Vehicle Rates
+      const FLEET_RATE_LINES = [
+        ["Alto", 100, 55],
+        ["Wagon R", 110, 60],
+        ["Semi", 115, 65],
+        ["Mini Van", 115, 67],
+        ["Car", 125, 80],
+        ["KDH Flat Roof", 145, 85],
+        ["KDH High Roof", 150, 100]
+      ];
+      const vehListEl = document.getElementById("ltrFooterVehList");
+      if (vehListEl) {
+        vehListEl.innerHTML = FLEET_RATE_LINES
+          .map(v => `<li>${v[0]} — <strong>LKR ${v[1]}/km (1–3 days) · $${v[2]}/day (4+ days)</strong></li>`)
+          .join("");
+      }
+
+      // Gallery photos supplied by the user (all previous stock photos removed).
+      const GALLERY_ITEMS = [
+        {
+          id: 1,
+          category: "Culture",
+          location: "SIGIRIYA",
+          caption: "A memorable moment exploring Sri Lanka",
+          src: "photo/Gallery/1.jpeg"
+        },
+        {
+          id: 2,
+          category: "Culture",
+          location: "ANCIENT CITY",
+          caption: "Discovering the heritage of Sri Lanka",
+          src: "photo/Gallery/2.jpg"
+        },
+        {
+          id: 3,
+          category: "Adventure",
+          location: "SRI LANKA",
+          caption: "A special travel memory",
+          src: "photo/Gallery/3.jpg"
+        },
+        {
+          id: 4,
+          category: "Welcome",
+          location: "SRI LANKA",
+          caption: "A warm welcome and a beautiful journey",
+          src: "photo/Gallery/4.jpg"
+        },
+        {
+          id: 5,
+          category: "Culture",
+          location: "SRI LANKA",
+          caption: "Exploring local culture and traditions",
+          src: "photo/Gallery/5.jpg"
+        },
+        {
+          id: 6,
+          category: "Hill Country",
+          location: "HILL COUNTRY",
+          caption: "Taking in the beautiful island scenery",
+          src: "photo/Gallery/6.jpg"
+        },
+        {
+          id: 7,
+          category: "Beaches",
+          location: "SRI LANKA COAST",
+          caption: "Enjoying the tropical coastline",
+          src: "photo/Gallery/7.jpg"
+        },
+        {
+          id: 8,
+          category: "Hill Country",
+          location: "SRI LANKA",
+          caption: "A lovely moment on the journey",
+          src: "photo/Gallery/8.jpg"
+        },
+        {
+          id: 9,
+          category: "Culture",
+          location: "SRI LANKA",
+          caption: "Discovering the beauty of the island",
+          src: "photo/Gallery/9.jpg"
+        },
+        {
+          id: 10,
+          category: "Welcome",
+          location: "SRI LANKA",
+          caption: "A wonderful memory from Sri Lanka",
+          src: "photo/Gallery/10.jpg"
+        },
+        {
+          id: 11,
+          category: "Wildlife",
+          location: "SRI LANKA",
+          caption: "A memorable island experience",
+          src: "photo/Gallery/11.jpg"
+        },
+        {
+          id: 12,
+          category: "Beaches",
+          location: "SRI LANKA COAST",
+          caption: "Relaxing by the beautiful coast",
+          src: "photo/Gallery/12.jpg"
+        },
+        {
+          id: 13,
+          category: "Hill Country",
+          location: "SRI LANKA",
+          caption: "Exploring the green landscapes",
+          src: "photo/Gallery/13.jpg"
+        },
+        {
+          id: 14,
+          category: "Culture",
+          location: "SRI LANKA",
+          caption: "A journey through history and culture",
+          src: "photo/Gallery/14.jpg"
+        },
+        {
+          id: 15,
+          category: "Adventure",
+          location: "SRI LANKA",
+          caption: "Making memories along the way",
+          src: "photo/Gallery/15.jpg"
+        },
+        {
+          id: 16,
+          category: "Welcome",
+          location: "SRI LANKA",
+          caption: "A special guest moment in Sri Lanka",
+          src: "photo/Gallery/16.jpg"
+        }
+      ];
+
+      const CATEGORIES = ["All", "Welcome", "Tea", "Safari", "Waterfalls", "Culture", "Beaches", "Hill Country"];
+
+      const filtersEl = document.getElementById("ltrGalleryFilters");
+      const gridEl = document.getElementById("ltrGalleryGrid");
+      const lightboxEl = document.getElementById("ltrLightbox");
+      const lightboxImg = document.getElementById("ltrLightboxImg");
+      const lightboxLoc = document.getElementById("ltrLightboxLoc");
+      const lightboxCaption = document.getElementById("ltrLightboxCaption");
+      const lightboxClose = document.getElementById("ltrLightboxClose");
+
+      let activeCategory = "All";
+
+      function getCount(cat) {
+        return cat === "All"
+          ? GALLERY_ITEMS.length
+          : GALLERY_ITEMS.filter(item => item.category === cat).length;
+      }
+
+      function renderFilters() {
+        filtersEl.innerHTML = CATEGORIES.map(cat => `
+          <button
+            type="button"
+            class="ltr-filter-btn ${activeCategory === cat ? "is-active" : ""}"
+            data-category="${cat}"
+          >
+            <span>${cat}</span>
+            <span class="ltr-filter-count">${getCount(cat)}</span>
+          </button>
+        `).join("");
+
+        filtersEl.querySelectorAll(".ltr-filter-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activeCategory = btn.dataset.category;
+            renderFilters();
+            renderGrid();
+          });
+        });
+      }
+
+      function renderGrid() {
+        const items = activeCategory === "All"
+          ? GALLERY_ITEMS
+          : GALLERY_ITEMS.filter(item => item.category === activeCategory);
+
+        gridEl.classList.toggle("is-all-view", activeCategory === "All");
+
+        gridEl.innerHTML = items.map(item => `
+          <article class="ltr-gal-card" data-id="${item.id}" tabindex="0" role="button" aria-label="${item.caption}">
+            <img src="${item.src}" alt="${item.caption}" loading="lazy" />
+            <div class="ltr-gal-overlay">
+              <span class="ltr-gal-loc">📍 ${item.location}</span>
+              <h3 class="ltr-gal-caption">${item.caption}</h3>
+            </div>
+          </article>
+        `).join("");
+
+        gridEl.querySelectorAll(".ltr-gal-card").forEach(card => {
+          const openCard = () => {
+            const item = GALLERY_ITEMS.find(g => String(g.id) === card.dataset.id);
+            if (!item) return;
+            lightboxImg.src = item.src;
+            lightboxImg.alt = item.caption;
+            lightboxLoc.textContent = `📍 ${item.location}`;
+            lightboxCaption.textContent = item.caption;
+            lightboxEl.classList.add("is-open");
+          };
+          card.addEventListener("click", openCard);
+          card.addEventListener("keydown", e => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openCard();
+            }
+          });
+        });
+      }
+
+      function closeLightbox() {
+        lightboxEl.classList.remove("is-open");
+      }
+
+      lightboxClose.addEventListener("click", closeLightbox);
+      lightboxEl.addEventListener("click", e => {
+        if (e.target === lightboxEl) closeLightbox();
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") closeLightbox();
+      });
+
+      renderFilters();
+      renderGrid();
+    })();
+  </script>
+<footer id="lttSharedFooter">
+ <div class="ltt-footer-wrap">
+  <div class="ltt-footer-grid">
+   <div><div class="ltt-footer-brand"><img src="photo/Locations/logo.png" alt="Lahiru Tours logo" onerror="this.style.display='none'"><span><strong>LAHIRU TOURS &amp; TRAVEL</strong><small>YOUR JOURNEY · OUR PRIORITY</small></span></div><p>Discover Sri Lanka with comfortable private tours, carefully planned journeys and friendly local support. Let’s make your island journey memorable.</p></div>
+   <div><h3>EXPLORE</h3><div class="ltt-footer-links"><a href="index.html">Home</a><a href="plan.html">Plan Your Tour</a><a href="destination.html">Destinations</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></div></div>
+   <div><h3>CONTACT LAHIRU TOURS</h3><div class="ltt-footer-contact"><a href="https://wa.me/94715590699" target="_blank" rel="noopener">WhatsApp · +94 71 559 0699</a><a href="https://t.me/+94715590699" target="_blank" rel="noopener">Telegram</a><a href="mailto:lahirutoursandtravel@gmail.com">lahirutoursandtravel@gmail.com</a></div></div>
+  </div>
+  <div class="ltt-footer-bottom"><span>© 2026 Lahiru Tours &amp; Travel · Sri Lanka</span><a class="ltt-dev-button" href="KAVISHA_PROFILE_URL" target="_blank" rel="noopener">Designed and Developed by Kavisha B. Wijayawardana ↗</a></div>
+ </div>
+</footer>
+
+<div id="lahiruAssistantRoot">
+ <div id="lahiruAssistantWindow" role="dialog" aria-label="Lahiru Assistant">
+  <div id="lahiruAssistantHead"><span class="traveller-mark">🧳</span><span><strong>Lahiru Assistant</strong><small>Your Sri Lanka travel helper · Ask us anything</small></span><button id="lahiruAssistantClose" aria-label="Close">×</button></div>
+  <div id="lahiruAssistantMessages"><div class="ltt-chat-msg">Hello! Welcome to Lahiru Tours &amp; Travel. I can help with tours, destinations, vehicles, pricing, trip planning and contacting our team. What would you like to know?</div></div>
+  <div id="lahiruAssistantQuick"><button data-q="What tours and destinations do you offer?">Destinations &amp; tours</button><button data-q="What vehicles can I book?">Vehicles</button><button data-q="How does pricing work?">Pricing</button><button data-q="How can I plan my trip?">Plan a trip</button></div>
+  <div id="lahiruAssistantContacts"><a href="https://wa.me/94715590699" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+94715590699">Call</a><a href="mailto:lahirutoursandtravel@gmail.com">Email</a></div>
+  <form id="lahiruAssistantForm"><input id="lahiruAssistantInput" placeholder="Ask about your Sri Lanka trip..." autocomplete="off"><button aria-label="Send">➤</button></form>
+ </div>
+ <button id="lahiruAssistantLauncher" type="button" aria-label="Open Lahiru Assistant" title="Lahiru Assistant">
+  <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 30c0-13 9-22 22-22s22 9 22 22v13c0 5-4 9-9 9h-5v-9h9V30c0-10-7-17-17-17s-17 7-17 17v13h9v9h-5c-5 0-9-4-9-9V30Z" fill="white"/><path d="M23 33h18v12c0 5-4 9-9 9s-9-4-9-9V33Z" fill="#075b55"/><circle cx="26" cy="29" r="3" fill="white"/><circle cx="38" cy="29" r="3" fill="white"/><path d="M27 42c3 3 7 3 10 0" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>
+ </button>
+</div>
+
+
+<script id="ltt-final-ui-script">
+(function(){
+ const root=document.getElementById('lahiruAssistantRoot');
+ if(!root) return;
+ const win=document.getElementById('lahiruAssistantWindow');
+ const launch=document.getElementById('lahiruAssistantLauncher');
+ const close=document.getElementById('lahiruAssistantClose');
+ const msgs=document.getElementById('lahiruAssistantMessages');
+ const input=document.getElementById('lahiruAssistantInput');
+ const form=document.getElementById('lahiruAssistantForm');
+ function toggle(force){win.classList.toggle('open',typeof force==='boolean'?force:!win.classList.contains('open'))}
+ launch.addEventListener('click',()=>toggle());
+ close.addEventListener('click',()=>toggle(false));
+ function addMsg(text,who){const d=document.createElement('div');d.className='ltt-chat-msg'+(who?' user':'');d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+ function answer(q){
+  const t=q.toLowerCase();
+  if(/price|cost|rate|budget|expensive|charge/.test(t)) return 'Our pricing depends on the vehicle, travel distance or number of days, route and trip requirements. The Plan Your Tour page lets you choose a vehicle and enter your trip details to see an estimate. For a confirmed quote, contact our team.';
+  if(/vehicle|car|van|alto|wagon|prius|kdh|transport/.test(t)) return 'Lahiru Tours & Travel offers private vehicles with a friendly driver, with options for different group sizes and travel needs. Visit the Plan Your Tour page to view the available vehicle options and select one.';
+  if(/destination|place|where|galle|ella|sigiriya|kandy|beach|tour|route/.test(t)) return 'Explore Sri Lanka destinations on the Destinations page, including places, routes and suggested tours. You can choose a destination there and continue to Plan Your Tour with that place selected.';
+  if(/plan|book|trip|date|month|coming|itinerary/.test(t)) return 'To plan your journey, open Plan Your Tour, select your vehicle, travel dates and destinations, then review the estimate. You can also contact our team to discuss a custom itinerary.';
+  if(/gallery|photo|picture/.test(t)) return 'Visit the Gallery page to explore travel and destination photos from Sri Lanka.';
+  if(/contact|whatsapp|telegram|email|call|phone/.test(t)) return 'You can contact Lahiru Tours & Travel using the WhatsApp, Call or Email buttons below. Our team can help with availability and a personalised quote.';
+  if(/hello|hi|ayubowan/.test(t)) return 'Ayubowan! Welcome to Sri Lanka. I can help you explore destinations, choose a vehicle, understand pricing and plan your tour.';
+  return 'I can help with information about this website, Sri Lanka destinations, tours, vehicles, pricing, the gallery and trip planning. For a detailed or personalised answer, please contact our team using WhatsApp, Call or Email below.';
+ }
+ function send(q){q=(q||'').trim();if(!q)return;addMsg(q,true);addMsg(answer(q),false);input.value=''}
+ form.addEventListener('submit',e=>{e.preventDefault();send(input.value)});
+ document.querySelectorAll('#lahiruAssistantQuick button').forEach(b=>b.addEventListener('click',()=>send(b.dataset.q)));
+ // Shared currency selector: keep the selected currency in sync with every page calculator.
+ const currencyCodes=['USD','LKR','EUR','GBP','INR','JPY','AUD','CAD','SGD','CHF'];
+ const globalCurrency=document.getElementById('lttCurrencyGlobal');
+ const pageCurrencySelectors=[...document.querySelectorAll('select#currencySelector,select#ltrCurrencySelect,select#ltrMonthCurrency,select#ltrIslandCurrency')];
+ let applyingSharedCurrency=false;
+ function applySharedCurrency(code,source,firePageEvents=true){
+   if(!currencyCodes.includes(code)||applyingSharedCurrency)return;
+   applyingSharedCurrency=true;
+   try{localStorage.setItem('ltt-currency',code)}catch(e){}
+   try{sessionStorage.setItem('ltt-currency',code)}catch(e){}
+   if(globalCurrency && globalCurrency.value!==code)globalCurrency.value=code;
+   pageCurrencySelectors.forEach(sel=>{if([...sel.options].some(o=>o.value===code))sel.value=code;});
+   window.__LTT_CURRENCY=code;
+   if(typeof window.setLttCurrency==='function'){
+     try{window.setLttCurrency(code)}catch(e){}
+   }
+   window.dispatchEvent(new CustomEvent('ltt-currency-change',{detail:{currency:code}}));
+   if(firePageEvents){
+     pageCurrencySelectors.forEach(sel=>{
+       if(sel!==source && [...sel.options].some(o=>o.value===code))sel.dispatchEvent(new Event('change',{bubbles:true}));
+     });
+   }
+   applyingSharedCurrency=false;
+ }
+ const initialCurrency=(()=>{
+   const params=new URLSearchParams(location.search);
+   let v=params.get('currency');
+   if(!currencyCodes.includes(v||'')){try{v=localStorage.getItem('ltt-currency')||sessionStorage.getItem('ltt-currency')}catch(e){v=null}}
+   return currencyCodes.includes(v||'')?v:'USD';
+ })();
+ if(globalCurrency){globalCurrency.value=initialCurrency;globalCurrency.addEventListener('change',()=>applySharedCurrency(globalCurrency.value,globalCurrency,true));}
+ pageCurrencySelectors.forEach(sel=>sel.addEventListener('change',()=>applySharedCurrency(sel.value,sel,true)));
+ // Apply after page scripts have initialized their pricing calculators.
+ applySharedCurrency(initialCurrency,globalCurrency,false);
+ setTimeout(()=>applySharedCurrency(initialCurrency,globalCurrency,true),180);
+ // Keep the selected currency when using the common navigation or any normal internal page link.
+ document.addEventListener('click',ev=>{
+   const a=ev.target.closest('a[href]');if(!a)return;
+   const href=a.getAttribute('href');if(!href||href.startsWith('#')||href.startsWith('mailto:')||href.startsWith('tel:')||href.startsWith('https://')||href.startsWith('http://'))return;
+   try{const u=new URL(href,location.href);if(/\/(index|plan|destination|gallery|contact)\.html$/i.test(u.pathname)){u.searchParams.set('currency',globalCurrency?.value||initialCurrency);a.href=u.pathname.split('/').pop()+u.search+u.hash;}}catch(e){}
+ },true);
+ // Mobile menu.
+ const mobileToggle=document.getElementById('lttMobileToggle');
+ const mobileMenu=document.getElementById('lttMobileMenu');
+ if(mobileToggle&&mobileMenu)mobileToggle.addEventListener('click',()=>mobileMenu.classList.toggle('open'));
+ // Highlight the current page in the shared navbar.
+ const currentFile=(location.pathname.split('/').pop()||'index.html').toLowerCase();
+ document.querySelectorAll('#lttSiteHeader nav a,#lttSiteHeader #lttMobileMenu a').forEach(a=>{
+   const target=(a.getAttribute('href')||'').split('?')[0].split('#')[0].toLowerCase();
+   const isCurrent=(currentFile==='home.html'&&target==='index.html')||target===currentFile;
+   a.classList.toggle('is-current',isCurrent);
+ });
+})();
+</script>
+
+</body>
+</html>
