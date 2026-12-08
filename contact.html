@@ -35,7 +35,6 @@
 
 <style id="ltt-final-shared-ui">
 /* One shared navigation/header: keep the original top navigation visible */
-#lttSiteHeader{display:none!important}
 #lttGlobalAssistant{display:none!important}
 /* Remove the old floating assistant/WhatsApp clusters from every page */
 #ltr-circled-float-stack,.ltr-circled-float-stack,.fixed.bottom-5.right-5,.fixed.bottom-6.right-6,
@@ -86,6 +85,63 @@ body.ltt-has-global-nav{padding-top:88px!important}
 @media(max-width:850px){#lttSiteHeader .ltt-nav-inner{min-height:68px!important;padding:8px 14px!important;gap:10px!important}#lttSiteHeader #lttHeaderLogo{width:44px!important;height:44px!important}#lttSiteHeader nav{display:none!important}#lttSiteHeader #lttMobileToggle{display:inline-flex!important}body.ltt-has-global-nav{padding-top:76px!important}}
 </style>
 
+<style id="ltt-fullbleed-responsive-v9">
+/* Full-bleed shared navigation: no floating/boxed navbar container */
+#lttSiteHeader{display:block!important;position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;max-width:none!important;transform:none!important;margin:0!important;z-index:999990!important;box-sizing:border-box!important;border-radius:0!important;overflow:visible!important;background:linear-gradient(105deg,rgba(7,23,48,.97) 0%,rgba(12,39,65,.96) 52%,rgba(11,57,57,.96) 100%)!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.16)!important;box-shadow:0 9px 28px rgba(0,0,0,.22)!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;color:#fff!important}
+body.ltt-has-global-nav{padding-top:88px!important}
+#lttSiteHeader .ltt-nav-inner{width:100%!important;max-width:1500px!important;min-height:88px!important;margin:0 auto!important;padding:10px clamp(16px,4.2vw,68px)!important;box-sizing:border-box!important;display:grid!important;grid-template-columns:minmax(250px,1fr) auto minmax(150px,1fr)!important;align-items:center!important;gap:clamp(14px,2vw,34px)!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+#lttSiteHeader .ltt-brand{display:flex!important;align-items:center!important;gap:14px!important;min-width:0!important;width:max-content!important;max-width:100%!important;text-decoration:none!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#lttSiteHeader #lttHeaderLogo{display:block!important;visibility:visible!important;opacity:1!important;flex:0 0 auto!important;width:70px!important;height:66px!important;max-width:none!important;object-fit:contain!important;object-position:center!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+#lttSiteHeader #lttHeaderFallback{display:none!important}
+#lttSiteHeader .ltt-brand span:last-child{display:flex!important;flex-direction:column!important;gap:4px!important;min-width:0!important}
+#lttSiteHeader .ltt-brand strong{display:block!important;color:#fff!important;font-family:Inter,Arial,sans-serif!important;font-size:clamp(17px,1.5vw,23px)!important;font-weight:900!important;letter-spacing:.055em!important;line-height:1.08!important;white-space:nowrap!important;text-shadow:0 2px 12px rgba(0,0,0,.25)!important}
+#lttSiteHeader .ltt-brand small{display:block!important;color:#75e4c2!important;font-size:9px!important;font-weight:800!important;letter-spacing:.22em!important;line-height:1.2!important;white-space:nowrap!important}
+#lttSiteHeader nav{display:flex!important;align-items:center!important;justify-content:center!important;gap:clamp(3px,.65vw,10px)!important;flex-wrap:nowrap!important;white-space:nowrap!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#lttSiteHeader nav a{display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:12px clamp(10px,1.1vw,17px)!important;border-radius:999px!important;color:#f5faff!important;font-size:clamp(11px,.9vw,13px)!important;font-weight:800!important;text-decoration:none!important;white-space:nowrap!important;transition:background .2s ease,color .2s ease,transform .2s ease!important}
+#lttSiteHeader nav a:hover,#lttSiteHeader nav a.is-current{background:linear-gradient(135deg,#10b981,#059669)!important;color:#fff!important;box-shadow:0 5px 18px rgba(16,185,129,.25)!important}
+#lttSiteHeader .ltt-nav-tools{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:10px!important;min-width:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#lttSiteHeader #lttCurrencyGlobal{min-width:100px!important;padding:10px 14px!important;border:1px solid rgba(255,255,255,.35)!important;border-radius:999px!important;background:rgba(255,255,255,.10)!important;color:#fff!important;font-size:12px!important;font-weight:800!important;outline:none!important;cursor:pointer!important}
+#lttSiteHeader #lttCurrencyGlobal option{background:#10213b!important;color:#fff!important}
+#lttSiteHeader #lttMobileToggle{display:none!important;align-items:center!important;justify-content:center!important;width:44px!important;height:44px!important;padding:0!important;border:1px solid rgba(255,255,255,.35)!important;border-radius:13px!important;background:rgba(255,255,255,.10)!important;color:#fff!important;font-size:22px!important;cursor:pointer!important}
+#lttSiteHeader #lttMobileMenu{display:none!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;padding:8px clamp(14px,4vw,28px) 16px!important;gap:7px!important;background:rgba(5,22,45,.99)!important;border:0!important;border-top:1px solid rgba(255,255,255,.13)!important;border-radius:0!important;box-shadow:0 14px 26px rgba(0,0,0,.22)!important}
+#lttSiteHeader #lttMobileMenu.open{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important}
+#lttSiteHeader #lttMobileMenu a{display:flex!important;align-items:center!important;justify-content:center!important;min-height:44px!important;padding:10px 8px!important;margin:0!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:11px!important;background:rgba(255,255,255,.055)!important;color:#fff!important;text-align:center!important;text-decoration:none!important;font-size:12px!important;font-weight:800!important;white-space:nowrap!important}
+#lttSiteHeader #lttMobileMenu a.is-current{background:linear-gradient(135deg,#10b981,#059669)!important;border-color:transparent!important}
+@media(max-width:1100px){
+ body.ltt-has-global-nav{padding-top:76px!important}
+ #lttSiteHeader .ltt-nav-inner{min-height:76px!important;padding:8px 20px!important;display:flex!important;justify-content:space-between!important;gap:12px!important}
+ #lttSiteHeader #lttHeaderLogo{width:58px!important;height:56px!important}
+ #lttSiteHeader .ltt-brand{gap:11px!important}
+ #lttSiteHeader .ltt-brand strong{font-size:19px!important}
+ #lttSiteHeader .ltt-brand small{font-size:8px!important;letter-spacing:.18em!important}
+ #lttSiteHeader nav{display:none!important}
+ #lttSiteHeader .ltt-nav-tools{margin-left:auto!important}
+ #lttSiteHeader #lttMobileToggle{display:inline-flex!important}
+ #lttSiteHeader #lttMobileMenu.open{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:600px){
+ body.ltt-has-global-nav{padding-top:68px!important}
+ #lttSiteHeader .ltt-nav-inner{min-height:68px!important;padding:7px 12px!important;gap:7px!important}
+ #lttSiteHeader #lttHeaderLogo{width:48px!important;height:48px!important}
+ #lttSiteHeader .ltt-brand{gap:8px!important}
+ #lttSiteHeader .ltt-brand strong{font-size:clamp(14px,4vw,17px)!important;letter-spacing:.025em!important}
+ #lttSiteHeader .ltt-brand small{font-size:7px!important;letter-spacing:.12em!important}
+ #lttSiteHeader .ltt-nav-tools{gap:7px!important}
+ #lttSiteHeader #lttCurrencyGlobal{min-width:72px!important;max-width:82px!important;padding:8px 7px!important;font-size:10px!important}
+ #lttSiteHeader #lttMobileToggle{width:39px!important;height:39px!important;font-size:20px!important;border-radius:11px!important}
+ #lttSiteHeader #lttMobileMenu{padding:8px 12px 13px!important;gap:6px!important}
+ #lttSiteHeader #lttMobileMenu.open{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #lttSiteHeader #lttMobileMenu a{min-height:42px!important;font-size:11px!important}
+}
+@media(max-width:360px){
+ #lttSiteHeader .ltt-nav-inner{padding-left:8px!important;padding-right:8px!important}
+ #lttSiteHeader #lttHeaderLogo{width:40px!important;height:42px!important}
+ #lttSiteHeader .ltt-brand strong{font-size:13px!important}
+ #lttSiteHeader .ltt-brand small{font-size:6px!important}
+ #lttSiteHeader #lttCurrencyGlobal{min-width:65px!important;max-width:70px!important}
+ #lttSiteHeader #lttMobileToggle{width:36px!important;height:36px!important}
+}
+</style>
 </head>
 <body class="antialiased">
 
@@ -172,7 +228,7 @@ body{scroll-padding-top:100px!important}
  <div class="ltt-nav-inner">
   <a class="ltt-brand" href="index.html">
    <span class="ltt-brand-mark" id="lttHeaderFallback">✦</span><img id="lttHeaderLogo" src="photo/Locations/logo.png" alt="Lahiru Tours logo" onerror="this.style.display='none';document.getElementById('lttHeaderFallback').style.display='grid'">
-   <span><strong>LAHIRU TOURS</strong><small>&amp; TRAVEL · SRI LANKA</small></span>
+   <span><strong>LAHIRU TOURS &amp; TRAVEL</strong><small>SRI LANKA · PRIVATE TOURS</small></span>
   </a>
   <nav aria-label="Main navigation"><a data-page="home" href="index.html">Home</a><a data-page="plan" href="plan.html">Plan</a><a data-page="destination" href="destination.html">Destination</a><a data-page="gallery" href="gallery.html">Gallery</a><a data-page="contact" href="contact.html">Contact</a></nav>
   <div class="ltt-nav-tools"><select id="lttCurrencyGlobal" aria-label="Currency"><option>USD</option><option>LKR</option><option>EUR</option><option>GBP</option><option>INR</option><option>JPY</option><option>AUD</option><option>CAD</option><option>SGD</option><option>CHF</option></select><button id="lttMobileToggle" type="button" aria-label="Open menu">☰</button></div>
@@ -827,5 +883,20 @@ body{scroll-padding-top:100px!important}
 })();
 </script>
 
+<script id="ltt-mobile-nav-v9">
+document.addEventListener('DOMContentLoaded',function(){
+ const menu=document.getElementById('lttMobileMenu');
+ const toggle=document.getElementById('lttMobileToggle');
+ if(!menu||!toggle)return;
+ toggle.setAttribute('aria-expanded','false');
+ toggle.addEventListener('click',function(){
+  const opened=menu.classList.toggle('open');
+  toggle.setAttribute('aria-expanded',opened?'true':'false');
+  toggle.setAttribute('aria-label',opened?'Close menu':'Open menu');
+  toggle.textContent=opened?'×':'☰';
+ });
+ menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open menu');toggle.textContent='☰';});});
+});
+</script>
 </body>
 </html>
