@@ -502,6 +502,97 @@ body.ltt-has-global-nav{padding-top:88px!important}
  #lttSiteHeader #lttMobileToggle{width:36px!important;height:36px!important}
 }
 </style>
+<style id="ltt-responsive-repair-2026">
+
+/* LTT RESPONSIVE REPAIR — shared across all five pages */
+:root { color-scheme: light; }
+html { width:100%; max-width:100%; overflow-x:clip; scroll-padding-top:100px; }
+body { width:100%; max-width:100%; margin:0; overflow-x:clip; }
+*, *::before, *::after { box-sizing:border-box; }
+img, picture, video, canvas, svg, iframe { max-width:100%; }
+img, video { height:auto; }
+button, input, select, textarea { max-width:100%; }
+#lttSiteHeader { width:100%!important; max-width:none!important; left:0!important; right:0!important; transform:none!important; overflow:visible!important; }
+#lttSiteHeader .ltt-nav-inner {
+  width:100%!important; max-width:1440px!important; min-height:78px!important;
+  margin:0 auto!important; padding:10px clamp(14px,3vw,42px)!important;
+  display:flex!important; align-items:center!important; justify-content:space-between!important;
+  gap:clamp(10px,1.7vw,24px)!important; box-sizing:border-box!important;
+}
+#lttSiteHeader .ltt-brand { flex:0 1 265px!important; min-width:0!important; display:flex!important; align-items:center!important; gap:11px!important; }
+#lttSiteHeader .ltt-brand img, #lttSiteHeader #lttHeaderLogo { width:52px!important; height:52px!important; flex:0 0 52px!important; object-fit:contain!important; padding:0!important; background:transparent!important; border-radius:0!important; }
+#lttSiteHeader .ltt-brand strong { display:block!important; color:#fff!important; font-size:clamp(14px,1.35vw,18px)!important; line-height:1.2!important; white-space:nowrap!important; letter-spacing:.025em!important; }
+#lttSiteHeader .ltt-brand small { display:block!important; color:#b9d6d9!important; font-size:9px!important; line-height:1.35!important; letter-spacing:.13em!important; margin-top:4px!important; white-space:nowrap!important; }
+#lttSiteHeader nav { display:flex!important; flex:1 1 auto!important; min-width:0!important; align-items:center!important; justify-content:center!important; flex-wrap:nowrap!important; gap:clamp(3px,.65vw,10px)!important; }
+#lttSiteHeader nav a { display:inline-flex!important; align-items:center!important; justify-content:center!important; min-height:42px!important; padding:9px clamp(8px,.9vw,14px)!important; font-size:clamp(11px,.9vw,13px)!important; white-space:nowrap!important; }
+#lttSiteHeader .ltt-nav-tools { display:flex!important; flex:0 0 auto!important; align-items:center!important; gap:9px!important; }
+#lttSiteHeader #lttCurrencyGlobal { min-width:88px!important; max-width:105px!important; min-height:40px!important; padding:8px 11px!important; }
+#lttSiteHeader #lttMobileToggle { display:none!important; min-width:44px!important; width:44px!important; height:44px!important; align-items:center!important; justify-content:center!important; cursor:pointer!important; }
+#lttSiteHeader #lttMobileMenu { display:none!important; width:100%!important; padding:10px clamp(14px,4vw,28px) 16px!important; gap:8px!important; grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+#lttSiteHeader #lttMobileMenu.open { display:grid!important; }
+#lttSiteHeader #lttMobileMenu a { min-width:0!important; min-height:44px!important; white-space:normal!important; text-align:center!important; }
+#lttSiteHeader #lttMobileMenu a:last-child:nth-child(odd) { grid-column:1/-1!important; }
+body.ltt-has-global-nav { padding-top:88px!important; }
+#lttSharedFooter { width:100%!important; max-width:none!important; overflow:hidden!important; padding:44px clamp(16px,4vw,34px) 18px!important; }
+#lttSharedFooter .ltt-footer-wrap { width:100%!important; max-width:1180px!important; margin:0 auto!important; }
+#lttSharedFooter .ltt-footer-grid { grid-template-columns:minmax(0,1.4fr) minmax(130px,.7fr) minmax(190px,1fr)!important; gap:clamp(18px,3vw,38px)!important; }
+#lttSharedFooter .ltt-footer-grid > div { min-width:0!important; }
+#lttSharedFooter .ltt-footer-bottom { display:flex!important; align-items:center!important; justify-content:space-between!important; flex-wrap:wrap!important; gap:12px 22px!important; }
+#lttSharedFooter a { overflow-wrap:anywhere!important; }
+#lttSharedFooter .ltt-dev-button { max-width:100%!important; white-space:normal!important; text-align:center!important; }
+@media (max-width: 1050px) {
+  #lttSiteHeader .ltt-nav-inner { gap:10px!important; padding-left:14px!important; padding-right:14px!important; }
+  #lttSiteHeader .ltt-brand { flex-basis:220px!important; gap:8px!important; }
+  #lttSiteHeader .ltt-brand img, #lttSiteHeader #lttHeaderLogo { width:46px!important; height:46px!important; flex-basis:46px!important; }
+  #lttSiteHeader nav { gap:2px!important; }
+  #lttSiteHeader nav a { padding:8px 8px!important; font-size:11px!important; }
+}
+@media (max-width: 850px) {
+  body.ltt-has-global-nav { padding-top:72px!important; }
+  #lttSiteHeader .ltt-nav-inner { min-height:68px!important; padding:8px 14px!important; gap:10px!important; }
+  #lttSiteHeader .ltt-brand { flex:1 1 auto!important; min-width:0!important; }
+  #lttSiteHeader .ltt-brand img, #lttSiteHeader #lttHeaderLogo { width:44px!important; height:44px!important; flex-basis:44px!important; }
+  #lttSiteHeader nav { display:none!important; }
+  #lttSiteHeader .ltt-nav-tools { margin-left:auto!important; }
+  #lttSiteHeader #lttMobileToggle { display:inline-flex!important; }
+  #lttSiteHeader #lttMobileMenu { display:none!important; }
+  #lttSiteHeader #lttMobileMenu.open { display:grid!important; }
+  #lttSharedFooter .ltt-footer-grid { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+  #lttSharedFooter .ltt-footer-grid > div:first-child { grid-column:1/-1!important; }
+}
+@media (max-width: 640px) {
+  body.ltt-has-global-nav { padding-top:68px!important; }
+  #lttSiteHeader .ltt-nav-inner { min-height:64px!important; padding:7px 11px!important; }
+  #lttSiteHeader .ltt-brand { gap:8px!important; }
+  #lttSiteHeader .ltt-brand img, #lttSiteHeader #lttHeaderLogo { width:40px!important; height:40px!important; flex-basis:40px!important; }
+  #lttSiteHeader .ltt-brand strong { font-size:clamp(12px,3.8vw,16px)!important; }
+  #lttSiteHeader .ltt-brand small { font-size:7px!important; letter-spacing:.09em!important; }
+  #lttSiteHeader .ltt-nav-tools { gap:6px!important; }
+  #lttSiteHeader #lttCurrencyGlobal { min-width:68px!important; max-width:78px!important; min-height:37px!important; padding:7px 6px!important; font-size:10px!important; }
+  #lttSiteHeader #lttMobileToggle { width:39px!important; min-width:39px!important; height:39px!important; font-size:19px!important; }
+  #lttSiteHeader #lttMobileMenu { padding:9px 12px 13px!important; gap:7px!important; }
+  #lttSiteHeader #lttMobileMenu a { font-size:12px!important; }
+  #lttSharedFooter { padding:34px 18px 16px!important; }
+  #lttSharedFooter .ltt-footer-grid { grid-template-columns:minmax(0,1fr)!important; gap:24px!important; }
+  #lttSharedFooter .ltt-footer-grid > div:first-child { grid-column:auto!important; }
+  #lttSharedFooter .ltt-footer-bottom { flex-direction:column!important; align-items:flex-start!important; }
+  .grid-cols-2, .grid-cols-3, .grid-cols-4, .grid-cols-5, .grid-cols-6 { grid-template-columns:minmax(0,1fr)!important; }
+  [class*="grid-template-columns"] { min-width:0!important; }
+  section, article, main, .container, .max-w-7xl, .max-w-6xl, .max-w-5xl { min-width:0!important; }
+  .flex { min-width:0; }
+  .flex > * { min-width:0; }
+  h1 { overflow-wrap:anywhere; }
+  input, select, textarea { min-width:0!important; }
+}
+@media (max-width: 380px) {
+  #lttSiteHeader .ltt-brand strong { font-size:11px!important; }
+  #lttSiteHeader .ltt-brand small { font-size:6px!important; letter-spacing:.06em!important; }
+  #lttSiteHeader .ltt-brand img, #lttSiteHeader #lttHeaderLogo { width:36px!important; height:36px!important; flex-basis:36px!important; }
+  #lttSiteHeader .ltt-nav-inner { padding-left:8px!important; padding-right:8px!important; }
+  #lttSiteHeader #lttCurrencyGlobal { min-width:62px!important; max-width:68px!important; }
+}
+
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-body antialiased selection:bg-brand-emerald selection:text-white" id="top">
 
@@ -3673,7 +3764,7 @@ body{scroll-padding-top:100px!important}
 </div>
 <div class="ltr-f-bottom">
 <span>© 2026 Lahiru Tours And Travel. All rights reserved.</span>
-<a class="ltr-f-credit-pill" href="#home" aria-label="Designed and Developed by Kaveesha B.V.J. Wardhana">Designed and Developed by Kaveesha B.V.J. Wardhana</a>
+<a class="ltr-f-credit-pill" href="#home" aria-label="Designed &amp; Developed by Kaveesha B. Wijewardhana</a>
 </div>
 </div>
 </footer>
@@ -4419,7 +4510,7 @@ document.addEventListener('click',function(e){
    <div><h3>EXPLORE</h3><div class="ltt-footer-links"><a href="index.html">Home</a><a href="plan.html">Plan Your Tour</a><a href="destination.html">Destinations</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></div></div>
    <div><h3>CONTACT LAHIRU TOURS</h3><div class="ltt-footer-contact"><a href="https://wa.me/94715590699" target="_blank" rel="noopener">WhatsApp · +94 71 559 0699</a><a href="https://t.me/+94715590699" target="_blank" rel="noopener">Telegram</a><a href="mailto:lahirutoursandtravel@gmail.com">lahirutoursandtravel@gmail.com</a></div></div>
   </div>
-  <div class="ltt-footer-bottom"><span>© 2026 Lahiru Tours &amp; Travel · Sri Lanka</span><a class="ltt-dev-button" href="KAVISHA_PROFILE_URL" target="_blank" rel="noopener">Designed and Developed by Kavisha B. Wijayawardana ↗</a></div>
+  <div class="ltt-footer-bottom"><span>© 2026 Lahiru Tours &amp; Travel · Sri Lanka</span><a class="ltt-dev-button" href="KAVISHA_PROFILE_URL" target="_blank" rel="noopener">Designed &amp; Developed by Kaveesha B. Wijewardhana</a></div>
  </div>
 </footer>
 
@@ -4506,10 +4597,6 @@ document.addEventListener('click',function(e){
    const href=a.getAttribute('href');if(!href||href.startsWith('#')||href.startsWith('mailto:')||href.startsWith('tel:')||href.startsWith('https://')||href.startsWith('http://'))return;
    try{const u=new URL(href,location.href);if(/\/(index|plan|destination|gallery|contact)\.html$/i.test(u.pathname)){u.searchParams.set('currency',globalCurrency?.value||initialCurrency);a.href=u.pathname.split('/').pop()+u.search+u.hash;}}catch(e){}
  },true);
- // Mobile menu.
- const mobileToggle=document.getElementById('lttMobileToggle');
- const mobileMenu=document.getElementById('lttMobileMenu');
- if(mobileToggle&&mobileMenu)mobileToggle.addEventListener('click',()=>mobileMenu.classList.toggle('open'));
  // Highlight the current page in the shared navbar.
  const currentFile=(location.pathname.split('/').pop()||'index.html').toLowerCase();
  document.querySelectorAll('#lttSiteHeader nav a,#lttSiteHeader #lttMobileMenu a').forEach(a=>{
@@ -4519,21 +4606,40 @@ document.addEventListener('click',function(e){
  });
 })();
 </script>
+<script id="ltt-mobile-nav-repair-2026">
 
-<script id="ltt-mobile-nav-v9">
-document.addEventListener('DOMContentLoaded',function(){
- const menu=document.getElementById('lttMobileMenu');
- const toggle=document.getElementById('lttMobileToggle');
- if(!menu||!toggle)return;
- toggle.setAttribute('aria-expanded','false');
- toggle.addEventListener('click',function(){
-  const opened=menu.classList.toggle('open');
-  toggle.setAttribute('aria-expanded',opened?'true':'false');
-  toggle.setAttribute('aria-label',opened?'Close menu':'Open menu');
-  toggle.textContent=opened?'×':'☰';
- });
- menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open menu');toggle.textContent='☰';});});
-});
+/* Single source of truth for the mobile navigation toggle. */
+(function () {
+  const init = () => {
+    const toggle = document.getElementById('lttMobileToggle');
+    const menu = document.getElementById('lttMobileMenu');
+    if (!toggle || !menu || toggle.dataset.lttBound === '1') return;
+    toggle.dataset.lttBound = '1';
+    const setOpen = (open) => {
+      menu.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      toggle.textContent = open ? '×' : '☰';
+    };
+    setOpen(false);
+    toggle.addEventListener('click', (event) => {
+      event.preventDefault();
+      setOpen(!menu.classList.contains('open'));
+    });
+    menu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') setOpen(false);
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 850) setOpen(false);
+    });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
+})();
+
 </script>
 </body>
 </html>
